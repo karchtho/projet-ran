@@ -1,10 +1,11 @@
 #!/bin/bash
 source ./config.sh
 
+ISSUE_PATH="$PROJECT_PATH/.gitlab/issue_templates"
 echo "Création des templates de tickets GitLab..."
 
 #Feature
-cat > "$PROJECT_PATH"/.gitlab/issue_templates/feature.md << EOF 
+cat > "$ISSUE_PATH"/feature.md << EOF 
 Titre: [FEATURE] Nom de la fonctionnalité
 
 **Description :**
@@ -25,4 +26,94 @@ Décrire la fonctionnalité à développer et son objectif.
 - [ ] Revue de code effectuée
 - [ ] Documentation à jour
 - [ ] Déployé sur environnement de test
+EOF
+
+#Documention
+cat > "$ISSUE_PATH"/documentation.md << EOF 
+Titre: [DOC] Nom du document à créer/modifier
+
+**Objectif :**
+Expliquer le but de cette documentation.
+
+**Contenu à couvrir :**
+- [ ] Section 1
+- [ ] Section 2
+- [ ] Exemples pratiques
+- [ ] Schémas/diagrammes si nécessaire
+
+**Public cible :**
+Préciser qui utilisera cette documentation.
+
+**Livrables :**
+- [ ] Document markdown finalisé
+- [ ] Relecture effectuée
+- [ ] Intégré dans l'arborescence docs/
+EOF
+
+#Configuration/environnement
+cat > "$ISSUE_PATH"/configuration.md << EOF
+Titre: [SETUP] Nom de la configuration
+
+**Objectif :**
+Décrire la configuration à mettre en place.
+
+**Tâches :**
+- [ ] Installation des outils
+- [ ] Configuration des paramètres
+- [ ] Test de fonctionnement
+- [ ] Documentation des procédures
+
+**Prérequis :**
+- Outils nécessaires
+- Permissions requises
+
+**Validation :**
+- [ ] Environnement fonctionnel
+- [ ] Procédure reproductible documentée
+EOF
+
+cat > "$ISSUE_PATH"/autoformation.md << EOF
+Titre: [LEARN] Sujet d'apprentissage
+
+**Objectif d'apprentissage :**
+Décrire les compétences à acquérir.
+
+**Ressources prévues :**
+- [ ] Documentation officielle
+- [ ] Tutoriels en ligne
+- [ ] Cours/vidéos
+- [ ] Expérimentation pratique
+
+**Livrables :**
+- [ ] Notes de synthèse dans docs/autoformation/
+- [ ] Prototype/test si applicable
+- [ ] Application dans le projet
+
+**Critères de réussite :**
+- [ ] Concepts compris
+- [ ] Application pratique réussie
+- [ ] Capacité à expliquer à un tiers
+EOF
+
+cat > "$ISSUE_PATH"/bug.md << EOF
+Titre: [BUG] Description courte du problème
+
+**Description du problème :**
+Décrire précisément le comportement incorrect.
+
+**Étapes pour reproduire :**
+1. Action 1
+2. Action 2
+3. Résultat inattendu
+
+**Comportement attendu :**
+Décrire ce qui devrait se passer normalement.
+
+**Environnement :**
+- Version du projet
+- Configuration système
+- Navigateur/OS si pertinent
+
+**Solution proposée :**
+Si une idée de solution existe.
 EOF

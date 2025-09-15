@@ -1,20 +1,25 @@
 ---
-title: Maintenance
+title: [TITRE DU DOCUMENT]
 author: T. KARCHER
 creator: Typora inc.
 subject: Documentation
 header:
-footer: ${title} - ${author} - Page ${pageNo} / ${totalPages}
+footer: [TITRE DU DOCUMENT] - T. KARCHER - Page "${pageNo}" / "${totalPages}"
+
+
 ---
-# Maintenance
 
-------
+# [TITRE DU DOCUMENT]
 
-**Date de création** : 14/09/2025 - T. KARCHER
-**Date de modification** : 14/09/2025 - T. KARCHER
-**Sommaire :**
+---
 
-------
+**Date de création :** [DATE] - T. KARCHER  
+**Date de modification :** [DATE] - T. KARCHER  
+**Matière :** Documentation  
+
+---
+
+## Sommaire
 
 > [TOC]
 
@@ -22,8 +27,36 @@ footer: ${title} - ${author} - Page ${pageNo} / ${totalPages}
 
 ## 1. Introduction
 
-Contenu à définir.
+[Présentation du sujet, contexte, objectifs]
 
-## 2. Développement
+## 2. [Titre de section principal]
 
-Contenu à définir.
+### 2.1 [Sous-section]
+
+[Contenu]
+
+### 2.2 [Sous-section]
+
+[Contenu]
+
+## 3. [Titre de section principal]
+
+### 3.1 [Sous-section]
+
+[Contenu]
+
+### 3.2 [Sous-section]
+
+[Contenu]
+
+## 4. [Titre de section principal]
+
+[Contenu]
+
+## 5. Conclusion
+
+[Synthèse, bilan, perspectives]
+
+---
+
+*Document réalisé dans le cadre du cours de [MATIÈRE]*
