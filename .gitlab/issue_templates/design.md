@@ -1,5 +1,5 @@
-## 🎨 Design et Maquettage
-Titre : [DEISGN] Titre convenable
+Titre : [DESIGN] Titre convenable
+
 **Objectif :**
 Décrire les éléments visuels/UX à concevoir pour l'application Loisirs & Co.
 
@@ -35,12 +35,9 @@ Décrire les éléments visuels/UX à concevoir pour l'application Loisirs & Co.
 - Performance (images optimisées)
 
 **Validation :**
-- [ ] Design cohérent avec l'identité Loisirs & Co
 - [ ] Navigation intuitive et logique
 - [ ] Accessibilité respectée
 - [ ] Responsive validé sur différents écrans
 
 **Outils utilisés :**
-Préciser l'outil de maquettage (Figma, Sketch, Adobe XD, Canva, ou papier/crayon)
-
-/label ~design ~ui ~ux ~priorite::moyenne
+Figma
