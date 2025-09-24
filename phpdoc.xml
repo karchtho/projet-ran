@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<phpdocumentor
+    configVersion="3"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://www.phpdoc.org"
+    xsi:schemaLocation="https://www.phpdoc.org https://raw.githubusercontent.com/phpDocumentor/phpDocumentor/master/data/xsd/phpdoc.xsd"
+>
+    <title>Projet RAN - Documentation</title>
+    <paths>
+        <output>docs/api</output>
+    </paths>
+    <version number="1.0.0">
+        <folder>docs/api</folder>
+        <api>
+            <source dsn=".">
+                <path>app</path>
+                <path>config</path>
+                <path>public</path>
+            </source>
+            <output>docs/api</output>
+            <ignore>
+                <path>vendor/**/*</path>
+                <path>docs/**/*</path>
+                <path>scripts/**/*</path>
+                <path>**/*.min.js</path>
+                <path>**/*.min.css</path>
+            </ignore>
+            <extensions>
+                <extension>php</extension>
+            </extensions>
+            <visibility>public</visibility>
+            <visibility>protected</visibility>
+            <visibility>private</visibility>
+        </api>
+    </version>
+</phpdocumentor>

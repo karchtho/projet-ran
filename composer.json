@@ -1,0 +1,15 @@
+{
+    "name": "projet-ran/app",
+    "description": "Projet RAN",
+    "type": "project",
+    "require-dev": {
+        "phpdocumentor/phpdocumentor": "^3.8"
+    },
+    "scripts": {
+        "docs": "phpdoc",
+        "docs:serve": "php -S localhost:8080 -t docs/api"
+    },
+    "config": {
+        "bin-dir": "vendor/bin"
+    }
+}

@@ -12,9 +12,9 @@ echo "Création de l'arborescence pour $PROJECT_NAME dans $PROJECT_PATH"
 mkdir "$PROJECT_PATH"
 
 #Dossiers
-mkdir -p "$PROJECT_PATH"/{app/{controllers,models,views/{home,user},core},public/assets/{css,js},uploads/{image,documents},storage/{logs,cache},config,docs/{projet,technique,utilisateur},tests,vendor,.gitlab/issue_templates,scripts}
+mkdir -p "$PROJECT_PATH"/{app/{controllers,models,views/{home,user},core},public/assets/{css,js},uploads/{image,documents},storage/{logs,cache},config,docs/{projet,technique,utilisateur},tests,.gitlab/issue_templates,scripts}
 #Fichiers
-touch "$PROJECT_PATH"/{.gitignore,composer.json,package.json,README.md,LICENSE}
+touch "$PROJECT_PATH"/{.gitignore,LICENSE}
 touch "$PROJECT_PATH"/app/controllers/{homecontroller.php,usercontroller.php}
 touch "$PROJECT_PATH"/app/models/{user.php,product.php}
 touch "$PROJECT_PATH"/app/views/home/index.php
