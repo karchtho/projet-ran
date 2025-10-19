@@ -114,6 +114,8 @@ Voici un liste exhaustives des extensions retenues pour ce projet :
 
     - Prettier - *Formatage automatique du code*
 
+    - es6-string-html - *Coloration syntaxique de tmplate litterals*
+
 - **PHP**
 
     - PHP Intelephense - IntelliSense avancé, autocomplétion et refactoring pour PHP*

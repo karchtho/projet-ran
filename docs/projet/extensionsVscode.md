@@ -9,6 +9,7 @@ code --install-extension formulahendry.auto-rename-tag
 code --install-extension ecmel.vscode-html-css
 code --install-extension ritwickdey.liveserver
 code --install-extension esbenp.prettier-vscode
+code --install-extension tobermory.es6-string-html
 
 #Extensions Base de données
 code --install-extension formulahendry.vscode-mysql
