@@ -1,0 +1,19 @@
+// Import Bootstrap's required files first
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/variables-dark";
+@import "~bootstrap/scss/maps";
+@import "~bootstrap/scss/mixins";
+@import "~bootstrap/scss/root";
+
+// Import only the utilities you need
+@import "~bootstrap/scss/utilities";
+
+// Optional: CSS reset
+@import "~bootstrap/scss/reboot";
+
+// Optional: Containers
+@import "~bootstrap/scss/containers";
+
+// Optional: Grid system
+@import "~bootstrap/scss/grid";

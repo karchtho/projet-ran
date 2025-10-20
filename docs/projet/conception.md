@@ -79,11 +79,11 @@ Les éléments de configuration et architecture n'ont pas changé depuis le dern
 -- ================================================
 -- Configuration de la base de données
 -- ================================================
-CREATE DATABASE IF NOT EXISTS loisirs_co 
+CREATE DATABASE IF NOT EXISTS loisirs-co 
 CHARACTER SET utf8mb4 
 COLLATE utf8mb4_unicode_ci;
 
-USE loisirs_co;
+USE loisirs-co;
 
 -- ================================================
 -- Table des adhérents

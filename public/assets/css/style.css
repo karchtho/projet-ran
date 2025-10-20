@@ -1,0 +1,288 @@
+/* Mise en place des propriotés root (depuis figma) */
+:root {
+  --color-primary: #E77000;
+  --color-primary-hover: #C75F00;
+  --color-secondary: #2C3E50;
+  --color-secondary-hover: #1A252F;
+  --color-tertiary: #F8F9FA;
+  --color-captions: rgba(0, 0, 0, 0.8);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-succes: #0B9A2C;
+  --color-succes-hover: #087A22;
+  --color-danger: #EA1D21;
+  --color-danger-hover: #C41519;
+  --color-warning: #FFC107;
+  --color-warning-hover: #E0A800;
+  --size-h1: 4rem;
+  --size-h2: 3.2rem;
+  --size-h3: 2.4rem;
+  --size-nav: 1.8rem;
+  --size-body: 1.6rem;
+  --size-captions: 1.4rem;
+  --shadow-cta: 0px 1px 2px rgba(0, 0, 0, 0.08), 0px 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-cta-hover: 0px 2px 4px rgba(0, 0, 0, 0.1), 0px 4px 8px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.12), 0px 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0px 2px 4px -1px rgba(0, 0, 0, 0.06), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* font-face */
+@font-face {
+  font-family: "Noto Sans";
+  src: url(../fonts/NotoSans-VariableFont_wdth\,wght.ttf);
+}
+
+/* Reset CSS basique */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+html {
+  font-size: 10px;
+  font-family: "Noto Sans", sans-serif;
+}
+
+/* Typography */
+
+h1 {
+  font-size: var(--size-h1);
+  color: var(--color-secondary);
+}
+
+h2 {
+  font-size: var(--size-h2);
+}
+
+h3 {
+  font-size: var(--size-h3);
+}
+
+p,
+ul,
+ol,
+a {
+  font-size: var(--size-body);
+}
+
+.caption {
+  font-size: var(--size-captions);
+  color: var(--color-captions);
+}
+
+
+/* Bootstrap-style CTA Buttons */
+.cta {
+  display: inline-block;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: white;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.8rem 2.4rem;
+  box-shadow: var(--shadow-cta);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.cta:hover {
+  box-shadow: var(--shadow-cta-hover);
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+/* Primary Button */
+.cta-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.cta-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Secondary Button */
+.cta-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+.cta-secondary:hover {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+}
+
+/* Success Button */
+.cta-success {
+  background-color: var(--color-succes);
+  border-color: var(--color-succes);
+}
+
+.cta-success:hover {
+  background-color: var(--color-succes-hover);
+  border-color: var(--color-succes-hover);
+}
+
+/* Danger Button */
+.cta-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.cta-danger:hover {
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+/* Warning Button */
+.cta-warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: #000;
+}
+
+.cta-warning:hover {
+  background-color: var(--color-warning-hover);
+  border-color: var(--color-warning-hover);
+  color: #000;
+}
+
+/* Outline Buttons */
+.cta-outline-primary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.cta-outline-primary:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.cta-outline-secondary {
+  background-color: transparent;
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.cta-outline-secondary:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: white;
+}
+
+/* Button Sizes */
+.cta-sm {
+  padding: 0.4rem 1.6rem;
+  font-size: 1.4rem;
+}
+
+.cta-lg {
+  padding: 1.2rem 3.2rem;
+  font-size: 1.8rem;
+}
+
+/* Disabled State */
+.cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+
+/* Header style, mobile first */
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.2rem 0;
+  background-color: var(--color-tertiary);
+}
+
+header nav {
+  position: fixed;
+  bottom: 0;
+  padding: 1.2rem 4.8rem;
+  background-color: var(--color-tertiary);
+}
+
+header ul {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.8rem;
+}
+
+header li span {
+  display: none;
+}
+

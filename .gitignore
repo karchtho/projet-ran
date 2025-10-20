@@ -1,5 +1,34 @@
-host_transfert
+# Environment & Config
+.env
+.env.local
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build artifacts
 .phpdoc/
 /docs/api/
-/vendor/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled CSS (optional - uncomment if you want to ignore compiled files)
+# /public/assets/css/main.css
+# /public/assets/css/main.css.map
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+host_transfert
+*.log
+*.tmp
+
+# Composer
 composer.lock
