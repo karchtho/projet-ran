@@ -135,6 +135,7 @@ class Router
     {
         http_response_code(404);
         echo "Page non trouvée";
+        // TODO:
         // Tu pourras plus tard afficher une vraie page d'erreur
     }
 }
