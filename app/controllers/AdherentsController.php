@@ -1,7 +1,7 @@
 <?php
 // Dans app/Controllers/AdherentsController.php
 
-class AdherentsController {
+class AdherentsController extends BaseController {
     
     // Affichage de la liste des adhérents
     public function index() {
@@ -69,20 +69,5 @@ class AdherentsController {
                 'derniere_participation' => '2025-10-20'
             ]
         ];
-    }
-    
-    // Méthode utilitaire pour charger les vues
-    private function loadView($viewPath, $data = []) {
-        extract($data);
-        
-        $viewFile = "../app/views/{$viewPath}.php";
-        
-        if (file_exists($viewFile)) {
-            require_once "../app/views/layout/header.php";
-            require_once $viewFile;
-            require_once "../app/views/layout/footer.php";
-        } else {
-            echo "Erreur : Vue '{$viewPath}' introuvable";
-        }
     }
 }

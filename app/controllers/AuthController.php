@@ -1,5 +1,5 @@
 <?php
-class AuthController {
+class AuthController extends BaseController {
     
     // Affichage du formulaire de connexion
     public function showLogin() {
@@ -73,6 +73,7 @@ class AuthController {
         return false;
 
         /* VERSION SÉCURISÉE (à réactiver plus tard) :
+        TODO: C'est par ici
         $validUsers = [
             'admin' => [
                 'id' => 1,
@@ -123,24 +124,6 @@ class AuthController {
     private function redirectToDashboard() {
         header('Location: /');
         exit;
-    }
-    
-    // Méthode utilitaire pour charger les vues avec header et footer
-    private function loadView($viewPath, $data = []) {
-        // Extraction des données pour les rendre disponibles dans la vue
-        extract($data);
-
-        // Construction du chemin vers le fichier de vue
-        $viewFile = "../app/views/{$viewPath}.php";
-
-        // Vérification que le fichier de vue existe
-        if (file_exists($viewFile)) {
-            require_once "../app/views/layout/header.php";
-            require_once $viewFile;
-            require_once "../app/views/layout/footer.php";
-        } else {
-            echo "Erreur : Vue '{$viewPath}' introuvable";
-        }
     }
 }
 ?>

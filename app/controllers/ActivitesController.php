@@ -1,7 +1,7 @@
 <?php
 // Dans app/Controllers/ActivitesController.php - version enrichie
 
-class ActivitesController {
+class ActivitesController extends BaseController {
     
     // Vue d'ensemble de toutes les activités (inchangée)
     public function index() {
@@ -195,21 +195,6 @@ class ActivitesController {
         ];
         
         return $toutesSeances[$activiteId] ?? [];
-    }
-    
-    // Méthode utilitaire pour charger les vues (inchangée)
-    private function loadView($viewPath, $data = []) {
-        extract($data);
-        
-        $viewFile = "../app/views/{$viewPath}.php";
-        
-        if (file_exists($viewFile)) {
-            require_once "../app/views/layout/header.php";
-            require_once $viewFile;
-            require_once "../app/views/layout/footer.php";
-        } else {
-            echo "Erreur : Vue '{$viewPath}' introuvable";
-        }
     }
 }
 ?>
