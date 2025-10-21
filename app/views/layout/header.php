@@ -7,32 +7,43 @@
   <title><?= $pageTitle ?? 'Loisirs&Co' ?></title>
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
   <header>
     <img src="../assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
-    <nav>
-      <ul>
-        <li>
-          <a href="http://" class="cta cta-secondary">
-            <img src="../assets/img/icon/home.svg" alt="">
-            <span>Dashboard</span>
-          </a>
-        </li>
-        <li>
-          <a href="http://" class="cta cta-secondary">
-            <img src="../assets/img/icon/activites.svg" alt="">
-            <span>Activités</span>
-          </a>
+    <?php if ($isAuthenticated): ?>
+      <nav>
+        <ul>
+          <li>
+            <a href="/" class="cta cta-secondary nav-link <?php echo (isset($currentPage) && $currentPage === 'home') ? 'active' : ''; ?>">
+              <i class="fa-solid fa-house"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
 
-        </li>
-        <li>
-          <a href="http://" class="cta cta-secondary">
-            <img src="../assets/img/icon/adherents.svg" alt="">
-            <span>Adhérents</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+          <li>
+            <a href="/activites" class="cta cta-secondary nav-link <?php echo (isset($currentPage) && $currentPage === 'activites') ? 'active' : ''; ?>">
+              <i class="fa-solid fa-bicycle"></i>
+              <span>Activités</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="/adherents" class="cta cta-secondary nav-link <?php echo (isset($currentPage) && $currentPage === 'adherents') ? 'active' : ''; ?>">
+              <i class="fa-solid fa-users"></i>
+              <span>Adhérents</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="/auth/logout" class="cta cta-danger">
+              <i class="fa-solid fa-xmark"></i>
+            </a>
+          </li>
+          
+        </ul>
+      </nav>
+    <?php endif ?>
   </header>

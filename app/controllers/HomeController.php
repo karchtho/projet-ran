@@ -25,6 +25,8 @@ class HomeController {
         // Plus tard, tu appelleras tes modèles pour récupérer les vraies données
         return [
             'pageTitle' => 'Tableau de bord - Loisirs&Co',
+            'currentPage' => 'home',
+            'isAuthenticated' => Auth::isAuthenticated(),
             'userName' => $_SESSION['user_name'] ?? 'Utilisateur',
             'activitesCount' => 12, // Sera récupéré du modèle Activite
             'adherentsCount' => 125, // Sera récupéré du modèle Adherent
@@ -32,18 +34,19 @@ class HomeController {
         ];
     }
     
-    // Méthode utilitaire pour charger les vues
+    // Méthode utilitaire pour charger les vues avec header et footer
     private function loadView($viewPath, $data = []) {
         // Extraction des données pour les rendre disponibles dans la vue
         extract($data);
-        
+
         // Construction du chemin vers le fichier de vue
         $viewFile = "../app/views/{$viewPath}.php";
-        
+
         // Vérification que le fichier de vue existe
         if (file_exists($viewFile)) {
-            // Inclusion de la vue avec les données extraites
+            require_once "../app/views/layout/header.php";
             require_once $viewFile;
+            require_once "../app/views/layout/footer.php";
         } else {
             // Gestion d'erreur si la vue n'existe pas
             echo "Erreur : Vue '{$viewPath}' introuvable";

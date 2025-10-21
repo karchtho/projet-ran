@@ -1,0 +1,215 @@
+<?php
+// Dans app/Controllers/ActivitesController.php - version enrichie
+
+class ActivitesController {
+    
+    // Vue d'ensemble de toutes les activités (inchangée)
+    public function index() {
+        $viewData = [
+            'pageTitle' => 'Gestion des Activités - Loisirs&Co',
+            'pageContext' => 'activites',
+            'bodyClass' => 'activites-page',
+            'currentPage' => 'activites',
+            'isAuthenticated' => Auth::isAuthenticated(),
+            'activites' => $this->getActivitesData()
+        ];
+
+        $this->loadView('activites/index', $viewData);
+    }
+    
+    // Vue détaillée d'une activité spécifique avec ses séances
+    public function show($activiteId) {
+        // Récupération des données de l'activité spécifique
+        $activite = $this->getActiviteById($activiteId);
+        
+        // Si l'activité n'existe pas, redirection vers la liste
+        if (!$activite) {
+            header('Location: /activites');
+            exit;
+        }
+        
+        // Récupération des séances liées à cette activité
+        $seances = $this->getSeancesByActivite($activiteId);
+        
+        $viewData = [
+            'pageTitle' => $activite['nom'] . ' - Détails de l\'activité',
+            'pageContext' => 'activites',
+            'bodyClass' => 'activite-details-page',
+            'currentPage' => 'activites',
+            'isAuthenticated' => Auth::isAuthenticated(),
+            'activite' => $activite,
+            'seancesAVenir' => array_filter($seances, function($seance) {
+                return strtotime($seance['date']) >= strtotime('today');
+            }),
+            'seancesPassees' => array_filter($seances, function($seance) {
+                return strtotime($seance['date']) < strtotime('today');
+            })
+        ];
+        
+        $this->loadView('activites/details', $viewData);
+    }
+    
+    // Données factices des activités pour le développement
+    private function getActivitesData() {
+        return [
+            [
+                'id' => 1,
+                'nom' => 'Escalade',
+                'coutUnitaire' => 8.50,
+                'prixUnitaire' => 20.00,
+                'description' => 'Escalade en salle et en extérieur pour tous niveaux',
+                'nombreSeances' => 24,
+                'participants' => 45,
+                'prochaine_seance' => '2025-10-21 14:00'
+            ],
+            [
+                'id' => 2,
+                'nom' => 'Raquette',
+                'coutUnitaire' => 5.00,
+                'prixUnitaire' => 15.00,
+                'description' => 'Randonnées en raquettes dans les Vosges',
+                'nombreSeances' => 12,
+                'participants' => 28,
+                'prochaine_seance' => '2025-10-23 09:00'
+            ],
+            [
+                'id' => 3,
+                'nom' => 'Cirque',
+                'coutUnitaire' => 12.00,
+                'prixUnitaire' => 25.00,
+                'description' => 'Initiation aux arts du cirque : jonglage, acrobaties',
+                'nombreSeances' => 18,
+                'participants' => 35,
+                'prochaine_seance' => '2025-10-22 10:00'
+            ],
+            [
+                'id' => 4,
+                'nom' => 'Rock acrobatique',
+                'coutUnitaire' => 10.00,
+                'prixUnitaire' => 22.00,
+                'description' => 'Danse rock avec figures acrobatiques',
+                'nombreSeances' => 16,
+                'participants' => 20,
+                'prochaine_seance' => '2025-10-21 16:30'
+            ],
+            [
+                'id' => 5,
+                'nom' => 'Tricot',
+                'coutUnitaire' => 3.00,
+                'prixUnitaire' => 8.00,
+                'description' => 'Ateliers de tricot créatif et traditionnel',
+                'nombreSeances' => 30,
+                'participants' => 18,
+                'prochaine_seance' => '2025-10-22 14:30'
+            ]
+        ];
+    }
+    
+    // Récupération d'une activité spécifique par son ID
+    private function getActiviteById($id) {
+        $activites = $this->getActivitesData();
+        
+        foreach ($activites as $activite) {
+            if ($activite['id'] == $id) {
+                return $activite;
+            }
+        }
+        
+        return null; // Activité non trouvée
+    }
+    
+    // Récupération des séances d'une activité spécifique
+    private function getSeancesByActivite($activiteId) {
+        // Données factices des séances organisées par activité
+        $toutesSeances = [
+            1 => [ // Escalade
+                [
+                    'id' => 1,
+                    'date' => '2025-10-21',
+                    'heureDebut' => '14:00',
+                    'heureFin' => '16:00',
+                    'participants' => 8,
+                    'maxParticipants' => 12,
+                    'statut' => 'confirmee',
+                    'lieu' => 'Salle d\'escalade principale'
+                ],
+                [
+                    'id' => 6,
+                    'date' => '2025-10-18',
+                    'heureDebut' => '14:00',
+                    'heureFin' => '16:00',
+                    'participants' => 10,
+                    'maxParticipants' => 12,
+                    'statut' => 'terminee',
+                    'lieu' => 'Salle d\'escalade principale'
+                ]
+            ],
+            2 => [ // Raquette
+                [
+                    'id' => 5,
+                    'date' => '2025-10-23',
+                    'heureDebut' => '09:00',
+                    'heureFin' => '12:00',
+                    'participants' => 10,
+                    'maxParticipants' => 15,
+                    'statut' => 'confirmee',
+                    'lieu' => 'Départ parking de la Schlucht'
+                ]
+            ],
+            3 => [ // Cirque
+                [
+                    'id' => 3,
+                    'date' => '2025-10-22',
+                    'heureDebut' => '10:00',
+                    'heureFin' => '12:00',
+                    'participants' => 15,
+                    'maxParticipants' => 20,
+                    'statut' => 'confirmee',
+                    'lieu' => 'Grande salle polyvalente'
+                ]
+            ],
+            4 => [ // Rock acrobatique
+                [
+                    'id' => 2,
+                    'date' => '2025-10-21',
+                    'heureDebut' => '16:30',
+                    'heureFin' => '18:00',
+                    'participants' => 12,
+                    'maxParticipants' => 15,
+                    'statut' => 'confirmee',
+                    'lieu' => 'Studio de danse'
+                ]
+            ],
+            5 => [ // Tricot
+                [
+                    'id' => 4,
+                    'date' => '2025-10-22',
+                    'heureDebut' => '14:30',
+                    'heureFin' => '16:30',
+                    'participants' => 6,
+                    'maxParticipants' => 10,
+                    'statut' => 'en_attente',
+                    'lieu' => 'Salle de réunion'
+                ]
+            ]
+        ];
+        
+        return $toutesSeances[$activiteId] ?? [];
+    }
+    
+    // Méthode utilitaire pour charger les vues (inchangée)
+    private function loadView($viewPath, $data = []) {
+        extract($data);
+        
+        $viewFile = "../app/views/{$viewPath}.php";
+        
+        if (file_exists($viewFile)) {
+            require_once "../app/views/layout/header.php";
+            require_once $viewFile;
+            require_once "../app/views/layout/footer.php";
+        } else {
+            echo "Erreur : Vue '{$viewPath}' introuvable";
+        }
+    }
+}
+?>

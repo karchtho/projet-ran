@@ -51,8 +51,7 @@ body {
 img,
 picture,
 video,
-canvas,
-svg {
+canvas {
   display: block;
   max-width: 100%;
 }
@@ -77,6 +76,8 @@ h6 {
 ul,
 ol {
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 a {
@@ -276,10 +277,18 @@ header nav {
   background-color: var(--color-tertiary);
 }
 
+header .cta-danger i {
+  margin: auto;
+}
+
+header .active {
+  color: var(--color-primary);
+}
+
 header ul {
   display: flex;
   justify-content: space-between;
-  gap: 1.8rem;
+  gap: 1.2rem;
 }
 
 header li span {

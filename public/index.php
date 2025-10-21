@@ -10,6 +10,8 @@ require_once '../app/core/Auth.php';
 require_once '../app/core/Router.php';
 require_once '../app/controllers/AuthController.php';
 require_once '../app/controllers/HomeController.php';
+require_once '../app/controllers/ActivitesController.php';
+require_once '../app/controllers/AdherentsController.php';
 
 // Récupération de l'URL demandée par l'utilisateur
 $requestUri = $_SERVER['REQUEST_URI'];
@@ -17,4 +19,3 @@ $requestUri = $_SERVER['REQUEST_URI'];
 // Création et exécution du routeur
 $router = new Router();
 $router->handleRequest($requestUri);
-?>

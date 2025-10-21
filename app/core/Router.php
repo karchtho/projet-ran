@@ -3,23 +3,23 @@ class Router
 {
 
     // Méthode principale qui gère une demande
+    // Adaptation de handleRequest pour gérer le nouveau format de retour
     public function handleRequest($uri)
     {
         $cleanUri = $this->cleanUri($uri);
         $segments = $this->parseUri($cleanUri);
 
-        // Vérification des routes spéciales en premier
         $specialRoute = $this->handleSpecialRoutes($segments);
 
         if ($specialRoute) {
-            list($controllerName, $actionName) = $specialRoute;
+            list($controllerName, $actionName, $params) = $specialRoute;
         } else {
-            // Logique standard si aucune route spéciale
             $controllerName = $this->getControllerName($segments);
             $actionName = $this->getActionName($segments);
+            $params = [];
         }
 
-        $this->executeAction($controllerName, $actionName);
+        $this->executeAction($controllerName, $actionName, $params);
     }
 
     // Nettoie l'URI en supprimant les paramètres et normalisant le format
@@ -27,6 +27,12 @@ class Router
     {
         // Suppression des paramètres GET (tout ce qui suit ?)
         $uri = strtok($uri, '?');
+
+        // Suppression du préfixe /projet-ran/public/ si présent
+        $uri = str_replace('/projet-ran/public/', '', $uri);
+
+        // Suppression du préfixe /public/ si présent (au cas où)
+        $uri = str_replace('/public/', '', $uri);
 
         // Suppression des slashes en début et fin pour normaliser
         return trim($uri, '/');
@@ -74,7 +80,7 @@ class Router
     {
         // Si pas de segments, c'est la page d'accueil
         if (empty($segments)) {
-            return ['HomeController', 'index'];
+            return ['HomeController', 'index', []];
         }
 
         // Gestion spéciale des routes d'authentification
@@ -82,14 +88,23 @@ class Router
             if (count($segments) === 1 || $segments[1] === 'login') {
                 // Si c'est un POST, on traite le formulaire, sinon on affiche
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                    return ['AuthController', 'processLogin'];
+                    return ['AuthController', 'processLogin', []];
                 }
-                return ['AuthController', 'showLogin'];
+                return ['AuthController', 'showLogin', []];
             }
 
             if ($segments[1] === 'logout') {
-                return ['AuthController', 'logout'];
+                return ['AuthController', 'logout', []];
             }
+        }
+
+        // Gestion des routes avec paramètres (ex: /activites/show/1)
+        if (count($segments) >= 3) {
+            $controllerName = ucfirst($segments[0]) . 'Controller';
+            $actionName = $segments[1];
+            // Tous les segments après l'action sont des paramètres
+            $params = array_slice($segments, 2);
+            return [$controllerName, $actionName, $params];
         }
 
         // Si aucune route spéciale, retourne null pour utiliser la logique standard
@@ -97,27 +112,24 @@ class Router
     }
 
     // Exécute l'action déterminée
-    private function executeAction($controllerName, $actionName)
+    // Adaptation de executeAction pour gérer les paramètres
+    private function executeAction($controllerName, $actionName, $params = [])
     {
-        // Vérification que le contrôleur existe
         if (!class_exists($controllerName)) {
             $this->handleNotFound();
             return;
         }
 
-        // Création d'une instance du contrôleur
         $controller = new $controllerName();
 
-        // Vérification que la méthode existe
         if (!method_exists($controller, $actionName)) {
             $this->handleNotFound();
             return;
         }
 
-        // Exécution de l'action
-        $controller->$actionName();
+        // Appel de la méthode avec les paramètres extraits de l'URL
+        call_user_func_array([$controller, $actionName], $params);
     }
-
     // Gestion des erreurs 404
     private function handleNotFound()
     {

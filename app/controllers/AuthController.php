@@ -8,19 +8,20 @@ class AuthController {
             $this->redirectToDashboard();
             return;
         }
-        
+
         // Récupération du message d'erreur s'il y en a un depuis la session
         $errorMessage = $_SESSION['login_error'] ?? null;
-        
+
         // Nettoyage du message d'erreur après récupération pour éviter qu'il persiste
         unset($_SESSION['login_error']);
-        
+
         // Préparation des données pour la vue de connexion
         $viewData = [
             'pageTitle' => 'Connexion - Loisirs&Co',
+            'isAuthenticated' => false, // Pas authentifié sur la page de login
             'errorMessage' => $errorMessage
         ];
-        
+
         // Chargement de la vue avec les données préparées
         $this->loadView('auth/login', $viewData);
     }
@@ -58,8 +59,20 @@ class AuthController {
     
     // Vérification des identifiants contre la base de données
     private function authenticateUser($identifier, $password) {
-        // Pour l'instant, simulation avec des données codées en dur
-        // Plus tard, tu remplaceras cela par une vraie requête à la base de données
+        // AUTHENTIFICATION SIMPLIFIÉE POUR LE DÉVELOPPEMENT
+        // N'importe quel identifiant/mot de passe fonctionne
+        // TODO: Remplacer par une vraie authentification en production
+
+        if (!empty($identifier) && !empty($password)) {
+            return [
+                'id' => 1,
+                'nom' => ucfirst($identifier) // Utilise l'identifiant comme nom
+            ];
+        }
+
+        return false;
+
+        /* VERSION SÉCURISÉE (à réactiver plus tard) :
         $validUsers = [
             'admin' => [
                 'id' => 1,
@@ -67,24 +80,22 @@ class AuthController {
                 'password' => password_hash('admin123', PASSWORD_DEFAULT)
             ]
         ];
-        
-        // Vérification si l'identifiant existe
+
         if (!isset($validUsers[$identifier])) {
             return false;
         }
-        
+
         $user = $validUsers[$identifier];
-        
-        // Vérification du mot de passe avec la fonction sécurisée de PHP
+
         if (password_verify($password, $user['password'])) {
-            // Retour des informations utilisateur sans le mot de passe
             return [
                 'id' => $user['id'],
                 'nom' => $user['nom']
             ];
         }
-        
+
         return false;
+        */
     }
     
     // Déconnexion de l'utilisateur
@@ -114,17 +125,19 @@ class AuthController {
         exit;
     }
     
-    // Méthode utilitaire pour charger les vues (identique à celle du HomeController)
+    // Méthode utilitaire pour charger les vues avec header et footer
     private function loadView($viewPath, $data = []) {
         // Extraction des données pour les rendre disponibles dans la vue
         extract($data);
-        
+
         // Construction du chemin vers le fichier de vue
         $viewFile = "../app/views/{$viewPath}.php";
-        
+
         // Vérification que le fichier de vue existe
         if (file_exists($viewFile)) {
+            require_once "../app/views/layout/header.php";
             require_once $viewFile;
+            require_once "../app/views/layout/footer.php";
         } else {
             echo "Erreur : Vue '{$viewPath}' introuvable";
         }
