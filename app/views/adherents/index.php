@@ -1,5 +1,4 @@
 <main>
-    <h1>Gestion des Adhérents</h1>
 
     <div class="adherents-list">
         <?php if (!empty($adherents)): ?>

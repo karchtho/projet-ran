@@ -1,5 +1,4 @@
 <main>
-    <h1><?= htmlspecialchars($activite['nom']) ?></h1>
 
     <div class="activite-details">
         <p><strong>Description :</strong> <?= htmlspecialchars($activite['description']) ?></p>

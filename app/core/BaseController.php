@@ -17,9 +17,17 @@ class BaseController
 
         // Vérification que le fichier de vue existe
         if (file_exists($viewFile)) {
+            if ($data["h1"] !== "Connexion") {
+            require_once "../app/views/layout/header.php";
+            require_once '../app/views/layout/pageHeader.php';
+            require_once $viewFile;
+            require_once "../app/views/layout/footer.php";
+            } else {
             require_once "../app/views/layout/header.php";
             require_once $viewFile;
             require_once "../app/views/layout/footer.php";
+            }
+
         } else {
             // Gestion d'erreur si la vue n'existe pas
             echo "Erreur : Vue '{$viewPath}' introuvable";

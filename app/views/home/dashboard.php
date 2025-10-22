@@ -1,6 +1,5 @@
 <main>
     <div class="dashboard">
-        <h1>Tableau de bord</h1>
 
         <p>Bienvenue <?= htmlspecialchars($userName) ?> !</p>
 

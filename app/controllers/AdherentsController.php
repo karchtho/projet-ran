@@ -1,24 +1,38 @@
 <?php
 // Dans app/Controllers/AdherentsController.php
 
-class AdherentsController extends BaseController {
-    
+class AdherentsController extends BaseController
+{
+
     // Affichage de la liste des adhérents
-    public function index() {
+    public function index()
+    {
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
             'pageContext' => 'adherents',
-            'bodyClass' => 'adherents-page',
+            'bodyId' => 'adherents-page',
             'currentPage' => 'adherents',
             'isAuthenticated' => Auth::isAuthenticated(),
-            'adherents' => $this->getAdherentsData()
+            'adherents' => $this->getAdherentsData(),
+            'h1' => 'Adhérents',
+
+            // Search group, pour la barre de recherche d'en-tete
+            'searchConfig' => [
+                'action' => '/adherents',
+                'type' => 'd\'adhérent(e)s',
+                'add' => 'un(e) adhérent(e)',
+                'id' => 'adherent',
+/* TODO: */     'option' => 'nom adhérent à rendre dynamique', 
+                'placeholder' => 'Filtrer les activités'
+            ]
         ];
 
         $this->loadView('adherents/index', $viewData);
     }
-    
+
     // Données factices des adhérents pour le développement
-    private function getAdherentsData() {
+    private function getAdherentsData()
+    {
         return [
             [
                 'id' => 1,

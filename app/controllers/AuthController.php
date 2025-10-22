@@ -18,8 +18,10 @@ class AuthController extends BaseController {
         // Préparation des données pour la vue de connexion
         $viewData = [
             'pageTitle' => 'Connexion - Loisirs&Co',
+            'bodyId' => 'login',
             'isAuthenticated' => false, // Pas authentifié sur la page de login
-            'errorMessage' => $errorMessage
+            'errorMessage' => $errorMessage,
+            'h1' => 'Connexion'
         ];
 
         // Chargement de la vue avec les données préparées
@@ -35,8 +37,8 @@ class AuthController extends BaseController {
         }
         
         // Récupération et nettoyage des données du formulaire
-        $identifier = trim($_POST['identifier'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $identifier = trim($_POST['userName']);
+        $password = $_POST['userPass'] ?? '';
         
         // Validation de base des données reçues
         if (empty($identifier) || empty($password)) {

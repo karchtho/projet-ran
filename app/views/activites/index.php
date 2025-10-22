@@ -1,5 +1,6 @@
 <main>
-    <h1>Gestion des Activités</h1>
+    
+
 
     <div class="activites-list">
         <?php if (!empty($activites)): ?>

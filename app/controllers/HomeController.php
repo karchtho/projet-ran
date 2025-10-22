@@ -26,6 +26,8 @@ class HomeController extends BaseController {
         return [
             'pageTitle' => 'Tableau de bord - Loisirs&Co',
             'currentPage' => 'home',
+            'bodyId' => 'dashboard',
+            'h1' => 'Tableau de bord',
             'isAuthenticated' => Auth::isAuthenticated(),
             'userName' => $_SESSION['user_name'] ?? 'Utilisateur',
             'activitesCount' => 12, // Sera récupéré du modèle Activite

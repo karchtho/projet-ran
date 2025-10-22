@@ -113,7 +113,7 @@ h1 {
   color: var(--color-secondary);
   font-weight: var(--fw-h1);
   font-family: "Noto Sans", sans-serif;
-
+  text-transform: capitalize;
 }
 
 h2 {
@@ -134,7 +134,8 @@ ol,
 a,
 label,
 input,
-textarea {
+textarea,
+select {
   font-size: var(--size-body);
   font-family: "Noto Sans", sans-serif;
 }
@@ -147,7 +148,8 @@ textarea {
 
 label,
 input,
-textarea {
+textarea,
+select {
   border-radius: 10px;
   padding: 0.8rem 0.4rem;
 }
@@ -322,7 +324,7 @@ header li span {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 80vh;
   padding: 0 20px;
 }
 

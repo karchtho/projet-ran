@@ -1,56 +1,121 @@
 <?php
 // Dans app/Controllers/ActivitesController.php - version enrichie
 
-class ActivitesController extends BaseController {
-    
-    // Vue d'ensemble de toutes les activités (inchangée)
-    public function index() {
+class ActivitesController extends BaseController
+{
+
+    // Vue d'ensemble de toutes les activités
+    public function index()
+    {
+        // Récupérer les infos pour le select
+        $allActivites = $this->getActivitesData();
+
+        // Vérifier si une activité a été sélectionnée dans le select
+        $activiteId = $_GET['activite_id'] ?? null;
+
+        // Si une activité est sélectionnée, rediriger vers la page détails
+        if ($activiteId) {
+            header('Location: /activites/show/' . $activiteId);
+            exit;
+        }
+
+        // Sinon, afficher toutes les activités
         $viewData = [
             'pageTitle' => 'Gestion des Activités - Loisirs&Co',
             'pageContext' => 'activites',
-            'bodyClass' => 'activites-page',
+            'bodyId' => 'activites-page',
             'currentPage' => 'activites',
+            'h1' => 'Activités',
             'isAuthenticated' => Auth::isAuthenticated(),
-            'activites' => $this->getActivitesData()
+
+            // Données pour la liste (toutes les activités)
+            'activites' => $allActivites,
+
+            // Données pour le select du pageheader (générique)
+            'selectOptions' => $allActivites,
+            'filtreActif' => null,
+
+            'searchConfig' => [
+                'action' => '/activites',
+                'type' => 'd\'activité',
+                'add' => 'une activité',
+                'id' => 'activite',
+                'option' => 'Toutes les activités',
+                'placeholder' => 'Sélectionner une activité'
+            ]
         ];
 
         $this->loadView('activites/index', $viewData);
     }
-    
+
     // Vue détaillée d'une activité spécifique avec ses séances
-    public function show($activiteId) {
+    public function show($activiteId)
+    {
+        // Récupération de toutes les activités pour le select
+        $allActivites = $this->getActivitesData();
+
+        // Vérifier si une nouvelle activité a été sélectionnée via le select
+        $nouvelleActiviteId = $_GET['activite_id'] ?? null;
+
+        // Si "Toutes les activités" est sélectionné (valeur vide), retourner à la liste
+        if (isset($_GET['activite_id']) && $_GET['activite_id'] === '') {
+            header('Location: /activites');
+            exit;
+        }
+
+        // Si une nouvelle activité est sélectionnée, rediriger vers cette activité
+        if ($nouvelleActiviteId && $nouvelleActiviteId != $activiteId) {
+            header('Location: /activites/show/' . $nouvelleActiviteId);
+            exit;
+        }
+
         // Récupération des données de l'activité spécifique
         $activite = $this->getActiviteById($activiteId);
-        
+
         // Si l'activité n'existe pas, redirection vers la liste
         if (!$activite) {
             header('Location: /activites');
             exit;
         }
-        
+
         // Récupération des séances liées à cette activité
         $seances = $this->getSeancesByActivite($activiteId);
-        
+
         $viewData = [
             'pageTitle' => $activite['nom'] . ' - Détails de l\'activité',
             'pageContext' => 'activites',
-            'bodyClass' => 'activite-details-page',
+            'bodyId' => 'activite-details-page',
             'currentPage' => 'activites',
+            'h1' => $activite['nom'],
             'isAuthenticated' => Auth::isAuthenticated(),
             'activite' => $activite,
-            'seancesAVenir' => array_filter($seances, function($seance) {
+            'seancesAVenir' => array_filter($seances, function ($seance) {
                 return strtotime($seance['date']) >= strtotime('today');
             }),
-            'seancesPassees' => array_filter($seances, function($seance) {
+            'seancesPassees' => array_filter($seances, function ($seance) {
                 return strtotime($seance['date']) < strtotime('today');
-            })
+            }),
+
+            // Données pour le select du pageheader (générique)
+            'selectOptions' => $allActivites,
+            'filtreActif' => $activiteId,
+
+            'searchConfig' => [
+                'action' => '/activites/show/' . $activiteId,
+                'type' => 'd\'activité',
+                'add' => 'une séance',
+                'id' => 'activite',
+                'option' => 'Toutes les activités',
+                'placeholder' => 'Changer d\'activité'
+            ]
         ];
-        
+
         $this->loadView('activites/details', $viewData);
     }
-    
+
     // Données factices des activités pour le développement
-    private function getActivitesData() {
+    private function getActivitesData()
+    {
         return [
             [
                 'id' => 1,
@@ -104,22 +169,24 @@ class ActivitesController extends BaseController {
             ]
         ];
     }
-    
+
     // Récupération d'une activité spécifique par son ID
-    private function getActiviteById($id) {
+    private function getActiviteById($id)
+    {
         $activites = $this->getActivitesData();
-        
+
         foreach ($activites as $activite) {
             if ($activite['id'] == $id) {
                 return $activite;
             }
         }
-        
+
         return null; // Activité non trouvée
     }
-    
+
     // Récupération des séances d'une activité spécifique
-    private function getSeancesByActivite($activiteId) {
+    private function getSeancesByActivite($activiteId)
+    {
         // Données factices des séances organisées par activité
         $toutesSeances = [
             1 => [ // Escalade
@@ -193,8 +260,7 @@ class ActivitesController extends BaseController {
                 ]
             ]
         ];
-        
+
         return $toutesSeances[$activiteId] ?? [];
     }
 }
-?>
