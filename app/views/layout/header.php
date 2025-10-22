@@ -12,7 +12,9 @@
 
 <body>
   <header>
-    <img src="../assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
+    <a href="/">
+          <img src="../assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
+    </a>
     <?php if ($isAuthenticated): ?>
       <nav>
         <ul>

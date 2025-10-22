@@ -71,7 +71,7 @@ CREATE TABLE Participe (
     CHECK (
         noteAppreciation IS NULL
         OR (
-            noteAppreciation >= 0
+            noteAppreciation > 0
             AND noteAppreciation <= 5
         )
     )

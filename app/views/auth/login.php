@@ -1,29 +1,30 @@
-<?php require_once '../app/views/layout/header.php'; ?>
+<main id="login-container">
 
-<main class="login-container">
-    <div class="login-box">
-        <h1>Connexion - Loisirs&Co</h1>
-
-        <?php if (isset($errorMessage)): ?>
-            <div class="error-message">
-                <?= htmlspecialchars($errorMessage) ?>
-            </div>
-        <?php endif; ?>
-
-        <form action="/auth/login" method="POST">
-            <div class="form-group">
-                <label for="identifier">Identifiant</label>
-                <input type="text" id="identifier" name="identifier" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-
-            <button type="submit" class="btn-primary">Se connecter</button>
-        </form>
+  <?php if (isset($errorMessage)): ?>
+    <div class="error-message">
+      <?= htmlspecialchars($errorMessage) ?>
     </div>
-</main>
+  <?php endif; ?>
+  <div id="login-box">
+    <h1>Connexion</h1>
+    <p class="caption">
+      Veuillez vous identifier pour accéder aux fonctionnalités administrateur
+    </p>
 
-<?php require_once '../app/views/layout/footer.php'; ?>
+    <form action="/auth/login" method="POST">
+
+      <div class="form-group">
+        <label for="userName">Votre identifiant :</label>
+        <input type="text" id="userName" name="userName" required placeholder="Identifiant">
+      </div>
+
+      <div class="form-group">
+        <label for="userPass">Votre mot de passe :</label>
+        <input type="password" id="userPass" name="userPass" required placeholder="Mot de passe">
+      </div>
+
+      <button type="submit" class="cta cta-primary">Connexion</button>
+    </form>
+  </div>
+
+</main>

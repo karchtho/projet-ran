@@ -14,11 +14,15 @@
   --color-warning: #FFC107;
   --color-warning-hover: #E0A800;
   --size-h1: 4rem;
+  --fw-h1: 700;
   --size-h2: 3.2rem;
+  --fw-h2: 600;
   --size-h3: 2.4rem;
+  --fw-h3: 500;
   --size-nav: 1.8rem;
   --size-body: 1.6rem;
   --size-captions: 1.4rem;
+  --fw-caption: 300;
   --shadow-cta: 0px 1px 2px rgba(0, 0, 0, 0.08), 0px 2px 4px rgba(0, 0, 0, 0.1);
   --shadow-cta-hover: 0px 2px 4px rgba(0, 0, 0, 0.1), 0px 4px 8px rgba(0, 0, 0, 0.15);
   --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.12), 0px 1px 2px rgba(0, 0, 0, 0.24);
@@ -39,7 +43,8 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 10px;
+
 }
 
 body {
@@ -101,37 +106,52 @@ table {
   color: white;
 }
 
-html {
-  font-size: 10px;
-  font-family: "Noto Sans", sans-serif;
-}
-
 /* Typography */
 
 h1 {
   font-size: var(--size-h1);
   color: var(--color-secondary);
+  font-weight: var(--fw-h1);
+  font-family: "Noto Sans", sans-serif;
+
 }
 
 h2 {
   font-size: var(--size-h2);
+  font-family: "Noto Sans", sans-serif;
+  font-weight: var(--fw-h2);
 }
 
 h3 {
   font-size: var(--size-h3);
+  font-family: "Noto Sans", sans-serif;
+  font-weight: var(--fw-h3);
 }
 
 p,
 ul,
 ol,
-a {
+a,
+label,
+input,
+textarea {
   font-size: var(--size-body);
+  font-family: "Noto Sans", sans-serif;
 }
 
 .caption {
   font-size: var(--size-captions);
   color: var(--color-captions);
+  font-family: "Noto Sans", sans-serif;
 }
+
+label,
+input,
+textarea {
+  border-radius: 10px;
+  padding: 0.8rem 0.4rem;
+}
+
 
 
 /* Bootstrap-style CTA Buttons */
@@ -273,6 +293,7 @@ header {
 header nav {
   position: fixed;
   bottom: 0;
+  width: 100%;
   padding: 1.2rem 4.8rem;
   background-color: var(--color-tertiary);
 }
@@ -287,11 +308,46 @@ header .active {
 
 header ul {
   display: flex;
-  justify-content: space-between;
   gap: 1.2rem;
+  justify-content: center;
+  align-items: center;
 }
 
 header li span {
   display: none;
 }
 
+/* Login */
+#login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0 20px;
+}
+
+#login-box {
+  border-radius: 10px;
+  background-color: var(--color-tertiary);
+  box-shadow: var(--shadow-card);
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#login-box form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#login-box .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.4rem;
+}
+
+#login-box .form-group label {
+  align-self: flex-start;
+}
