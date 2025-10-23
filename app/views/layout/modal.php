@@ -1,3 +1,4 @@
 <div class="modal">
-    <h1>Bonjour</h1>
+    <p>ceci est un modal
+    </p>
 </div>

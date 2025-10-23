@@ -1,18 +1,20 @@
-<div class="page-header">
+<div id="page-header">
     <h1><?= htmlspecialchars($h1 ?? $activite['nom'] ?? $adherent['nom'] ?? 'Page') ?></h1>
 
     <?php if (isset($searchConfig)): ?>
         <form action="<?= $searchConfig['action'] ?>" method="GET" class="search-form">
-            <label for="search">Recherche <?= $searchConfig['type'] ?></label>
-            <select name="<?= $searchConfig['id'] ?>_id" onchange="this.form.submit()">
-                <option value=""><?= $searchConfig['option'] ?></option>
-                <?php foreach ($selectOptions ?? [] as $option): ?>
-                    <option value="<?= $option['id'] ?>"
-                        <?= ($filtreActif == $option['id']) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($option['nom'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
+            <div class="form-group">
+                <label for="search">Recherche <?= $searchConfig['type'] ?></label>
+                <select name="<?= $searchConfig['id'] ?>_id" id=search onchange="this.form.submit()">
+                    <option value=""><?= $searchConfig['option'] ?></option>
+                    <?php foreach ($selectOptions ?? [] as $option): ?>
+                        <option value="<?= $option['id'] ?>"
+                            <?= ($filtreActif == $option['id']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($option['nom'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
         </form>
         <button type="button" class="cta cta-outline-secondary">Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i></button>
 

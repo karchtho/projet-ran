@@ -113,6 +113,23 @@ class ActivitesController extends BaseController
         $this->loadView('activites/details', $viewData);
     }
 
+    // Mapping des icônes par nom d'activité
+    private function getIconeForActivite($nomActivite)
+    {
+        $icones = [
+            'Escalade' => '<img src="./assets/img/icons/escalade_thick.svg" alt="">',
+            'Raquette' => '<i class="fa-solid fa-table-tennis-paddle-ball"></i>',
+            'Cirque' => '<i class="fa-solid fa-masks-theater"></i>',
+            'Rock acrobatique' => '<i class="fa-solid fa-music"></i>',
+            'Tricot' => '<i class="fa-solid fa-scissors"></i>',
+            'Yoga' => '<i class="fa-solid fa-spa"></i>',
+            'Poterie' => '<i class="fa-solid fa-jar"></i>',
+            'Randonnée' => '<i class="fa-solid fa-person-hiking"></i>'
+        ];
+
+        return $icones[$nomActivite] ?? 'fa-solid fa-circle-question'; // Icône par défaut si non trouvée
+    }
+
     // Données factices des activités pour le développement
     private function getActivitesData()
     {
@@ -120,6 +137,7 @@ class ActivitesController extends BaseController
             [
                 'id' => 1,
                 'nom' => 'Escalade',
+                'icone' => $this->getIconeForActivite('Escalade'),
                 'coutUnitaire' => 8.50,
                 'prixUnitaire' => 20.00,
                 'description' => 'Escalade en salle et en extérieur pour tous niveaux',
@@ -130,6 +148,7 @@ class ActivitesController extends BaseController
             [
                 'id' => 2,
                 'nom' => 'Raquette',
+                'icone' => $this->getIconeForActivite('Raquette'),
                 'coutUnitaire' => 5.00,
                 'prixUnitaire' => 15.00,
                 'description' => 'Randonnées en raquettes dans les Vosges',
@@ -140,6 +159,7 @@ class ActivitesController extends BaseController
             [
                 'id' => 3,
                 'nom' => 'Cirque',
+                'icone' => $this->getIconeForActivite('Cirque'),
                 'coutUnitaire' => 12.00,
                 'prixUnitaire' => 25.00,
                 'description' => 'Initiation aux arts du cirque : jonglage, acrobaties',
@@ -149,7 +169,8 @@ class ActivitesController extends BaseController
             ],
             [
                 'id' => 4,
-                'nom' => 'Rock acrobatique',
+                'nom' => 'Rock acro',
+                'icone' => $this->getIconeForActivite('Rock acrobatique'),
                 'coutUnitaire' => 10.00,
                 'prixUnitaire' => 22.00,
                 'description' => 'Danse rock avec figures acrobatiques',
@@ -160,6 +181,7 @@ class ActivitesController extends BaseController
             [
                 'id' => 5,
                 'nom' => 'Tricot',
+                'icone' => $this->getIconeForActivite('Tricot'),
                 'coutUnitaire' => 3.00,
                 'prixUnitaire' => 8.00,
                 'description' => 'Ateliers de tricot créatif et traditionnel',

@@ -27,6 +27,7 @@
   --shadow-cta-hover: 0px 2px 4px rgba(0, 0, 0, 0.1), 0px 4px 8px rgba(0, 0, 0, 0.15);
   --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.12), 0px 1px 2px rgba(0, 0, 0, 0.24);
   --shadow-card-hover: 0px 2px 4px -1px rgba(0, 0, 0, 0.06), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+
 }
 
 /* font-face */
@@ -34,6 +35,22 @@
   font-family: "Noto Sans";
   src: url(../fonts/NotoSans-VariableFont_wdth\,wght.ttf);
 }
+
+/* Template breakpoint standard */
+/* Petites tablettes et grands mobiles */
+@media (min-width: 576px) {}
+
+/* Tablettes */
+@media (min-width: 768px) {}
+
+/* Petits desktops */
+@media (min-width: 992px) {}
+
+/* Grands écrans */
+@media (min-width: 1200px) {}
+
+/* Très grands écrans */
+@media (min-width: 1400px) {}
 
 /* Reset CSS basique */
 * {
@@ -59,13 +76,6 @@ video,
 canvas {
   display: block;
   max-width: 100%;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
 }
 
 p,
@@ -146,19 +156,37 @@ select {
   font-family: "Noto Sans", sans-serif;
 }
 
-label,
 input,
 textarea,
 select {
+  border: 1px solid var(--color-secondary);
   border-radius: 10px;
   padding: 0.8rem 0.4rem;
+  color: var(--color-secondary);
+}
+
+input, 
+select {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(9, 20, 39, 0.1),
+              0 2px 4px rgba(0, 0, 0, 0.1);
+  outline: 0.05rem solid var(--color-secondary-hover);
+}
+
+
+
+label {
+  margin-bottom: 0.8rem;
 }
 
 
 
 /* Bootstrap-style CTA Buttons */
 .cta {
-  display: inline-block;
+  display: block;
   font-size: 1.6rem;
   font-weight: 500;
   color: white;
@@ -319,6 +347,52 @@ header li span {
   display: none;
 }
 
+/* Footer */
+footer {
+  text-align: center;
+  background-color: var(--color-tertiary);
+  padding: 1.8rem;
+}
+
+/* Standard form rules */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.4rem;
+  width: 100%;
+}
+
+.form-group select {
+  width: 100%;
+}
+
+.form-group label {
+  align-self: flex-start;
+}
+
+/* Bottom margin for nav on mobile*/
+@media screen and (max-width: 769px) {
+
+  #dashboard,
+  #activites-page,
+  #adherents-page {
+    margin-bottom: 6.6rem;
+  }
+
+}
+
+/* Page header serch and title */
+#page-header {
+  width: 80%;
+  margin: 3.2rem auto;
+}
+
+#page-header button {
+  margin: 2.4rem auto 0;
+}
+
+
 /* Login */
 #login-container {
   display: flex;
@@ -337,19 +411,62 @@ header li span {
   flex-direction: column;
   align-items: center;
 }
+
 #login-box form {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-#login-box .form-group {
+.activite-card {
+  box-shadow: var(--shadow-card);
+  transition: ease-in-out 0.3s;
+  background-color: var(--color-tertiary);
+  border-radius: 10px;
+  padding-bottom: 1.2rem;
+}
+
+.activite-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-0.5rem);
+  transition: ease-in-out 0.3s;
+}
+
+
+.activite-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-primary);
+  color: white;
+  border-radius: 10px 10px 0 0;
+  padding: 1.2rem 2.4rem;
+}
+
+.activite-header i {
+  font-size: var(--size-h3);
+}
+
+.activite-card-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 2.4rem;
+  padding:2.4rem 0.8rem;
+  gap: 1.2rem;
 }
 
-#login-box .form-group label {
-  align-self: flex-start;
+.activite-group {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.activite-card p {
+  margin-bottom: 0;
+}
+
+.cta-group {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  gap: 2.4rem;
 }
