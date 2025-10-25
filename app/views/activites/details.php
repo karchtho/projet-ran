@@ -33,7 +33,7 @@
         <div class="card-seances">
           <h2>Séances à venir</h2>
           <?php if (!empty($seancesAVenir)): ?>
-            
+
             <ul class="card-seance">
               <?php foreach ($seancesAVenir as $seance): ?>
                 <li>
@@ -49,6 +49,7 @@
                       <p><?= $seance['participants'] ?> participants</p>
                       <span><?= $seance['note'] ?></span>
                       <i class="fa-solid fa-star"></i>
+                      <i class="fa-solid fa-trash"></i>
                     </div>
                   </div>
                   
