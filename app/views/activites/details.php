@@ -30,26 +30,28 @@
       </div>
       <!-- Div pour boostrap -->
       <div class="col-12 col-lg-6">
-
+        <!-- Séances à venir -->
         <div class="cards-seances">
           <h2>Séances à venir</h2>
           <?php if (!empty($seancesAVenir)): ?>
-            <!-- Séances à venir -->
-            <ul class="card-seance">
+
+            <ul>
               <?php foreach ($seancesAVenir as $seance): ?>
-                <li>
+                <li class="card-seance">
                   <div class="seance-header">
                     <div class="left">
-                      <img src="/assets/img/icons/triangle.svg" alt="">
+                      <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                       <p>
                         <?= date('d/m/Y', strtotime($seance['date'])) ?> -
                         <?= $seance['heureDebut'] ?>
                       </p>
                     </div>
                     <div class="right">
-                      <p><?= $seance['participants'] ?> participants</p>
-                      <span><?= $seance['note'] ?></span>
-                      <i class="fa-solid fa-star"></i>
+                      <p><?= $seance['participants'] ?> pax</p>
+                      <p>
+                        <?= $seance['note'] ?>
+                        <i class="fa-solid fa-star"></i>
+                      </p>
                       <i class="fa-solid fa-trash"></i>
                     </div>
                   </div>
@@ -74,15 +76,16 @@
                               </div>
 
                             <?php else: ?>
+                              <div class="utils">
+                                <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
+                                  <?php for ($i = 1; $i <= 5; $i++): ?>
+                                    <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
+                                  <?php endfor; ?>
+                                </div>
 
-                              <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
-                                <?php for ($i = 1; $i <= 5; $i++): ?>
-                                  <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
-                                <?php endfor; ?>
-                              </div>
-
-                            <?php endif; ?>
-
+                                <?php endif; ?>
+                                <i class="fa-solid fa-trash"></i>
+                            </div>    
                           </li>
                         <?php endforeach; ?>
                       </ul>
@@ -96,26 +99,29 @@
           <?php else: ?>
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
+        </div>
+        <!-- Séances passéee -->
 
-          <!-- Séances passéee -->
-          <div class="card-seance">
-            <h2>Séances passées</h2>
+        <div class="cards-seances">
+          <h2>Séances passées</h2>
             <?php if (!empty($seancesPassees)): ?>
               <ul>
                 <?php foreach ($seancesPassees as $seance): ?>
-                  <li>
+                  <li class="card-seance">
                     <div class="seance-header">
                       <div class="left">
-                        <img src="/assets/img/icons/triangle.svg" alt="">
+                        <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                         <p>
                           <?= date('d/m/Y', strtotime($seance['date'])) ?> -
                           <?= $seance['heureDebut'] ?>
                         </p>
                       </div>
                       <div class="right">
-                        <p><?= $seance['participants'] ?> participants</p>
-                        <span><?= $seance['note'] ?></span>
-                        <i class="fa-solid fa-star"></i>
+                        <p><?= $seance['participants'] ?> pax</p>
+                        <p>
+                          <?= $seance['note'] ?>
+                          <i class="fa-solid fa-star"></i>
+                        </p>
                         <i class="fa-solid fa-trash"></i>
                       </div>
                     </div>
@@ -152,12 +158,11 @@
                     </div>
                   </li>
                 <?php endforeach; ?>
-              </ul>
+              
             <?php else: ?>
               <p>Aucune séance passées pour le moment.</p>
             <?php endif; ?>
-
-          </div>
+          </ul>
         </div>
       </div>
 

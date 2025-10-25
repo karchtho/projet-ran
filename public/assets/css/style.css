@@ -149,6 +149,7 @@ textarea,
 select {
   font-size: var(--size-body);
   font-family: "Noto Sans", sans-serif;
+  margin-bottom: 0;
 }
 
 .caption {
@@ -384,7 +385,8 @@ footer {
 
   #dashboard,
   #activites-page,
-  #adherents-page {
+  #adherents-page,
+  #activite-details-page {
     margin-bottom: 6.6rem;
   }
 
@@ -482,18 +484,89 @@ footer {
   border-radius: 10px;
   padding: 2rem 0.8rem;
   margin-bottom: 2.4rem;
+  gap: 1.2rem;
+}
+
+.cards-seances h2 {
+  margin-bottom: 1.2rem;
 }
 
 .card-seance {
   background-color: var(--color-tertiary);
   box-shadow: var(--shadow-card);
   border-radius: 10px;
-  padding: 0 0.8rem 1.2rem 0.8rem;
+  padding: 0 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.seance-header {
+  display: flex;
+  padding: 1.2rem 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.seance-header .left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.seance-header .right {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+
+.fa-trash {
+  color: var(--color-danger);
+}
+
+.right .fa-star {
+  color: var(--color-primary);
+}
+
+.card-seance ul {
+  padding-left: 1.2rem;
+}
+
+.seance-body {
+  height: 0;
+  overflow: hidden;
+  display: none;
+  padding-bottom: 1.2rem;
+  transition: all ease-in-out 1s;
+}
+.seance-show .seance-body  {
+  height: auto;
+  overflow: hidden;
+  display: block;
+  transition: all ease-in-out 1s;
+}
+.card-seance li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+
+.card-seance li .utils {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.arrow {
+  transform: rotate(-90deg);
+}
+
+.seance-show .arrow {
+  transform: none;
 }
 
 .rating {
   display: flex;
-  gap: 5px;
+  gap: 0.5rem;
 }
 
 .rating .star {
