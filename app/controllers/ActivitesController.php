@@ -81,6 +81,11 @@ class ActivitesController extends BaseController
         // Récupération des séances liées à cette activité
         $seances = $this->getSeancesByActivite($activiteId);
 
+        // Ajouter les participants à chaquez séances
+        foreach ($seances as &$seance) { /* &$seance permet de modifier le tableau original*/
+            $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['id']);
+        }
+
         $viewData = [
             'pageTitle' => $activite['nom'] . ' - Détails de l\'activité',
             'pageContext' => 'activites',
@@ -213,51 +218,43 @@ class ActivitesController extends BaseController
         $toutesSeances = [
             1 => [ // Escalade
                 [
-                    'id' => 1,
+                    'id' => 4,
                     'date' => '2025-10-30',
                     'heureDebut' => '14:00',
                     'participants' => 8,
                     'statut' => 'confirmee',
                     'note' => 0,
-                    'liste participants' => [
-
-                    ]
+                    'listeParticipants' => []
                 ],
                 [
-                    'id' => 7,
+                    'id' => 5,
                     'date' => '2025-10-29',
                     'heureDebut' => '14:00',
                     'participants' => 8,
                     'statut' => 'confirmee',
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
                 ],
                 [
-                    'id' => 6,
+                    'id' => 1,
                     'date' => '2025-10-18',
                     'heureDebut' => '14:00',
                     'participants' => 10,
                     'statut' => 'terminee',
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
 
                 ]
             ],
             2 => [ // Raquette
                 [
-                    'id' => 5,
+                    'id' => 10,
                     'date' => '2025-10-23',
                     'heureDebut' => '09:00',
                     'participants' => 10,
                     'statut' => 'confirmee',
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
 
                 ]
             ],
@@ -268,9 +265,7 @@ class ActivitesController extends BaseController
                     'heureDebut' => '10:00',
                     'participants' => 15,
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
 
                 ]
             ],
@@ -281,9 +276,7 @@ class ActivitesController extends BaseController
                     'heureDebut' => '16:30',
                     'participants' => 12,
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
                 ]
             ],
             5 => [ // Tricot
@@ -293,9 +286,7 @@ class ActivitesController extends BaseController
                     'heureDebut' => '14:30',
                     'participants' => 6,
                     'note' => 0,
-                    'liste participants' => [
-                        
-                    ]
+                    'listeParticipants' => []
                 ]
             ]
         ];
@@ -303,7 +294,178 @@ class ActivitesController extends BaseController
         return $toutesSeances[$activiteId] ?? [];
     }
 
-    private function getParticipantsBySeance($seanceId) {
-        
+
+    private function getAdherentsData()
+    {
+        return [
+            ['id' => 1, 'nom' => 'Dupont', 'prenom' => 'Jean',],
+            ['id' => 2, 'nom' => 'Martin', 'prenom' => 'Sophie'],
+            ['id' => 3, 'nom' => 'Bernard', 'prenom' => 'Luc'],
+            ['id' => 4, 'nom' => 'Petit', 'prenom' => 'Marie'],
+            ['id' => 5, 'nom' => 'Durand', 'prenom' => 'Paul'],
+            ['id' => 6, 'nom' => 'Lambert', 'prenom' => 'Emma'],
+            ['id' => 7, 'nom' => 'Moreau', 'prenom' => 'Robert'],
+            ['id' => 8, 'nom' => 'Simon', 'prenom' => 'Claire'],
+            ['id' => 9, 'nom' => 'Laurent', 'prenom' => 'Thomas'],
+            ['id' => 10, 'nom' => 'Leroy', 'prenom' => 'Amélie'],
+            ['id' => 11, 'nom' => 'Roux', 'prenom' => 'Julien'],
+            ['id' => 12, 'nom' => 'Martinez-Garcia', 'prenom' => 'Carlos'],
+            ['id' => 13, 'nom' => 'O\'Sullivan', 'prenom' => 'Patrick'],
+            ['id' => 14, 'nom' => 'Ben Hassine', 'prenom' => 'Fatima'],
+            ['id' => 15, 'nom' => 'Fontaine', 'prenom' => 'Alexandre'],
+        ];
+    }
+
+    private function getParticipationsData()
+    {
+        return [
+            // ====== ESCALADE (séances 1-8) ======
+
+            // Séance 1 (passée) : 5 participants
+            ['numAdherent' => 1, 'numSeance' => 1, 'noteAppreciation' => 5],
+            ['numAdherent' => 2, 'numSeance' => 1, 'noteAppreciation' => 4],
+            ['numAdherent' => 3, 'numSeance' => 1, 'noteAppreciation' => 2],
+            ['numAdherent' => 4, 'numSeance' => 1, 'noteAppreciation' => null],
+            ['numAdherent' => 5, 'numSeance' => 1, 'noteAppreciation' => 1],
+
+            // Séance 2 (passée) : 4 participants
+            ['numAdherent' => 1, 'numSeance' => 2, 'noteAppreciation' => 3],
+            ['numAdherent' => 3, 'numSeance' => 2, 'noteAppreciation' => 3],
+            ['numAdherent' => 8, 'numSeance' => 2, 'noteAppreciation' => 4],
+            ['numAdherent' => 15, 'numSeance' => 2, 'noteAppreciation' => 4],
+
+            // Séance 3 (passée) : 4 participants
+            ['numAdherent' => 2, 'numSeance' => 3, 'noteAppreciation' => 1],
+            ['numAdherent' => 4, 'numSeance' => 3, 'noteAppreciation' => 4],
+            ['numAdherent' => 9, 'numSeance' => 3, 'noteAppreciation' => 3],
+            ['numAdherent' => 15, 'numSeance' => 3, 'noteAppreciation' => 4],
+
+            // Séance 4 (future) : 4 participants (notes NULL pour futures séances)
+            ['numAdherent' => 1, 'numSeance' => 4, 'noteAppreciation' => null],
+            ['numAdherent' => 5, 'numSeance' => 4, 'noteAppreciation' => null],
+            ['numAdherent' => 10, 'numSeance' => 4, 'noteAppreciation' => null],
+            ['numAdherent' => 15, 'numSeance' => 4, 'noteAppreciation' => null],
+
+            // Séance 5 (future) : 4 participants
+            ['numAdherent' => 3, 'numSeance' => 5, 'noteAppreciation' => null],
+            ['numAdherent' => 4, 'numSeance' => 5, 'noteAppreciation' => null],
+            ['numAdherent' => 6, 'numSeance' => 5, 'noteAppreciation' => null],
+            ['numAdherent' => 15, 'numSeance' => 5, 'noteAppreciation' => null],
+
+            // Séance 6 (future) : 3 participants
+            ['numAdherent' => 1, 'numSeance' => 6, 'noteAppreciation' => null],
+            ['numAdherent' => 2, 'numSeance' => 6, 'noteAppreciation' => null],
+            ['numAdherent' => 15, 'numSeance' => 6, 'noteAppreciation' => null],
+
+            // Séance 7 (future) : 1 participant
+            ['numAdherent' => 15, 'numSeance' => 7, 'noteAppreciation' => null],
+
+            // Séance 8 (future) : aucun participant
+
+            // ====== CIRQUE (séances 9-13) ======
+
+            // Séance 9 (passée) : 4 participants
+            ['numAdherent' => 2, 'numSeance' => 9, 'noteAppreciation' => 5],
+            ['numAdherent' => 6, 'numSeance' => 9, 'noteAppreciation' => 5],
+            ['numAdherent' => 8, 'numSeance' => 9, 'noteAppreciation' => 4],
+            ['numAdherent' => 15, 'numSeance' => 9, 'noteAppreciation' => 5],
+
+            // Séance 10 (passée) : 4 participants
+            ['numAdherent' => 6, 'numSeance' => 10, 'noteAppreciation' => 5],
+            ['numAdherent' => 8, 'numSeance' => 10, 'noteAppreciation' => 4],
+            ['numAdherent' => 12, 'numSeance' => 10, 'noteAppreciation' => 3],
+            ['numAdherent' => 15, 'numSeance' => 10, 'noteAppreciation' => 4],
+
+            // Séance 11 (future) : 3 participants
+            ['numAdherent' => 2, 'numSeance' => 11, 'noteAppreciation' => null],
+            ['numAdherent' => 6, 'numSeance' => 11, 'noteAppreciation' => null],
+            ['numAdherent' => 15, 'numSeance' => 11, 'noteAppreciation' => null],
+
+            // ====== ROCK ACROBATIQUE (séances 14-17) ======
+
+            // Séance 14 (passée) : 3 participants
+            ['numAdherent' => 3, 'numSeance' => 14, 'noteAppreciation' => 5],
+            ['numAdherent' => 5, 'numSeance' => 14, 'noteAppreciation' => 5],
+            ['numAdherent' => 9, 'numSeance' => 14, 'noteAppreciation' => 4],
+
+            // Séance 15 (future) : 3 participants
+            ['numAdherent' => 3, 'numSeance' => 15, 'noteAppreciation' => null],
+            ['numAdherent' => 9, 'numSeance' => 15, 'noteAppreciation' => null],
+            ['numAdherent' => 15, 'numSeance' => 15, 'noteAppreciation' => null],
+
+            // ====== RAQUETTE (séances 18-20) ======
+
+            // Séance 18 (passée) : 3 participants
+            ['numAdherent' => 4, 'numSeance' => 18, 'noteAppreciation' => 3],
+            ['numAdherent' => 7, 'numSeance' => 18, 'noteAppreciation' => 3],
+            ['numAdherent' => 10, 'numSeance' => 18, 'noteAppreciation' => 4],
+
+            // Séance 19 (future) : 2 participants
+            ['numAdherent' => 4, 'numSeance' => 19, 'noteAppreciation' => null],
+            ['numAdherent' => 7, 'numSeance' => 19, 'noteAppreciation' => null],
+
+            // ====== TRICOT (séances 21-23) ======
+
+            // Séance 21 (passée) : 3 participants
+            ['numAdherent' => 2, 'numSeance' => 21, 'noteAppreciation' => 5],
+            ['numAdherent' => 10, 'numSeance' => 21, 'noteAppreciation' => 5],
+            ['numAdherent' => 14, 'numSeance' => 21, 'noteAppreciation' => 4],
+
+            // Séance 22 (future) : 2 participants
+            ['numAdherent' => 2, 'numSeance' => 22, 'noteAppreciation' => null],
+            ['numAdherent' => 14, 'numSeance' => 22, 'noteAppreciation' => null],
+
+            // ====== YOGA (séances 24-25) ======
+
+            // Séance 24 (passée) : 2 participants
+            ['numAdherent' => 8, 'numSeance' => 24, 'noteAppreciation' => 5],
+            ['numAdherent' => 13, 'numSeance' => 24, 'noteAppreciation' => 4],
+
+            // Séance 25 (future) : 1 participant
+            ['numAdherent' => 8, 'numSeance' => 25, 'noteAppreciation' => null],
+
+            // ====== RANDONNÉE (séance 26) ======
+
+            // Séance 26 (future) : 1 participant
+            ['numAdherent' => 7, 'numSeance' => 26, 'noteAppreciation' => null],
+        ];
+    }
+
+    /**
+     * Récupère les participants d'une séance spécifique
+     * Combine les données adhérents + participations
+     * 
+     * @param int $seanceId L'ID de la séance
+     * @return array Liste des participants avec leurs infos et notes
+     */
+    private function getParticipantsBySeance($seanceId)
+    {
+        $adherents = $this->getAdherentsData();
+        $participations = $this->getParticipationsData();
+
+        $participants = [];
+        // Filtrer les partcicipants de ctte séance
+        foreach ($participations as $participation) {
+            if ($participation['numSeance'] == $seanceId) {
+                //Récupérer les infos de l'adhérent
+                $adherent = null;
+                foreach ($adherents as $ad) {
+                    if ($ad['id'] == $participation['numAdherent']) {
+                        $adherent = $ad;
+                        break;
+                    }
+                }
+                if ($adherent) {
+                    $participants[] = [
+                        'numAdherent' => $adherent['id'],
+                        'nom' => $adherent['nom'],
+                        'prenom' => $adherent['prenom'],
+                        'noteAppreciation' => $participation['noteAppreciation']
+                    ];
+                }
+            }
+        }
+        return $participants;
     }
 }
+// TODO: private function addParticipantToSeance()

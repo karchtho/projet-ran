@@ -475,7 +475,7 @@ footer {
 }
 
 
-.card-seances {
+.cards-seances {
   box-shadow: var(--shadow-card);
   transition: ease-in-out 0.3s;
   background-color: white;
@@ -489,4 +489,23 @@ footer {
   box-shadow: var(--shadow-card);
   border-radius: 10px;
   padding: 0 0.8rem 1.2rem 0.8rem;
+}
+
+.rating {
+  display: flex;
+  gap: 5px;
+}
+
+.rating .star {
+  font-size: 1.2rem;
+  color: var(--color-secondary); /* Gris vide */
+}
+
+/* Colore les étoiles selon la note */
+.rating[data-rating="1"] .star:nth-child(-n + 1),
+.rating[data-rating="2"] .star:nth-child(-n + 2),
+.rating[data-rating="3"] .star:nth-child(-n + 3),
+.rating[data-rating="4"] .star:nth-child(-n + 4),
+.rating[data-rating="5"] .star {
+  color: var(--color-primary);
 }
