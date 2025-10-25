@@ -143,7 +143,7 @@ class ActivitesController extends BaseController
                 'description' => 'Escalade en salle et en extérieur pour tous niveaux',
                 'nombreSeances' => 24,
                 'participants' => 45,
-                'prochaine_seance' => '2025-10-21 14:00'
+                'prochaine_seance' => '2025-10-30 14:00'
             ],
             [
                 'id' => 2,
@@ -214,23 +214,37 @@ class ActivitesController extends BaseController
             1 => [ // Escalade
                 [
                     'id' => 1,
-                    'date' => '2025-10-21',
+                    'date' => '2025-10-30',
                     'heureDebut' => '14:00',
-                    'heureFin' => '16:00',
                     'participants' => 8,
-                    'maxParticipants' => 12,
                     'statut' => 'confirmee',
-                    'lieu' => 'Salle d\'escalade principale'
+                    'note' => 0,
+                    'liste participants' => [
+
+                    ]
+                ],
+                [
+                    'id' => 7,
+                    'date' => '2025-10-29',
+                    'heureDebut' => '14:00',
+                    'participants' => 8,
+                    'statut' => 'confirmee',
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
                 ],
                 [
                     'id' => 6,
                     'date' => '2025-10-18',
                     'heureDebut' => '14:00',
-                    'heureFin' => '16:00',
                     'participants' => 10,
-                    'maxParticipants' => 12,
                     'statut' => 'terminee',
-                    'lieu' => 'Salle d\'escalade principale'
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
+
                 ]
             ],
             2 => [ // Raquette
@@ -238,11 +252,13 @@ class ActivitesController extends BaseController
                     'id' => 5,
                     'date' => '2025-10-23',
                     'heureDebut' => '09:00',
-                    'heureFin' => '12:00',
                     'participants' => 10,
-                    'maxParticipants' => 15,
                     'statut' => 'confirmee',
-                    'lieu' => 'Départ parking de la Schlucht'
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
+
                 ]
             ],
             3 => [ // Cirque
@@ -250,11 +266,12 @@ class ActivitesController extends BaseController
                     'id' => 3,
                     'date' => '2025-10-22',
                     'heureDebut' => '10:00',
-                    'heureFin' => '12:00',
                     'participants' => 15,
-                    'maxParticipants' => 20,
-                    'statut' => 'confirmee',
-                    'lieu' => 'Grande salle polyvalente'
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
+
                 ]
             ],
             4 => [ // Rock acrobatique
@@ -262,11 +279,11 @@ class ActivitesController extends BaseController
                     'id' => 2,
                     'date' => '2025-10-21',
                     'heureDebut' => '16:30',
-                    'heureFin' => '18:00',
                     'participants' => 12,
-                    'maxParticipants' => 15,
-                    'statut' => 'confirmee',
-                    'lieu' => 'Studio de danse'
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
                 ]
             ],
             5 => [ // Tricot
@@ -274,15 +291,19 @@ class ActivitesController extends BaseController
                     'id' => 4,
                     'date' => '2025-10-22',
                     'heureDebut' => '14:30',
-                    'heureFin' => '16:30',
                     'participants' => 6,
-                    'maxParticipants' => 10,
-                    'statut' => 'en_attente',
-                    'lieu' => 'Salle de réunion'
+                    'note' => 0,
+                    'liste participants' => [
+                        
+                    ]
                 ]
             ]
         ];
 
         return $toutesSeances[$activiteId] ?? [];
+    }
+
+    private function getParticipantsBySeance($seanceId) {
+        
     }
 }

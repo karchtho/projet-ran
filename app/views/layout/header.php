@@ -13,7 +13,7 @@
 <body <?php echo (isset($bodyId) ? "id='$bodyId'" : "") ?>>
   <header>
     <a href="/">
-          <img src="../assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
+          <img src="/assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
     </a>
     <?php if ($isAuthenticated): ?>
       <nav>
