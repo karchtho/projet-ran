@@ -1,33 +1,62 @@
 <main>
 
-    <div class="adherents-list">
-        <?php if (!empty($adherents)): ?>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th>Prénom</th>
-                        <th>Âge</th>
-                        <th>Ville</th>
-                        <th>Activités</th>
-                        <th>Dernière participation</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($adherents as $adherent): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($adherent['nom']) ?></td>
-                            <td><?= htmlspecialchars($adherent['prenom']) ?></td>
-                            <td><?= $adherent['age'] ?></td>
-                            <td><?= htmlspecialchars($adherent['ville']) ?></td>
-                            <td><?= implode(', ', $adherent['activites']) ?></td>
-                            <td><?= date('d/m/Y', strtotime($adherent['derniere_participation'])) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        <?php else: ?>
-            <p>Aucun adhérent trouvé.</p>
-        <?php endif; ?>
-    </div>
+  <div class="container">
+    <?php if (!empty($adherents)): ?>
+      <div class="row g-4 adherent-cards">
+        <?php foreach ($adherents as $adherent): ?>
+          <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+            <div class="adherent-card h-100">
+              <div class="adherent-header">
+                <h3><span><?= htmlspecialchars($adherent['nom']) ?></span> <?= htmlspecialchars($adherent['prenom']) ?> </h3>
+              </div>
+              <div class="adherent-body">
+                <div class="adherent-group">
+                  <p class="caption">Âge :</p>
+                  <p><?= htmlspecialchars($adherent['age']) . ' ans' ?></p>
+                </div>
+                <div class="adherent-group">
+                  <p class="caption">Adresse :</p>
+                  <p><?= htmlspecialchars($adherent['adresse'])  ?>,</p>
+                  <p><?= htmlspecialchars($adherent['codePostal']) ?>,</p>
+                  <p><?= htmlspecialchars($adherent['ville']) ?>.</p>
+                </div>
+                <div class="adherent-group">
+                  <p class="caption">Séances à venir :</p>
+                  <?php if ($adherent['seances'] > 0): ?>
+                    <p><?= $adherent['seances'] ?></p>
+                  <?php else: ?>
+                    <p>Aucune participation prévue à ce jour.</p>
+                  <?php endif ?>
+                </div>
+                <div class="cta-group">
+                  <button class="cta cta-outline-secondary"
+                    data-action="edit"
+                    data-adherent-id="<?= $adherent['id'] ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
+                    aria-label="Modifier">
+                    <i class="fa-solid fa-pencil"></i>
+                  </button>
+                  <button class="cta cta-outline-danger"
+                    data-action="delete"
+                    data-adherent-id="<?= $adherent['id'] ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
+                    aria-label="Supprimer">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+
+    <?php else: ?>
+      <div>
+        <p>Aucun adherent pour le moment.</p>
+      </div>
+    <?php endif; ?>
+  </div>
+
 </main>

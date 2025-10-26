@@ -16,7 +16,13 @@
                 </select>
             </div>
         </form>
-        <button type="button" class="cta cta-outline-secondary">Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i></button>
+        <button type="button"
+            class="cta cta-outline-secondary"
+            data-action="add"
+            data-type="<?= $searchConfig['type'] ?>"
+            aria-label="Ajouter <?= $searchConfig['add'] ?>">
+            Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i>
+        </button>
 
     <?php endif; ?>
 </div>

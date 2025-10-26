@@ -65,6 +65,7 @@ class Auth {
         }
         
         // Destruction finale de la session
+        session_unset();
         session_destroy();
     }
     
