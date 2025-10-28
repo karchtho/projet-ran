@@ -1,18 +1,18 @@
 <main>
     <div class="dashboard">
 
-        <p>Bienvenue <?= htmlspecialchars($userName) ?> !</p>
+        <p>Bienvenue <?= htmlspecialchars($user['username']) ?> !</p>
 
         <div class="dashboard-stats">
             <div class="stat-card">
                 <h3>Activités</h3>
-                <p class="stat-number"><?= $activitesCount ?></p>
+                <p class="stat-number"><?= $dashboardData['activitesCount']?></p>
                 <a href="/activites" class="cta cta-primary">Voir les activités</a>
             </div>
 
             <div class="stat-card">
                 <h3>Adhérents</h3>
-                <p class="stat-number"><?= $adherentsCount ?></p>
+                <p class="stat-number"><?= $dashboardData['adherentsCount']?></p>
                 <a href="/adherents" class="cta cta-primary">Voir les adhérents</a>
             </div>
         </div>

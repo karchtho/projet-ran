@@ -19,6 +19,9 @@ class ActivitesController extends BaseController
             exit;
         }
 
+        // Récupérer les infos d l'utilisateur connecté
+        $user = $this->getUser();
+
         // Sinon, afficher toutes les activités
         $viewData = [
             'pageTitle' => 'Gestion des Activités - Loisirs&Co',
@@ -42,7 +45,8 @@ class ActivitesController extends BaseController
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
                 'placeholder' => 'Sélectionner une activité'
-            ]
+            ],
+            'user' => $user
         ];
 
         $this->loadView('activites/index', $viewData);
@@ -86,6 +90,8 @@ class ActivitesController extends BaseController
             $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['id']);
         }
 
+        $user = $this->getUser();
+
         $viewData = [
             'pageTitle' => $activite['nom'] . ' - Détails de l\'activité',
             'pageContext' => 'activites',
@@ -112,7 +118,8 @@ class ActivitesController extends BaseController
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
                 'placeholder' => 'Changer d\'activité'
-            ]
+            ],
+            'user' => $user
         ];
 
         $this->loadView('activites/details', $viewData);

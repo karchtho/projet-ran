@@ -43,6 +43,7 @@
           <li>
             <a href="/auth/logout" class="cta cta-danger">
               <i class="fa-solid fa-xmark"></i>
+              <span>Déconnexion</span>
             </a>
           </li>
           

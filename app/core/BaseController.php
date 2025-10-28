@@ -53,6 +53,28 @@ class BaseController
     }
 
     /**
+     * Récupère les informations complètes de l'utilisateur connecté
+     * 
+     * @return array|null Tableau avec les infos de l'utilisateur ou null si non connecte
+     */
+    protected function getUser()
+    {
+        $user = Auth::getCurrentUser();
+
+        if (!$user) {
+            return null;
+        }
+        return [
+            'id' => $user['id'],
+            'name' => $user['name'],
+            'username' => $user['name'], // Alias pour la compatibilité
+            'role' => $user['role'],   
+            'photo' => $user['photo']
+        ];
+    }
+
+
+    /**
      * Enregistre une erreur dans le fichier de log
      * 
      * @param string $message Le message d'erreur

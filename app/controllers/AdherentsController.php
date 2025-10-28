@@ -7,6 +7,8 @@ class AdherentsController extends BaseController
     // Affichage de la liste des adhérents
     public function index()
     {
+        $user = $this->getUser();
+
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
             'pageContext' => 'adherents',
@@ -24,7 +26,8 @@ class AdherentsController extends BaseController
                 'id' => 'adherent',
 /* TODO: */     'option' => 'nom adhérent à rendre dynamique', 
                 'placeholder' => 'Filtrer les activités'
-            ]
+            ],
+            'user' => $user
         ];
 
         $this->loadView('adherents/index', $viewData);

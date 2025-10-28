@@ -134,8 +134,8 @@
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
         </div>
-        <!-- Séances passéee -->
 
+        <!-- Séances passéee -->
         <div class="cards-seances">
           <h2>Séances passées</h2>
           <?php if (!empty($seancesPassees)): ?>
@@ -157,7 +157,7 @@
                         <i class="fa-solid fa-star"></i>
                       </p>
                       <button type="button"
-                        class="cta cta-outline-danger"
+                        class="cta cta-danger"
                         data-action="delete"
                         data-type="seance"
                         data-seance-id="<?= $seance['id'] ?>"
