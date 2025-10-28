@@ -35,5 +35,11 @@ class HomeController extends BaseController {
             'prochaines_seances' => [] // Sera récupéré du modèle Seance
         ];
     }
+
+    // TODO: retirer en prod, penser à tester avec home/testError
+    public function testError()
+{
+    throw new Exception("Ceci est une erreur de test !");
 }
-?>
+
+}

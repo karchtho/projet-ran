@@ -73,7 +73,7 @@
                         data-action="delete"
                         data-type="seance"
                         data-seance-id="<?= $seance['id'] ?>"
-                        data-seance-date="<?= $seance['dateSeance'] ?>"
+                        data-seance-date="<?= $seance['date'] ?>"
                         data-activite-id="<?= $activite['id'] ?>"
                         aria-label="Supprimer la séance">
                         <i class="fa-solid fa-trash"></i>

@@ -3,23 +3,26 @@ class Router
 {
 
     // Méthode principale qui gère une demande
-    // Adaptation de handleRequest pour gérer le nouveau format de retour
     public function handleRequest($uri)
     {
-        $cleanUri = $this->cleanUri($uri);
-        $segments = $this->parseUri($cleanUri);
+        try {
+            $cleanUri = $this->cleanUri($uri);
+            $segments = $this->parseUri($cleanUri);
 
-        $specialRoute = $this->handleSpecialRoutes($segments);
+            $specialRoute = $this->handleSpecialRoutes($segments);
 
-        if ($specialRoute) {
-            list($controllerName, $actionName, $params) = $specialRoute;
-        } else {
-            $controllerName = $this->getControllerName($segments);
-            $actionName = $this->getActionName($segments);
-            $params = [];
+            if ($specialRoute) {
+                list($controllerName, $actionName, $params) = $specialRoute;
+            } else {
+                $controllerName = $this->getControllerName($segments);
+                $actionName = $this->getActionName($segments);
+                $params = [];
+            }
+
+            $this->executeAction($controllerName, $actionName, $params);
+        } catch (Exception $e) {
+            $this->handleError($e);
         }
-
-        $this->executeAction($controllerName, $actionName, $params);
     }
 
     // Nettoie l'URI en supprimant les paramètres et normalisant le format
@@ -112,30 +115,169 @@ class Router
     }
 
     // Exécute l'action déterminée
-    // Adaptation de executeAction pour gérer les paramètres
     private function executeAction($controllerName, $actionName, $params = [])
     {
         if (!class_exists($controllerName)) {
-            $this->handleNotFound();
+            $this->handleNotFound("Contrôleur '{$controllerName}' introuvable");
             return;
         }
 
-        $controller = new $controllerName();
+        try {
+            // Instanciation du contrôleur (peut échouer si le constructeur plante)
+            $controller = new $controllerName();
+        } catch (Exception $e) {
+            // Erreur lors de l'instanciation du contrôleur
+            $this->handleError($e, "Erreur lors de l'initialisation du contrôleur '{$controllerName}'");
+            return;
+        }
 
         if (!method_exists($controller, $actionName)) {
-            $this->handleNotFound();
+            $this->handleNotFound("Action '{$actionName}' introuvable dans {$controllerName}");
             return;
         }
 
-        // Appel de la méthode avec les paramètres extraits de l'URL
-        call_user_func_array([$controller, $actionName], $params);
+        try {
+            // Appel de la méthode avec les paramètres extraits de l'URL
+            call_user_func_array([$controller, $actionName], $params);
+        } catch (Exception $e) {
+            // Erreur lors de l'exécution de l'action
+            $this->handleError($e, "Erreur lors de l'exécution de l'action '{$actionName}' dans {$controllerName}");
+        }
     }
-    // Gestion des erreurs 404
-    private function handleNotFound()
+    /**
+     * Gestion des erreur 404
+     * 
+     * @param string $message Message d'erreur personnalisé
+     */
+    private function handleNotFound($message = "Page non trouvée")
     {
+        //Définir le code HTTP 404
         http_response_code(404);
-        echo "Page non trouvée";
-        // TODO:
-        // Tu pourras plus tard afficher une vraie page d'erreur
+
+        // Logger l'erreur 404
+        $this->logError("404 - {$message}", [
+            'uri' => $_SERVER['REQUEST_URI'] ?? 'Unknown',
+            'method' => $_SERVER['REQUEST_METHOD'] ?? 'Unknown'
+        ]);
+
+        // Préparer les données pour la vue d'erreur
+        $data = [
+            'pageTitle' => 'Page introuvable - 404',
+            'bodyId' => 'error',
+            'errorCode' => 404,
+            'errorMessage' => $message,
+            'technicalDetails' => null // Pas de détails techniques pour une 404
+        ];
+
+        // Charger la vue d'erreur 404
+        $this->loadErrorView('errors/404', $data);
+    }
+
+    /**
+     * Gestion des erreurs serveur (500)
+     * 
+     * @param Exception $exception L'exception capturée
+     * @param string $customMessage Message personnalisé (optionnel)
+     */
+    private function handleError($exception, $customMessage = null)
+    {
+        //Définir le code HTTP 500
+        http_response_code(500);
+
+        //Préparer le message utilisateur
+        $userMessage = $customMessage ?? 'Une erreur interne est survenue';
+
+        // Logger l'erreur dans le fichier log
+        $this->logError($userMessage, [
+            'type' => get_class($exception),
+            'message' => $exception->getMessage(),
+            'file' => $exception->getFile(),
+            'line' => $exception->getLine(),
+            'trace' => $exception->getTraceAsString()
+        ]);
+
+        // Préparer les données pour la vue d'erreur
+        $data = [
+            'pageTitle' => 'Erreur 500',
+            'bodyId' => 'error',
+            'errorCode' => 500,
+            'errorMessage' => $userMessage,
+            'technicalDetails' => [
+                'type' => get_class($exception),
+                'message' => $exception->getMessage(),
+                'file' => $exception->getFile(),
+                'line' => $exception->getLine(),
+                'trace' => $exception->getTraceAsString()
+            ]
+        ];
+
+        // Essayer de charger la vue d'erreur
+        $this->loadErrorView('errors/500', $data);
+    }
+
+    /**
+     * Enregistre une erreur dans le fichier log
+     * 
+     * @param string $message Le message d'erreur
+     * @param array $context Contexte supplémentaire
+     */
+    private function logError($message, $context = [])
+    {
+        $logFile = __DIR__ . '/../logs/errors.log';
+
+        //Format de la date
+        $date = date('Y-m-d H:i:s');
+
+        //Construction du message de log
+        $logMessage = "[$date] [ROUTER] {$message}";
+
+        //Ajout du contexte si présent
+        if (!empty($context)) {
+            $logMessage .= " | Context: " . json_encode($context, JSON_UNESCAPED_UNICODE);
+        }
+
+        $logMessage .= PHP_EOL;
+
+        // Ecriture dans le fichier log
+        file_put_contents($logFile, $logMessage, FILE_APPEND);
+    }
+
+    /**
+     * Charge une vue d'erreur de manière sécurisée  (sans passer par BaseController.php)
+     * 
+     * @param string $viewPath Chemin vers la vue
+     * @param array $data Données à passer
+     */
+    private function loadErrorView($viewPath, $data = [])
+    {
+        extract($data);
+        $viewFile = "../app/views/{$viewPath}.php";
+
+        if (file_exists($viewFile)) {
+
+            // Ajouter la variable d'authenfication pour l'afficahge
+            $isAuthenticated = Auth::isAuthenticated();
+
+            //Charger avec le layout
+            require_once '../app/views/layout/header.php';
+            require_once $viewFile;
+            require_once '../app/views/layout/footer.php';
+        } else {
+            // Affichage basique si la vue n'existe pas
+            echo "<h1>Erreur {$errorCode}</h1>";
+            echo "<p>{$errorMessage}</p>";
+
+            if (isset($technicalDetails)) {
+                echo "<details open>";
+                echo "<summary>Détails techniques</summary>";
+                echo "<pre>";
+                echo "Type: " . htmlspecialchars($technicalDetails['type']) . "\n";
+                echo "Message: " . htmlspecialchars($technicalDetails['message']) . "\n";
+                echo "Fichier: " . htmlspecialchars($technicalDetails['file']) . ":" . $technicalDetails['line'] . "\n";
+                echo "Trace:\n" . htmlspecialchars($technicalDetails['trace']);
+                echo "</pre>";
+                echo "</details>";
+            }
+        }
     }
 }
