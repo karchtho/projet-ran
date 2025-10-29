@@ -51,10 +51,9 @@
           <h2>Séances à venir</h2>
           <?php if (!empty($seancesAVenir)): ?>
 
-            <ul>
               <?php foreach ($seancesAVenir as $seance): ?>
-                <li class="card-seance">
-                  <div class="seance-header">
+                <details class="card-seance">
+                  <summary class="seance-header">
                     <div class="left">
                       <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                       <p>
@@ -79,7 +78,7 @@
                         <i class="fa-solid fa-trash"></i>
                       </button>
                     </div>
-                  </div>
+                  </summary>
 
                   <div class="seance-body">
                     <hr>
@@ -127,9 +126,9 @@
                       <p>Aucun participant à cette séance</p>
                     <?php endif; ?>
                   </div>
-                </li>
+                </details>
               <?php endforeach; ?>
-            </ul>
+            
           <?php else: ?>
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
@@ -139,10 +138,10 @@
         <div class="cards-seances">
           <h2>Séances passées</h2>
           <?php if (!empty($seancesPassees)): ?>
-            <ul>
+            
               <?php foreach ($seancesPassees as $seance): ?>
-                <li class="card-seance">
-                  <div class="seance-header">
+                <details class="card-seance">
+                  <summary class="seance-header">
                     <div class="left">
                       <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                       <p>
@@ -167,7 +166,7 @@
                         <i class="fa-solid fa-trash"></i>
                       </button>
                     </div>
-                  </div>
+                  </summary>
 
                   <div class="seance-body">
                     <hr>
@@ -199,13 +198,13 @@
                       <p>Aucun participant à cette séance</p>
                     <?php endif; ?>
                   </div>
-                </li>
+                </details>
               <?php endforeach; ?>
 
             <?php else: ?>
               <p>Aucune séance passées pour le moment.</p>
             <?php endif; ?>
-            </ul>
+            
         </div>
       </div>
 

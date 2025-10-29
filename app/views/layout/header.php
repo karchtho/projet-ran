@@ -11,7 +11,8 @@
   <link rel="shortcut icon" href="/assets/img/icons/favicon.png"   type="image/x-icon">
 </head>
 
-<body <?php echo (isset($bodyId) ? "id='$bodyId'" : "") ?>>
+<body id="<?= $bodyId ?? '' ?>" class="">
+  
   <header>
     <a href="/">
           <img src="/assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">

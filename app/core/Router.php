@@ -123,12 +123,16 @@ class Router
         }
 
         try {
+
             // Instanciation du contrôleur (peut échouer si le constructeur plante)
             $controller = new $controllerName();
+
         } catch (Exception $e) {
+
             // Erreur lors de l'instanciation du contrôleur
             $this->handleError($e, "Erreur lors de l'initialisation du contrôleur '{$controllerName}'");
             return;
+            
         }
 
         if (!method_exists($controller, $actionName)) {
