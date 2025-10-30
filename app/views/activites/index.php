@@ -9,7 +9,7 @@
                 <h2><?= htmlspecialchars($activite['nom']) ?></h2>
                 <?= $activite['icone'] ?>
               </div>
-              <div class="activite-card-body">
+              <div class="activite-card-body <?= htmlspecialchars(lcfirst($activite['nom'])) ?>">
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro.svg" alt="">
                   <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>
@@ -22,10 +22,11 @@
                   <img src="/assets/img/icons/agenda.svg" alt="">
                   <p>Prochaine séance : <br> <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance'])) ?></p>
                 </div>
+                <div class="cta-group">
+                  <a class="cta cta-secondary" href="/activites/show/<?= $activite['id'] ?>">Voir les détails</a>
+                </div>
               </div>
-              <div class="cta-group">
-                <a class="cta cta-secondary" href="/activites/show/<?= $activite['id'] ?>">Voir les détails</a>
-              </div>
+
             </div>
           </div>
         <?php endforeach; ?>

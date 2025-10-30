@@ -3,12 +3,12 @@
   <div class="container">
     <div class="activites-list row g-4">
       <div class="col-12 col-lg-6">
-        <div class="activite-card h-100">
+        <div class="activite-card">
           <div class="activite-header">
             <h2><?= htmlspecialchars($activite['nom']) ?></h2>
             <?= $activite['icone'] ?>
           </div>
-          <div class="activite-card-body">
+          <div class="activite-card-body <?= htmlspecialchars(lcfirst($activite['nom'])) ?>">
             <div class="activite-group">
               <img src="/assets/img/icons/euro.svg" alt="">
               <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>

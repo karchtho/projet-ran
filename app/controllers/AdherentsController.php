@@ -7,6 +7,12 @@ class AdherentsController extends BaseController
     // Affichage de la liste des adhérents
     public function index()
     {
+        // Vérification de l'authentification
+        if (!Auth::isAuthenticated()) {
+            header('Location: /auth/login');
+            exit;
+        }
+
         $user = $this->getUser();
 
         $viewData = [

@@ -7,6 +7,12 @@ class ActivitesController extends BaseController
     // Vue d'ensemble de toutes les activités
     public function index()
     {
+        // Vérification de l'authentification
+        if (!Auth::isAuthenticated()) {
+            header('Location: /auth/login');
+            exit;
+        }
+
         // Récupérer les infos pour le select
         $allActivites = $this->getActivitesData();
 
@@ -55,6 +61,12 @@ class ActivitesController extends BaseController
     // Vue détaillée d'une activité spécifique avec ses séances
     public function show($activiteId)
     {
+        // Vérification de l'authentification
+        if (!Auth::isAuthenticated()) {
+            header('Location: /auth/login');
+            exit;
+        }
+
         // Récupération de toutes les activités pour le select
         $allActivites = $this->getActivitesData();
 
@@ -129,7 +141,7 @@ class ActivitesController extends BaseController
     private function getIconeForActivite($nomActivite)
     {
         $icones = [
-            'Escalade' => '<img src="./assets/img/icons/escalade_thick.svg" alt="">',
+            'Escalade' => '<i class="fa-solid fa-mountain-sun"></i>',
             'Raquette' => '<i class="fa-solid fa-table-tennis-paddle-ball"></i>',
             'Cirque' => '<i class="fa-solid fa-masks-theater"></i>',
             'Rock acrobatique' => '<i class="fa-solid fa-music"></i>',

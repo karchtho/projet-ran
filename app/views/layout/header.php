@@ -13,12 +13,12 @@
 
 <body id="<?= $bodyId ?? '' ?>" class="">
   
-  <header>
+  <header class="<?= $isAuthenticated ? '': 'center' ?>">
     <a href="/">
           <img src="/assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
     </a>
     <?php if ($isAuthenticated): ?>
-      <nav>
+      <nav class="<?= $isAuthenticated ? 'center': '' ?>">
         <ul>
           <li>
             <a href="/" class="cta cta-secondary nav-link <?php echo (isset($currentPage) && $currentPage === 'home') ? 'active' : ''; ?>">

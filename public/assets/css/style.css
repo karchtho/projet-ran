@@ -71,6 +71,10 @@ body {
   overflow-x: hidden;
 }
 
+main {
+  min-height: 100vh;
+}
+
 img,
 picture,
 video,
@@ -474,16 +478,15 @@ footer {
 }
 
 /* Bottom margin for nav on mobile*/
-@media screen and (max-width: 769px) {
 
-  #dashboard,
-  #activites-page,
-  #adherents-page,
-  #activite-details-page {
-    margin-bottom: 6.6rem;
-  }
-
+#dashboard,
+#activites-page,
+#adherents-page,
+#activite-details-page {
+  margin-bottom: 6.6rem;
 }
+
+
 
 /* Page header serch and title */
 #page-header {
@@ -516,6 +519,7 @@ footer {
   box-shadow: var(--shadow-card);
   padding: 2.4rem;
   display: flex;
+  gap: 2.4rem;
   flex-direction: column;
   align-items: center;
 }
@@ -531,9 +535,9 @@ footer {
   transition: ease-in-out 0.3s;
   background-color: var(--color-tertiary);
   border-radius: 10px;
-  padding-bottom: 1.2rem;
   margin-bottom: 2.4rem;
 }
+
 
 .activite-card:hover {
   box-shadow: var(--shadow-card-hover);
@@ -565,8 +569,13 @@ footer {
   gap: 1.2rem;
 }
 
+.activite-card-body .cta-group {
+  margin-top: 1.8rem;
+}
+
 .activite-group {
   display: flex;
+  align-items: center;
   gap: 1.6rem;
 }
 
@@ -634,7 +643,7 @@ footer {
   animation: all 3s ease;
 }
 
-.seance-body > * {
+.seance-body>* {
   overflow: hidden;
 }
 
@@ -772,6 +781,14 @@ footer {
     background-color: var(--color-tertiary);
   }
 
+  header.center {
+    justify-content: center;
+  }
+
+  header a img {
+    width: 20rem;
+  }
+
   header nav {
     position: relative;
     bottom: 0;
@@ -782,20 +799,6 @@ footer {
     z-index: 1;
   }
 
-  /* header .cta-danger i {
-  margin: auto;
-}
-
-header .active {
-  color: var(--color-primary);
-} */
-
-  /* header ul {
-  display: flex;
-  gap: 1.2rem;
-  justify-content: center;
-  align-items: center;
-} */
   header li i {
     display: inline-block;
   }
@@ -805,5 +808,76 @@ header .active {
     vertical-align: middle;
   }
 
+  #dashboard,
+  #activites-page,
+  #adherents-page,
+  #activite-details-page {
+    margin-bottom: 0rem;
+  }
 
+
+  .activite-card-body {
+    position: relative;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+
+  .activite-card-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: inherit;
+    z-index: 0;
+  }
+
+  .activite-card-body > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .activite-card-body img {
+    filter: brightness(0) invert(1);
+  }
+
+  .activite-card-body.escalade {
+    background-image: url(../img/photos/activites/escalade-bg.jpg);
+  }
+
+   .activite-card-body.raquette {
+    background-image: url(../img/photos/activites/raquette-bg.avif);
+  }
+
+  #activites-page .activite-card-body .cta-secondary,
+  #activite-details-page .activite-card-body .cta-secondary {
+    background-color: white;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+  }
+
+  #activites-page .activite-card-body .cta-secondary:hover,
+  #activite-details-page .activite-card-body .cta-secondary:hover {
+    background-color: var(--color-secondary);
+    color: white;
+  }
+
+  #activite-details-page .activite-card {
+    height: 400px;
+  }
+
+  #activite-details-page .activite-card-body {
+    height: 100%;
+    justify-content: center;
+    gap: 3.2rem;
+  }
+
+  #activite-details-page .activite-card-body img {
+    width: 3.2rem;
+  }
 }
