@@ -24,10 +24,13 @@
             <div class="cta-group">
               <button type="button"
                 class="cta cta-secondary"
+                type="button"
                 data-action="edit"
                 data-type="activite"
                 data-activite-id="<?= $activite['id'] ?>"
                 data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
+                data-activite-cout-unitaire="<?= $activite['coutUnitaire'] ?>"
+                data-activite-prix-unitaire="<?= $activite['prixUnitaire'] ?>"
                 aria-label="Modifier l'activité">
                 Modifier
               </button>
@@ -51,84 +54,84 @@
           <h2>Séances à venir</h2>
           <?php if (!empty($seancesAVenir)): ?>
 
-              <?php foreach ($seancesAVenir as $seance): ?>
-                <details class="card-seance">
-                  <summary class="seance-header">
-                    <div class="left">
-                      <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
-                      <p>
-                        <?= date('d/m/Y', strtotime($seance['date'])) ?> -
-                        <?= $seance['heureDebut'] ?>
-                      </p>
-                    </div>
-                    <div class="right">
-                      <p><?= $seance['participants'] ?> pax</p>
-                      <p>
-                        <?= $seance['note'] ?>
-                        <i class="fa-solid fa-star"></i>
-                      </p>
-                      <button type="button"
-                        class="cta cta-danger"
-                        data-action="delete"
-                        data-type="seance"
-                        data-seance-id="<?= $seance['id'] ?>"
-                        data-seance-date="<?= $seance['date'] ?>"
-                        data-activite-id="<?= $activite['id'] ?>"
-                        aria-label="Supprimer la séance">
-                        <i class="fa-solid fa-trash"></i>
-                      </button>
-                    </div>
-                  </summary>
+            <?php foreach ($seancesAVenir as $seance): ?>
+              <details class="card-seance">
+                <summary class="seance-header">
+                  <div class="left">
+                    <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
+                    <p>
+                      <?= date('d/m/Y', strtotime($seance['date'])) ?> -
+                      <?= $seance['heureDebut'] ?>
+                    </p>
+                  </div>
+                  <div class="right">
+                    <p><?= $seance['participants'] ?> pax</p>
+                    <p>
+                      <?= $seance['note'] ?>
+                      <i class="fa-solid fa-star"></i>
+                    </p>
+                    <button type="button"
+                      class="cta cta-danger"
+                      data-action="delete"
+                      data-type="seance"
+                      data-seance-id="<?= $seance['id'] ?>"
+                      data-seance-date="<?= $seance['date'] ?>"
+                      data-activite-id="<?= $activite['id'] ?>"
+                      aria-label="Supprimer la séance">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </summary>
 
-                  <div class="seance-body">
-                    <hr>
-                    <h3>Liste des participants</h3>
-                    <hr>
-                    <?php if (!empty($seance['listeParticipants'])): ?>
-                      <ul>
-                        <?php foreach ($seance['listeParticipants'] as $participant): ?>
-                          <li>
-                            <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
+                <div class="seance-body">
+                  <hr>
+                  <h3>Liste des participants</h3>
+                  <hr>
+                  <?php if (!empty($seance['listeParticipants'])): ?>
+                    <ul>
+                      <?php foreach ($seance['listeParticipants'] as $participant): ?>
+                        <li>
+                          <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
 
-                            <?php if ($participant['noteAppreciation'] !== null): ?>
+                          <?php if ($participant['noteAppreciation'] !== null): ?>
 
-                              <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
+                            <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
+                              <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
+                                <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                              <?php endfor; ?>
+                            </div>
+
+                          <?php else: ?>
+                            <div class="utils">
+                              <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
                                 <?php for ($i = 1; $i <= 5; $i++): ?>
-                                  <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
-                                  <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                                  <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
                                 <?php endfor; ?>
                               </div>
 
-                            <?php else: ?>
-                              <div class="utils">
-                                <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
-                                  <?php for ($i = 1; $i <= 5; $i++): ?>
-                                    <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
-                                  <?php endfor; ?>
-                                </div>
+                            <?php endif; ?>
+                            <button type="button"
+                              class="cta cta-outline-danger"
+                              data-action="delete"
+                              data-type="participant"
+                              data-participant-id="<?= $participant['numAdherent'] ?>"
+                              data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>"
+                              data-seance-id="<?= $seance['id'] ?>"
+                              aria-label="Retirer le participant">
+                              <i class="fa-solid fa-trash"></i>
+                            </button>
+                            </div>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  <?php else: ?>
+                    <p>Aucun participant à cette séance</p>
+                  <?php endif; ?>
+                </div>
+              </details>
+            <?php endforeach; ?>
 
-                              <?php endif; ?>
-                              <button type="button"
-                                class="cta cta-outline-danger"
-                                data-action="delete"
-                                data-type="participant"
-                                data-participant-id="<?= $participant['numAdherent'] ?>"
-                                data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>"
-                                data-seance-id="<?= $seance['id'] ?>"
-                                aria-label="Retirer le participant">
-                                <i class="fa-solid fa-trash"></i>
-                              </button>
-                              </div>
-                          </li>
-                        <?php endforeach; ?>
-                      </ul>
-                    <?php else: ?>
-                      <p>Aucun participant à cette séance</p>
-                    <?php endif; ?>
-                  </div>
-                </details>
-              <?php endforeach; ?>
-            
           <?php else: ?>
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
@@ -138,73 +141,73 @@
         <div class="cards-seances">
           <h2>Séances passées</h2>
           <?php if (!empty($seancesPassees)): ?>
-            
-              <?php foreach ($seancesPassees as $seance): ?>
-                <details class="card-seance">
-                  <summary class="seance-header">
-                    <div class="left">
-                      <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
-                      <p>
-                        <?= date('d/m/Y', strtotime($seance['date'])) ?> -
-                        <?= $seance['heureDebut'] ?>
-                      </p>
-                    </div>
-                    <div class="right">
-                      <p><?= $seance['participants'] ?> pax</p>
-                      <p>
-                        <?= $seance['note'] ?>
-                        <i class="fa-solid fa-star"></i>
-                      </p>
-                      <button type="button"
-                        class="cta cta-danger"
-                        data-action="delete"
-                        data-type="seance"
-                        data-seance-id="<?= $seance['id'] ?>"
-                        data-seance-date="<?= $seance['date'] ?>"
-                        data-activite-id="<?= $activite['id'] ?>"
-                        aria-label="Supprimer la séance">
-                        <i class="fa-solid fa-trash"></i>
-                      </button>
-                    </div>
-                  </summary>
 
-                  <div class="seance-body">
-                    <hr>
-                    <h3>Liste des participants</h3>
-                    <hr>
-                    <?php if (!empty($seance['listeParticipants'])): ?>
-                      <ul>
-                        <?php foreach ($seance['listeParticipants'] as $participant): ?>
-                          <li>
-                            <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
-                            <?php if ($participant['noteAppreciation'] !== null): ?>
-                              <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
-                                <?php for ($i = 1; $i <= 5; $i++): ?>
-                                  <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
-                                  <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
-                                <?php endfor; ?>
-                              </div>
-                            <?php else: ?>
-                              <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
-                                <?php for ($i = 1; $i <= 5; $i++): ?>
-                                  <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
-                                <?php endfor; ?>
-                              </div>
-                            <?php endif; ?>
-                          </li>
-                        <?php endforeach; ?>
-                      </ul>
-                    <?php else: ?>
-                      <p>Aucun participant à cette séance</p>
-                    <?php endif; ?>
+            <?php foreach ($seancesPassees as $seance): ?>
+              <details class="card-seance">
+                <summary class="seance-header">
+                  <div class="left">
+                    <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
+                    <p>
+                      <?= date('d/m/Y', strtotime($seance['date'])) ?> -
+                      <?= $seance['heureDebut'] ?>
+                    </p>
                   </div>
-                </details>
-              <?php endforeach; ?>
+                  <div class="right">
+                    <p><?= $seance['participants'] ?> pax</p>
+                    <p>
+                      <?= $seance['note'] ?>
+                      <i class="fa-solid fa-star"></i>
+                    </p>
+                    <button type="button"
+                      class="cta cta-danger"
+                      data-action="delete"
+                      data-type="seance"
+                      data-seance-id="<?= $seance['id'] ?>"
+                      data-seance-date="<?= $seance['date'] ?>"
+                      data-activite-id="<?= $activite['id'] ?>"
+                      aria-label="Supprimer la séance">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </summary>
 
-            <?php else: ?>
-              <p>Aucune séance passées pour le moment.</p>
-            <?php endif; ?>
-            
+                <div class="seance-body">
+                  <hr>
+                  <h3>Liste des participants</h3>
+                  <hr>
+                  <?php if (!empty($seance['listeParticipants'])): ?>
+                    <ul>
+                      <?php foreach ($seance['listeParticipants'] as $participant): ?>
+                        <li>
+                          <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
+                          <?php if ($participant['noteAppreciation'] !== null): ?>
+                            <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
+                              <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
+                                <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                              <?php endfor; ?>
+                            </div>
+                          <?php else: ?>
+                            <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
+                              <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
+                              <?php endfor; ?>
+                            </div>
+                          <?php endif; ?>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  <?php else: ?>
+                    <p>Aucun participant à cette séance</p>
+                  <?php endif; ?>
+                </div>
+              </details>
+            <?php endforeach; ?>
+
+          <?php else: ?>
+            <p>Aucune séance passées pour le moment.</p>
+          <?php endif; ?>
+
         </div>
       </div>
 

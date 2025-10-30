@@ -851,7 +851,7 @@ app/views/
 │   ├── header.php          Navigation et début du HTML
 │   ├── pageHeader.php      En-tête de page avec titre et select
 │   ├── footer.php          Fermeture du HTML, scripts
-│   └── modal.php           Modales réutilisables
+│   └── modale.php           modales réutilisables
 ├── home/
 │   └── dashboard.php       Tableau de bord
 ├── auth/
@@ -923,14 +923,14 @@ Rôle: Titre de la page et barre de recherche/filtres
 Rôle: Pied de page et scripts JavaScript
 
 **Contenu:**
-- Inclusion de `modal.php` (modales)
+- Inclusion de `modale.php` (modales)
 - `<footer>` avec copyright
 - `<script src="/assets/js/main.js"></script>`
 - Fermeture `</body>` et `</html>`
 
-#### 4. [layout/modal.php](../../app/views/layout/modal.php)
+#### 4. [layout/modale.php](../../app/views/layout/modale.php)
 
-Rôle: Modales réutilisables (ajout activité, adhérent, etc.)
+Rôle: modales réutilisables (ajout activité, adhérent, etc.)
 
 ---
 

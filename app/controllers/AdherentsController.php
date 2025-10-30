@@ -13,8 +13,7 @@ class AdherentsController extends BaseController
             exit;
         }
 
-        $user = $this->getUser();
-
+        // $user = $this->getUser();
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
             'pageContext' => 'adherents',
@@ -28,12 +27,14 @@ class AdherentsController extends BaseController
             'searchConfig' => [
                 'action' => '/adherents',
                 'type' => 'd\'adhérent(e)s',
+                'data-type' => 'adherent',
                 'add' => 'un(e) adhérent(e)',
                 'id' => 'adherent',
-/* TODO: */     'option' => 'nom adhérent à rendre dynamique', 
+                /* TODO: */
+                'option' => 'nom adhérent à rendre dynamique',
                 'placeholder' => 'Filtrer les activités'
             ],
-            'user' => $user
+            'user' => $this->getUser()
         ];
 
         $this->loadView('adherents/index', $viewData);
@@ -66,7 +67,9 @@ class AdherentsController extends BaseController
                 'ville' => 'Mulhouse',
                 'dateNaissance' => '1989-11-22',
                 'activites' => ['Rock acrobatique'],
-                'derniere_participation' => '2025-10-16'
+                'derniere_participation' => '2025-10-16',
+                                'seances' => "0"
+
             ],
             [
                 'id' => 3,
@@ -78,7 +81,9 @@ class AdherentsController extends BaseController
                 'ville' => 'Strasbourg',
                 'dateNaissance' => '1982-07-08',
                 'activites' => ['Tricot', 'Raquette'],
-                'derniere_participation' => '2025-10-19'
+                'derniere_participation' => '2025-10-19',
+                                'seances' => "0"
+
             ],
             [
                 'id' => 4,
@@ -90,7 +95,8 @@ class AdherentsController extends BaseController
                 'ville' => 'Mulhouse',
                 'dateNaissance' => '1993-12-03',
                 'activites' => ['Escalade', 'Rock acrobatique', 'Cirque'],
-                'derniere_participation' => '2025-10-20'
+                'derniere_participation' => '2025-10-20',
+                'seances' => "0"
             ]
         ];
     }

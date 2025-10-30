@@ -352,7 +352,11 @@ label {
   display: none;
 }
 
-#modal {
+.show-modale {
+  display: block;
+}
+
+#modale {
   border: 6px solid var(--color-secondary);
   border-radius: 10px;
   background-color: var(--color-tertiary);
@@ -364,18 +368,19 @@ label {
   margin: 0 auto;
 }
 
-#modal .modal-header {
+#modale .modale-header {
   background-color: var(--color-primary);
   color: var(--color-tertiary);
   padding: 1.2rem 2.8rem;
 }
 
-#modal label,
-#modal input {
+#modale label,
+#modale input,
+#modale select {
   width: 100%;
 }
 
-#modal form {
+#modale form {
   padding: 2.8rem 2rem;
   display: flex;
   flex-direction: column;
@@ -385,28 +390,28 @@ label {
   margin: auto;
 }
 
-#modal .form-inline {
+#modale .form-inline {
   display: flex;
   gap: 2.8rem;
 }
 
-#modal .form-stacked {
+#modale .form-stacked {
   align-self: stretch;
 }
 
-#modal .cta-group {
+#modale .cta-group {
   justify-content: flex-end;
 }
 
-#modal.error {
+#modale.error {
   border-color: var(--color-danger);
 }
 
-#modal.danger {
+#modale.danger {
   border-color: var(--color-warning);
 }
 
-#modal.success {
+#modale.success {
   border-color: var(--color-succes);
 }
 

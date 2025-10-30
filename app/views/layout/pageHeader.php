@@ -19,7 +19,7 @@
       <button type="button"
         class="cta cta-outline-secondary"
         data-action="add"
-        data-type="<?= $searchConfig['type'] ?>"
+        data-type="<?= $searchConfig['data-type'] ?>"
         aria-label="Ajouter <?= $searchConfig['add'] ?>">
         Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i>
       </button>

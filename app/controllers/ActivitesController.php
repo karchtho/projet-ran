@@ -47,6 +47,7 @@ class ActivitesController extends BaseController
             'searchConfig' => [
                 'action' => '/activites',
                 'type' => 'd\'activité',
+                'data-type' => 'activite',
                 'add' => 'une activité',
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
@@ -102,7 +103,6 @@ class ActivitesController extends BaseController
             $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['id']);
         }
 
-        $user = $this->getUser();
 
         $viewData = [
             'pageTitle' => $activite['nom_display'] . ' - Détails de l\'activité',
@@ -126,12 +126,14 @@ class ActivitesController extends BaseController
             'searchConfig' => [
                 'action' => '/activites/show/' . $activiteId,
                 'type' => 'd\'activité',
+                'data-type' => 'seance',
                 'add' => 'une séance',
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
                 'placeholder' => 'Changer d\'activité'
             ],
-            'user' => $user
+            //  Utilisateur loggé 
+            'user' => $this->getUser()
         ];
 
         $this->loadView('activites/details', $viewData);

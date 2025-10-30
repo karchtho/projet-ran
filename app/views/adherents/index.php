@@ -30,17 +30,24 @@
                 </div>
                 <div class="cta-group">
                   <button class="cta cta-outline-secondary"
+                    type="button"
                     data-action="edit"
+                    data-type="adherent"
                     data-adherent-id="<?= $adherent['id'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom_display']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
+                    data-adherent-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
+                    data-adherent-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
+                    data-adherent-date-naissance="<?= $adherent['dateNaissance'] ?>"
                     aria-label="Modifier">
                     <i class="fa-solid fa-pencil"></i>
                   </button>
                   <button class="cta cta-outline-danger"
+                    type="button"
                     data-action="delete"
+                    data-type="adherent"
                     data-adherent-id="<?= $adherent['id'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom_display']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     aria-label="Supprimer">
                     <i class="fa-solid fa-trash"></i>
