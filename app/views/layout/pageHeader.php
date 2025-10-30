@@ -1,5 +1,5 @@
 <div id="page-header">
-  <h1><?= htmlspecialchars($h1 ?? $activite['nom'] ?? $adherent['nom'] ?? 'Page') ?></h1>
+  <h1><?= htmlspecialchars($h1 ?? $activite['nom_display'] ?? $adherent['nom'] ?? 'Page') ?></h1>
   <div class="search-add">
     <?php if (isset($searchConfig)): ?>
       <form action="<?= $searchConfig['action'] ?>" method="GET" class="search-form">
@@ -10,7 +10,7 @@
             <?php foreach ($selectOptions ?? [] as $option): ?>
               <option value="<?= $option['id'] ?>"
                 <?= ($filtreActif == $option['id']) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($option['nom'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
+                <?= htmlspecialchars($option['nom_display'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
               </option>
             <?php endforeach; ?>
           </select>
@@ -31,7 +31,8 @@
       <p><?= htmlspecialchars($user['username']) ?> </p>
       <p class="caption"><?= htmlspecialchars($user['role']) ?></p>
     </div>
-    
+
 
   </div>
 </div>
+<hr id="page-header-separator">

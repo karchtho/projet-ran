@@ -6,10 +6,10 @@
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
             <div class="activite-card h-100">
               <div class="activite-header">
-                <h2><?= htmlspecialchars($activite['nom']) ?></h2>
+                <h2><?= htmlspecialchars($activite['nom_display'])?></h2>
                 <?= $activite['icone'] ?>
               </div>
-              <div class="activite-card-body <?= htmlspecialchars(lcfirst($activite['nom'])) ?>">
+              <div class="activite-card-body <?= htmlspecialchars($activite['nom_css']) ?>">
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro.svg" alt="">
                   <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>

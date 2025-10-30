@@ -105,11 +105,11 @@ class ActivitesController extends BaseController
         $user = $this->getUser();
 
         $viewData = [
-            'pageTitle' => $activite['nom'] . ' - Détails de l\'activité',
+            'pageTitle' => $activite['nom_display'] . ' - Détails de l\'activité',
             'pageContext' => 'activites',
             'bodyId' => 'activite-details-page',
             'currentPage' => 'activites',
-            'h1' => $activite['nom'],
+            'h1' => $activite['nom_display'],
             'isAuthenticated' => Auth::isAuthenticated(),
             'activite' => $activite,
             'seancesAVenir' => array_filter($seances, function ($seance) {
@@ -157,10 +157,10 @@ class ActivitesController extends BaseController
     // Données factices des activités pour le développement
     private function getActivitesData()
     {
-        return [
+        $activites = [
             [
                 'id' => 1,
-                'nom' => 'Escalade',
+                'nom' => 'escalade',
                 'icone' => $this->getIconeForActivite('Escalade'),
                 'coutUnitaire' => 8.50,
                 'prixUnitaire' => 20.00,
@@ -171,7 +171,7 @@ class ActivitesController extends BaseController
             ],
             [
                 'id' => 2,
-                'nom' => 'Raquette',
+                'nom' => 'raquette',
                 'icone' => $this->getIconeForActivite('Raquette'),
                 'coutUnitaire' => 5.00,
                 'prixUnitaire' => 15.00,
@@ -182,7 +182,7 @@ class ActivitesController extends BaseController
             ],
             [
                 'id' => 3,
-                'nom' => 'Cirque',
+                'nom' => 'cirque',
                 'icone' => $this->getIconeForActivite('Cirque'),
                 'coutUnitaire' => 12.00,
                 'prixUnitaire' => 25.00,
@@ -193,7 +193,7 @@ class ActivitesController extends BaseController
             ],
             [
                 'id' => 4,
-                'nom' => 'Rock acro',
+                'nom' => 'rock_acro',
                 'icone' => $this->getIconeForActivite('Rock acrobatique'),
                 'coutUnitaire' => 10.00,
                 'prixUnitaire' => 22.00,
@@ -204,7 +204,7 @@ class ActivitesController extends BaseController
             ],
             [
                 'id' => 5,
-                'nom' => 'Tricot',
+                'nom' => 'tricot',
                 'icone' => $this->getIconeForActivite('Tricot'),
                 'coutUnitaire' => 3.00,
                 'prixUnitaire' => 8.00,
@@ -214,6 +214,48 @@ class ActivitesController extends BaseController
                 'prochaine_seance' => '2025-10-22 14:30'
             ]
         ];
+
+        // Enrichir chaque activité avec les noms formatés
+        foreach ($activites as &$activite) {
+            $activite['nom_display'] = $this->formatActiviteNameForDisplay($activite['nom']);
+            $activite['nom_css'] = $this->formatActiviteNameForCSS($activite['nom']);
+        }
+
+        return $activites;
+    }
+
+    /**
+     * Formate le nom de l'activité depuis le format base de données (lowercase avec _)
+     * vers un format d'affichage lisible (Ucfirst avec espaces)
+     *
+     * Exemples :
+     * - "escalade" → "Escalade"
+     * - "rock_acro" → "Rock acro"
+     * - "yoga" → "Yoga"
+     *
+     * @param string $activiteName Nom de l'activité en base (ex: "rock_acro")
+     * @return string Nom formaté pour affichage (ex: "Rock acro")
+     */
+    private function formatActiviteNameForDisplay($activiteName) {
+        // Remplace les underscores par des espaces
+        $formatted = str_replace('_', ' ', $activiteName);
+        // Met la première lettre en majuscule
+        return ucfirst($formatted);
+    }
+
+    /**
+     * Formate le nom de l'activité pour utilisation en classe CSS
+     *
+     * Exemples :
+     * - "escalade" → "escalade"
+     * - "rock_acro" → "rock-acro"
+     *
+     * @param string $activiteName Nom de l'activité en base (ex: "rock_acro")
+     * @return string Nom formaté pour CSS (ex: "rock-acro")
+     */
+    private function formatActiviteNameForCSS($activiteName) {
+        // Remplace les underscores par des tirets pour usage en classe CSS
+        return str_replace('_', '-', strtolower($activiteName));
     }
 
     // Récupération d'une activité spécifique par son ID

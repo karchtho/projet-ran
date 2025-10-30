@@ -5,10 +5,10 @@
       <div class="col-12 col-lg-6">
         <div class="activite-card">
           <div class="activite-header">
-            <h2><?= htmlspecialchars($activite['nom']) ?></h2>
+            <h2><?= htmlspecialchars($activite['nom_display']) ?></h2>
             <?= $activite['icone'] ?>
           </div>
-          <div class="activite-card-body <?= htmlspecialchars(lcfirst($activite['nom'])) ?>">
+          <div class="activite-card-body <?= htmlspecialchars($activite['nom_css']) ?>">
             <div class="activite-group">
               <img src="/assets/img/icons/euro.svg" alt="">
               <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>
@@ -27,7 +27,7 @@
                 data-action="edit"
                 data-type="activite"
                 data-activite-id="<?= $activite['id'] ?>"
-                data-activite-nom="<?= htmlspecialchars($activite['nom']) ?>"
+                data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
                 aria-label="Modifier l'activité">
                 Modifier
               </button>
@@ -36,7 +36,7 @@
                 data-action="delete"
                 data-type="activite"
                 data-activite-id="<?= $activite['id'] ?>"
-                data-activite-nom="<?= htmlspecialchars($activite['nom']) ?>"
+                data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
                 aria-label="Supprimer l'activité">
                 Supprimer
               </button>

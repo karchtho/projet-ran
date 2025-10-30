@@ -491,8 +491,12 @@ footer {
 /* Page header serch and title */
 #page-header {
   width: 90%;
-  margin: 3.2rem auto;
+  margin: 2.4rem auto;
   max-width: 100%;
+}
+
+#page-header-separator {
+  margin-bottom: 2.4rem
 }
 
 #page-header .user {
@@ -742,8 +746,10 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 2.4rem auto;
-    max-width: 100%;
+  }
+
+  #page-header-separator {
+    margin-bottom: 4.4rem
   }
 
   #page-header .search-add {
@@ -837,7 +843,7 @@ footer {
     z-index: 0;
   }
 
-  .activite-card-body > * {
+  .activite-card-body>* {
     position: relative;
     z-index: 1;
   }
@@ -846,12 +852,36 @@ footer {
     filter: brightness(0) invert(1);
   }
 
+
+  /* Background photos for activites */
   .activite-card-body.escalade {
     background-image: url(../img/photos/activites/escalade-bg.jpg);
+    background-position: center;
+
   }
 
-   .activite-card-body.raquette {
+  .activite-card-body.raquette {
     background-image: url(../img/photos/activites/raquette-bg.avif);
+    background-position: center;
+
+  }
+
+  .activite-card-body.cirque {
+    background-image: url(../img/photos/activites/cirque-bg.jpg);
+    background-position: center;
+
+  }
+
+  .activite-card-body.rock-acro {
+    background-image: url(../img/photos/activites/rock-bg.jpg);
+    background-position: center;
+
+  }
+
+  .activite-card-body.tricot {
+    background-image: url(../img/photos/activites/tricot-bg.jpg);
+    background-position: center;
+
   }
 
   #activites-page .activite-card-body .cta-secondary,
