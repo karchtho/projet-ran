@@ -1,0 +1,197 @@
+
+
+const body = document.body;
+const overlay = document.querySelector('.overlay');
+
+// Récupération des fichiers de traitement php
+const getAdherents = '/app/models/getAdherents.php';
+
+
+
+
+
+// Gestion des clics sur les boutons
+body.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+
+    // Si pas de bouton, ne rien faire
+    if (!button) return;
+
+    // Empêcher la propagation si le bouton est dans un summary
+    if (button.closest('summary')) {
+        e.stopPropagation();
+    }
+
+    // Mesagges à afficher dans les modales
+    const msg = {
+        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Elle est <span class="bold">irréversible</span>. <br> Etes vous sûrs ?',
+        adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
+        participantDelete: `Êtes-vous sûr de vouloir retirer ${button.dataset.participantNom || 'cet adhérent'} de cette séance ?`,
+        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ? <br> Cette action est <span class="bold">irréversible</span>, les données seront perdues.'
+    };
+
+    const form = button.closest('form');
+    const { action, type } = button.dataset;
+    const actionKey = `${action}-${type}`;
+
+    switch (actionKey) {
+        // Actions pour les activités
+        case "add-activite":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderActivitesModale();
+            break;
+        case "edit-activite":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderActivitesModale("Modifier", button.dataset);
+            break;
+        case "delete-activite":
+            showDeleteConfirmation(
+                msg.activiteDelete,
+                {
+                    action: actionKey,
+                    id: button.dataset.activiteId
+                }
+            );
+            break;
+
+        // Actions pour les adhérents
+        case "add-adherent":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderAdherentModale();
+            break;
+        case "edit-adherent":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderAdherentModale("Modifier", button.dataset);
+            break;
+        case "delete-adherent":
+            showDeleteConfirmation(
+                msg.adherentDelete,
+                {
+                    action: actionKey,
+                    id: button.dataset.adherentId
+                }
+            );
+            break;
+
+
+        // Actions pour les séances
+        case "add-seance":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderSeanceModale("Ajouter", button.dataset);
+            break;
+
+        case "edit-seance":
+            // overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            renderSeanceModale("Modifier", button.dataset);
+            break;
+
+        case "delete-seance":
+            showDeleteConfirmation(
+                msg.seanceDelete,
+                {
+                    action: actionKey,
+                    id: button.dataset.seanceId,
+                    type: button.dataset.activiteId  // contexte additionnel
+                }
+            );
+            break;
+
+        // Actions pour les participants (ajouter un adhérent à une séance)
+        case "add-participant":
+            overlay.classList.add('show-modale');
+            body.classList.add('no-scroll');
+            // TODO: Charger la liste des adhérents et passer le seanceId
+            renderSelectAdherentModale(adherents, { seanceId: button.dataset.seanceId });
+            console.log('TODO: Ajouter un participant à la séance', button.dataset.seanceId);
+            break;
+        case "delete-participant":
+            showDeleteConfirmation(
+                msg.participantDelete,
+                {
+                    action: actionKey,
+                    id: button.dataset.participantId,
+                    seanceId: button.dataset.seanceId  // contexte additionnel
+                }
+            );
+            break;
+
+        //Noter la séance (par participant)
+        case "rate-seance":
+            overlay.classList.add('show-modale', 'warning');
+            body.classList.add('no-scroll');
+            renderWarningModale(`Mettre une note de ${button.dataset.rating}/5 ?`);
+            break;
+        default:
+            break;
+    }
+
+    //Actions simples
+    switch (action) {
+        case "cancel":
+            resetPendingAction();
+            closeModale();
+            break;
+        case "confirm":
+            // Récupérer les données de l'action en attente (stockées en JSON)
+            const pendingData = overlay.dataset.pendingAction ? JSON.parse(overlay.dataset.pendingAction) : null;
+
+            if (!pendingData) {
+                closeModale();
+                return;
+            }
+
+            // Extraire l'action et son état de confirmation
+            const { action, confirmed = false } = pendingData;
+
+            // Définir les actions qui requièrent une double confirmation
+            const doubleConfirmActions = ['delete-seance', 'delete-activite', 'delete-adherent'];
+
+            if (doubleConfirmActions.includes(action)) {
+                if (confirmed) {
+                    // Deuxième confirmation reçue, on supprime vraiment
+                    console.log(`Suppression confirmée 2x: ${action}`);
+                    // TODO: fetch vers le serveur
+                    resetPendingAction();
+                    closeModale();
+                } else {
+                    // Première confirmation, demander la deuxième confirmation
+                    overlay.classList.add('show-modale', 'error');
+                    renderWarningModale('ATTENTION : Cette action est IRRÉVERSIBLE. Voulez-vous vraiment continuer ?');
+                    // Marquer comme confirmé une première fois
+                    overlay.dataset.pendingAction = JSON.stringify({ ...pendingData, confirmed: true });
+                }
+            } else {
+                // Actions sans double confirmation (delete-participant, rate-seance, etc.)
+                console.log(`Action confirmée: ${action}`);
+                // TODO: fetch vers le serveur
+                resetPendingAction();
+                closeModale();
+            }
+            break;
+        case "submit":
+            // TODO: Ajouter la logique de soumission ici
+            console.log('Soumission du formulaire');
+            handleForm(form)
+            break;
+        default:
+            break;
+    }
+
+
+
+});
+
+// Fermer la modale en cliquant sur l'overlay
+overlay.addEventListener('click', (e) => {
+    // Fermer seulement si on clique directement sur l'overlay, pas sur la modale
+    if (e.target === overlay) {
+        closeModale();
+    }
+});
+

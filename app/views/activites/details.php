@@ -65,7 +65,7 @@
                     </p>
                   </div>
                   <div class="right">
-                    <p><?= $seance['participants'] ?> pax</p>
+                    <p class="caption"><?= $seance['participants'] ?> pax</p>
                     <p>
                       <?= $seance['note'] ?>
                       <i class="fa-solid fa-star"></i>
@@ -93,24 +93,13 @@
                         <li>
                           <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
 
-                          <?php if ($participant['noteAppreciation'] !== null): ?>
-
-                            <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
+                          <div class="utils">
+                            <div class="rating rating-empty">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
-                                <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
-                                <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                                <i class="fa-regular fa-star star"></i>
                               <?php endfor; ?>
                             </div>
 
-                          <?php else: ?>
-                            <div class="utils">
-                              <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
-                                <?php for ($i = 1; $i <= 5; $i++): ?>
-                                  <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
-                                <?php endfor; ?>
-                              </div>
-
-                            <?php endif; ?>
                             <button type="button"
                               class="cta cta-outline-danger"
                               data-action="delete"
@@ -121,9 +110,18 @@
                               aria-label="Retirer le participant">
                               <i class="fa-solid fa-trash"></i>
                             </button>
-                            </div>
+                          </div>
                         </li>
                       <?php endforeach; ?>
+                      <div class="cta-group">
+                        <button type="button"
+                          class="cta cta-primary"
+                          data-action="add"
+                          data-type="participant"
+                          data-seance-id="<?= $seance['id'] ?>">
+                          Ajouter un adhérent <i class="fa-solid fa-plus"></i>
+                        </button>
+                      </div>
                     </ul>
                   <?php else: ?>
                     <p>Aucun participant à cette séance</p>
@@ -153,7 +151,7 @@
                     </p>
                   </div>
                   <div class="right">
-                    <p><?= $seance['participants'] ?> pax</p>
+                    <p class="caption"><?= $seance['participants'] ?> pax</p>
                     <p>
                       <?= $seance['note'] ?>
                       <i class="fa-solid fa-star"></i>
@@ -181,16 +179,43 @@
                         <li>
                           <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
                           <?php if ($participant['noteAppreciation'] !== null): ?>
-                            <div class="rating" data-rating="<?= $participant['noteAppreciation'] ?>">
+                            <div class="rating rating-interactive"
+
+                              data-rating="<?= $participant['noteAppreciation'] ?>"
+                              data-adherent-id="<?= $participant['numAdherent'] ?>"
+                              data-seance-id="<?= $seance['id'] ?>"
+                              data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
                                 <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
-                                <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                                <button type="button"
+                                  class="star-button"
+                                  data-action="rate"
+                                  data-type="seance"
+                                  data-rating="<?= $i ?>"
+                                  data-adherent-id="<?= $participant['numAdherent'] ?>"
+                                  data-seance-id="<?= $seance['id'] ?>"
+                                  data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
+                                  <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
+                                </button>
                               <?php endfor; ?>
                             </div>
                           <?php else: ?>
-                            <div class="rating rating-empty" data-participant-id="<?= $participant['numAdherent'] ?>" data-seance-id="<?= $seance['id'] ?>">
+                            <div class="rating rating-interactive rating-empty"
+                              data-rating="0"
+                              data-adherent-id="<?= $participant['numAdherent'] ?>"
+                              data-seance-id="<?= $seance['id'] ?>"
+                              data-participant-nom="<?= htmlspecialchars( $participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
-                                <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
+                                <button type="button"
+                                  class="star-button"
+                                  data-action="rate"
+                                  data-type="seance"
+                                  data-rating="<?= $i ?>"
+                                  data-adherent-id="<?= $participant['numAdherent'] ?>"
+                                  data-seance-id="<?= $seance['id'] ?>"
+                                  data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
+                                  <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
+                                </button>
                               <?php endfor; ?>
                             </div>
                           <?php endif; ?>

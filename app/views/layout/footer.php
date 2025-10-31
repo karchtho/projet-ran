@@ -2,7 +2,9 @@
         <footer>
             <p class="caption">Loisirs&Co ©</p>
         </footer>
+        <script src="/assets/js/starHover.js"></script>
         <script src="/assets/js/renderModale.js"></script>
+        <script src="/assets/js/handleForm.js"></script>
         <script src="/assets/js/main.js"></script>
         </body>
 

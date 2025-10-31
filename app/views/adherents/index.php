@@ -34,7 +34,7 @@
                     data-action="edit"
                     data-type="adherent"
                     data-adherent-id="<?= $adherent['id'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom_display']) ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     data-adherent-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
                     data-adherent-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
@@ -47,7 +47,7 @@
                     data-action="delete"
                     data-type="adherent"
                     data-adherent-id="<?= $adherent['id'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom_display']) ?>"
+                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     aria-label="Supprimer">
                     <i class="fa-solid fa-trash"></i>

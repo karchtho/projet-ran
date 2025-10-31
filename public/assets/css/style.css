@@ -158,7 +158,7 @@ address {
 }
 
 i {
-  font-size: 2rem;
+  font-size: 1.8rem;
 }
 
 i.fa-trash {
@@ -346,9 +346,10 @@ label {
   background-color: rgba(0, 0, 0, 0.5);
   width: 100%;
   height: 100%;
-  z-index: 9000;
-  position: absolute;
-  top: 0px;
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  left: 0;
   display: none;
 }
 
@@ -360,18 +361,31 @@ label {
   border: 6px solid var(--color-secondary);
   border-radius: 10px;
   background-color: var(--color-tertiary);
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 80%;
+  width: 95%;
   margin: 0 auto;
+  z-index: 3;
+}
+
+#modale p{
+  text-align: center;
+}
+
+.bold {
+  font-weight: 700;
 }
 
 #modale .modale-header {
   background-color: var(--color-primary);
   color: var(--color-tertiary);
   padding: 1.2rem 2.8rem;
+  width: 100.05%;
+  transform: translate(-0.5px, -0.5px);
+  z-index: 0;
+  border-radius: 4px 4px 0 0;
 }
 
 #modale label,
@@ -403,16 +417,30 @@ label {
   justify-content: flex-end;
 }
 
-#modale.error {
+.error #modale  {
   border-color: var(--color-danger);
 }
 
-#modale.danger {
+.error #modale .modale-header {
+  background-color: var(--color-danger);
+}
+
+.danger #modale  {
   border-color: var(--color-warning);
 }
 
-#modale.success {
+.danger #modale .modale-header {
+  background-color: var(--color-warning);
+
+}
+
+.success #modale  {
   border-color: var(--color-succes);
+}
+
+.success #modale .modale-header  {
+  border-color: var(--color-succes);
+
 }
 
 body.no-scroll {
@@ -701,6 +729,24 @@ footer {
   color: var(--color-primary);
 }
 
+/* États des étoiles interactives contrôlés par JS */
+.rating-interactive {
+  cursor: pointer;
+}
+
+.rating-interactive .star {
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+
+.rating-interactive .star.hover-highlight {
+  color: var(--color-primary);
+}
+
+.rating-interactive .star.hover-highlight.fa-regular {
+  font-weight: 900; /* Simule le fa-solid */
+}
 
 /* Adhérents */
 .adherent-card {
@@ -914,5 +960,15 @@ footer {
 
   #activite-details-page .activite-card-body img {
     width: 3.2rem;
+  }
+
+  #modale {
+    max-width: 60%;
+  }
+}
+
+@media (min-width: 1400px) {
+  #modale {
+    max-width: 40%;
   }
 }
