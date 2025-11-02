@@ -81,6 +81,15 @@ class Router
     // Gestion des routes spécials, type login
     private function handleSpecialRoutes($segments)
     {
+
+        // Gestion des routes API (POST/PUT/DELETE)
+        if (in_array($_SERVER['REQUEST_METHOD'], ['POST', 'PUT', 'DELETE'])) {
+            // Les routes API doivent avoir au moins 2 segments: /ressource/action
+            if (count($segments) >= 2) {
+                return ['ApiController', 'handleRequest', $segments];
+            }
+        }
+
         // Si pas de segments, c'est la page d'accueil
         if (empty($segments)) {
             return ['HomeController', 'index', []];
@@ -126,13 +135,11 @@ class Router
 
             // Instanciation du contrôleur (peut échouer si le constructeur plante)
             $controller = new $controllerName();
-
         } catch (Exception $e) {
 
             // Erreur lors de l'instanciation du contrôleur
             $this->handleError($e, "Erreur lors de l'initialisation du contrôleur '{$controllerName}'");
             return;
-            
         }
 
         if (!method_exists($controller, $actionName)) {

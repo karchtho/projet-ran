@@ -3,24 +3,78 @@
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../core/Database.php';
 
-class Adherents{
+class Adherents
+{
     private $db;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->db = new Database();
     }
 
-    public function getAll() {
+    public function getAll()
+    {
         $sql = "SELECT * FROM Adherents ORDER BY nom ASC";
         $stmt = $this->db->query($sql);
         return $this->db->fetchAll($stmt);
     }
 
-    public function getById($id) {
+    public function getById($id)
+    {
         $sql = "SELECT * FROM Adherents WHERE numAdherent = :id";
         $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $id);
         $stmt->execute();
         return $this->db->fetchOne($stmt);
     }
+
+    public function create($data)
+    {
+        $sql = "INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) 
+                VALUES (:nom, :prenom, :adresse, :codePostal, :ville, :dateNaissance)";
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->bindParam(':nom', $data['nom']);
+        $stmt->bindParam(':prenom', $data['prenom']);
+        $stmt->bindParam(':adresse', $data['adresse']);
+        $stmt->bindParam(':codePostal', $data['codePostal']);
+        $stmt->bindParam(':ville', $data['ville']);
+        $stmt->bindParam(':dateNaissance', $data['dateNaissance']);
+
+        $stmt->execute();
+        return $this->db->lastInsertId();
+    }
+
+    public function upadate($id, $data)
+    {
+        $sql = "UPDATE Adherents SET
+                    nom = :nom,
+                    prenom = :prenom,
+                    adresse = :adresse, 
+                    codePostal = :codePostal, 
+                    ville = :ville, 
+                    dateNaissance = :dateNaissance 
+                WHERE numAdherent = :id";
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->bindParam(':id', $id);
+        $stmt->bindParam(':nom', $data['nom']);
+        $stmt->bindParam(':prenom', $data['prenom']);
+        $stmt->bindParam(':adresse', $data['adresse']);
+        $stmt->bindParam(':codePostal', $data['codePostal']);
+        $stmt->bindParam(':ville', $data['ville']);
+        $stmt->bindParam(':dateNaissance', $data['dateNaissance']);
+
+        $stmt->execute();
+        return $stmt->rowCount() > 0;
+    }
+
+    public function delete($id) {
+    $sql = "DELETE FROM Adherents WHERE numAdherent = :id";
+    $stmt = $this->db->prepare($sql);
+    
+    $stmt->bindParam(':id', $id);
+    $stmt->execute();
+    return $stmt->rowCount() > 0; // Retourne true si au moins une ligne a été supprimée
+}
 }
