@@ -17,11 +17,11 @@ function closeModale() {
  */
 function renderAdherentModale(action = 'Ajouter', data = {}) {
     const titre = data.adherentId ? 'Modification d\'un adhérent' : 'Ajout d\'un adhérent';
-    const addModale = /* html */ `<div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    const aherentModale = /* html */ `<div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form">
+        <form action="" method="post" class="form" data-action="${data.adherentId ? 'edit' : 'add'}" data-type="adherent">
             ${data.adherentId ? `<input type="hidden" name="id" value="${data.adherentId}">` : ''}
             <div class="form-inline">
                 <div class="form-stacked">
@@ -53,7 +53,7 @@ function renderAdherentModale(action = 'Ajouter', data = {}) {
             </div>
         </form>
     </div>`
-    overlay.innerHTML = addModale;
+    overlay.innerHTML = aherentModale;
 }
 
 /**
@@ -70,7 +70,7 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form">
+        <form action="" method="post" class="form" data-action="${data.activiteId ? 'edit' : 'add' }" data-type="activite">
             ${data.activiteId ? `<input type="hidden" name="id" value="${data.activiteId}">` : ''}
             <div class="form-stacked">
                 <label for="nomActivite">Nom de l'activité</label>
@@ -79,11 +79,11 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="coutUnitaire">Coût unitaire (€)</label>
-                    <input type="number" name="coutUnitaire" id="coutUnitaire" value="${data.activiteCoutUnitaire || ''}" step="0.01" min="0" required aria-required="true">
+                    <input type="number" name="coutUnitaire" id="coutUnitaire" value="${data.activiteCoutUnitaire || ''}" step="0.05" min="0" required aria-required="true">
                 </div>
                 <div class="form-stacked">
                     <label for="prixUnitaire">Prix unitaire (€)</label>
-                    <input type="number" name="prixUnitaire" id="prixUnitaire" value="${data.activitePrixUnitaire || ''}" step="0.01" min="0" required aria-required="true">
+                    <input type="number" name="prixUnitaire" id="prixUnitaire" value="${data.activitePrixUnitaire || ''}" step="0.05" min="0" required aria-required="true">
                 </div>
             </div>
             <div class="cta-group">
@@ -93,6 +93,8 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
         </form>
     </div>`
     overlay.innerHTML = activitesModale;
+    console.log(data);
+    
 }
 
 /**
@@ -108,7 +110,7 @@ function renderSeanceModale(action = 'Ajouter', data = {}) {
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form">
+        <form action="" method="post" class="form" data-action="${data.seanceId ? 'edit' : 'add'}" data-type='seance'>
             ${data.seanceId ? `<input type="hidden" name="seanceId" value="${data.seanceId}">` : ''}
             ${data.activiteId ? `<input type="hidden" name="activiteId" value="${data.activiteId}">` : ''}
             <div class="form-inline">
@@ -148,7 +150,7 @@ function renderSelectAdherentModale(adherents = [], context = {}) {
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form">
+        <form action="" method="post" class="form" data-action="add" data-type='participant'>
             ${context.seanceId ? `<input type="hidden" name="seanceId" value="${context.seanceId}">` : ''}
             <div class="form-stacked">
                 <label for="adherentId">Sélectionner un adhérent</label>
@@ -187,7 +189,6 @@ function renderMessageModale(message, titre = 'Information') {
     </div>`
     overlay.innerHTML = messageModale;
 }
-
 
 /**
  * Génère la modale contenant un message d'alerte avec confirmation.

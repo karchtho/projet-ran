@@ -29,8 +29,8 @@
                 data-type="activite"
                 data-activite-id="<?= $activite['id'] ?>"
                 data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
-                data-activite-cout-unitaire="<?= $activite['coutUnitaire'] ?>"
-                data-activite-prix-unitaire="<?= $activite['prixUnitaire'] ?>"
+                data-activite-cout-unitaire="<?= number_format($activite['coutUnitaire'], 2) ?>"
+                data-activite-prix-unitaire="<?= number_format($activite['prixUnitaire'], 2) ?>"
                 aria-label="Modifier l'activité">
                 Modifier
               </button>

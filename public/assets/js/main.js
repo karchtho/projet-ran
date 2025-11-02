@@ -4,9 +4,6 @@ const body = document.body;
 const overlay = document.querySelector('.overlay');
 
 // Récupération des fichiers de traitement php
-const getAdherents = '/app/models/getAdherents.php';
-
-
 
 
 
@@ -24,13 +21,17 @@ body.addEventListener('click', (e) => {
 
     // Mesagges à afficher dans les modales
     const msg = {
-        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Elle est <span class="bold">irréversible</span>. <br> Etes vous sûrs ?',
+        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Etes vous sûr(e)s ?',
         adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
         participantDelete: `Êtes-vous sûr de vouloir retirer ${button.dataset.participantNom || 'cet adhérent'} de cette séance ?`,
-        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ? <br> Cette action est <span class="bold">irréversible</span>, les données seront perdues.'
+        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ?',
+        networkError: 'Une erreur réseau est survenue. Veuillez vérifier votre connexion.',
+        parsingError: 'Impossible de traiter la réposne du serveur',
+        success: 'Opération réussie !'
     };
 
     const form = button.closest('form');
+
     const { action, type } = button.dataset;
     const actionKey = `${action}-${type}`;
 
@@ -162,7 +163,7 @@ body.addEventListener('click', (e) => {
                 } else {
                     // Première confirmation, demander la deuxième confirmation
                     overlay.classList.add('show-modale', 'error');
-                    renderWarningModale('ATTENTION : Cette action est IRRÉVERSIBLE. Voulez-vous vraiment continuer ?');
+                    renderWarningModale('<span class="bold">ATTENTION</span> : Cette action est <span class="bold">IRRÉVERSIBLE</span>. Voulez-vous vraiment continuer ?');
                     // Marquer comme confirmé une première fois
                     overlay.dataset.pendingAction = JSON.stringify({ ...pendingData, confirmed: true });
                 }
@@ -176,8 +177,16 @@ body.addEventListener('click', (e) => {
             break;
         case "submit":
             // TODO: Ajouter la logique de soumission ici
-            console.log('Soumission du formulaire');
-            handleForm(form)
+            // console.log('Soumission du formulaire');
+            const endpoint = getFormEndpoint(form);
+            if (endpoint) {
+                console.log(endpoint);
+                handleForm(form, endpoint)
+            } else {
+                console.error('Impossible de déterminer le type de formulaire');
+
+            }
+
             break;
         default:
             break;
