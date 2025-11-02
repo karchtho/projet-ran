@@ -1,5 +1,6 @@
 <?php
-// Dans app/Controllers/AdherentsController.php
+require_once __DIR__ . '/../models/Adherents.php';
+
 
 class AdherentsController extends BaseController
 {
@@ -43,61 +44,64 @@ class AdherentsController extends BaseController
     // Données factices des adhérents pour le développement
     private function getAdherentsData()
     {
-        return [
-            [
-                'id' => 1,
-                'nom' => 'Martin',
-                'prenom' => 'Sophie',
-                'age' => 28,
-                'adresse' => '15 rue des Vosges',
-                'codePostal' => '68000',
-                'ville' => 'Colmar',
-                'dateNaissance' => '1996-03-15',
-                'activites' => ['Escalade', 'Cirque'],
-                'derniere_participation' => '2025-10-18',
-                'seances' => "5"
-            ],
-            [
-                'id' => 2,
-                'nom' => 'Dubois',
-                'prenom' => 'Jean',
-                'age' => 35,
-                'adresse' => '8 avenue de la République',
-                'codePostal' => '68200',
-                'ville' => 'Mulhouse',
-                'dateNaissance' => '1989-11-22',
-                'activites' => ['Rock acrobatique'],
-                'derniere_participation' => '2025-10-16',
-                                'seances' => "0"
 
-            ],
-            [
-                'id' => 3,
-                'nom' => 'Schneider',
-                'prenom' => 'Marie',
-                'age' => 42,
-                'adresse' => '23 rue du Général de Gaulle',
-                'codePostal' => '67000',
-                'ville' => 'Strasbourg',
-                'dateNaissance' => '1982-07-08',
-                'activites' => ['Tricot', 'Raquette'],
-                'derniere_participation' => '2025-10-19',
-                                'seances' => "0"
+        $adherentModel = new Adherents();
+        return $adherentModel->getAll();
+        // return [
+        //     [
+        //         'id' => 1,
+        //         'nom' => 'Martin',
+        //         'prenom' => 'Sophie',
+        //         'age' => 28,
+        //         'adresse' => '15 rue des Vosges',
+        //         'codePostal' => '68000',
+        //         'ville' => 'Colmar',
+        //         'dateNaissance' => '1996-03-15',
+        //         'activites' => ['Escalade', 'Cirque'],
+        //         'derniere_participation' => '2025-10-18',
+        //         'seances' => "5"
+        //     ],
+        //     [
+        //         'id' => 2,
+        //         'nom' => 'Dubois',
+        //         'prenom' => 'Jean',
+        //         'age' => 35,
+        //         'adresse' => '8 avenue de la République',
+        //         'codePostal' => '68200',
+        //         'ville' => 'Mulhouse',
+        //         'dateNaissance' => '1989-11-22',
+        //         'activites' => ['Rock acrobatique'],
+        //         'derniere_participation' => '2025-10-16',
+        //                         'seances' => "0"
 
-            ],
-            [
-                'id' => 4,
-                'nom' => 'Weber',
-                'prenom' => 'Thomas',
-                'age' => 31,
-                'adresse' => '12 impasse des Tilleuls',
-                'codePostal' => '68100',
-                'ville' => 'Mulhouse',
-                'dateNaissance' => '1993-12-03',
-                'activites' => ['Escalade', 'Rock acrobatique', 'Cirque'],
-                'derniere_participation' => '2025-10-20',
-                'seances' => "0"
-            ]
-        ];
+        //     ],
+        //     [
+        //         'id' => 3,
+        //         'nom' => 'Schneider',
+        //         'prenom' => 'Marie',
+        //         'age' => 42,
+        //         'adresse' => '23 rue du Général de Gaulle',
+        //         'codePostal' => '67000',
+        //         'ville' => 'Strasbourg',
+        //         'dateNaissance' => '1982-07-08',
+        //         'activites' => ['Tricot', 'Raquette'],
+        //         'derniere_participation' => '2025-10-19',
+        //                         'seances' => "0"
+
+        //     ],
+        //     [
+        //         'id' => 4,
+        //         'nom' => 'Weber',
+        //         'prenom' => 'Thomas',
+        //         'age' => 31,
+        //         'adresse' => '12 impasse des Tilleuls',
+        //         'codePostal' => '68100',
+        //         'ville' => 'Mulhouse',
+        //         'dateNaissance' => '1993-12-03',
+        //         'activites' => ['Escalade', 'Rock acrobatique', 'Cirque'],
+        //         'derniere_participation' => '2025-10-20',
+        //         'seances' => "0"
+        //     ]
+        // ];
     }
 }
