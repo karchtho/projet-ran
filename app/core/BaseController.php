@@ -161,5 +161,5 @@ class BaseController
         $this->loadView("errors/{$code}", $data);
     }
 }
+// TODO: ajouter requireAuth()
 ?>
-<!-- TODO: ajouter requireAuth() -->

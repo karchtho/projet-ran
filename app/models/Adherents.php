@@ -45,7 +45,7 @@ class Adherents
         return $this->db->lastInsertId();
     }
 
-    public function upadate($id, $data)
+    public function update($id, $data)
     {
         $sql = "UPDATE Adherents SET
                     nom = :nom,

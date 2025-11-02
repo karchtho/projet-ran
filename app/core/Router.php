@@ -86,7 +86,7 @@ class Router
         if (in_array($_SERVER['REQUEST_METHOD'], ['POST', 'PUT', 'DELETE'])) {
             // Les routes API doivent avoir au moins 2 segments: /ressource/action
             if (count($segments) >= 2) {
-                return ['ApiController', 'handleRequest', $segments];
+                return ['ApiController', 'handleRequest', [$segments]];
             }
         }
 

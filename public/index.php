@@ -7,6 +7,7 @@ require_once '../config/config.php';
 
 // Autoloading des classes
 require_once '../app/core/Auth.php';
+require_once '../app/core/ApiController.php';
 require_once '../app/core/Router.php';
 require_once '../app/core/BaseController.php';
 require_once '../app/controllers/AuthController.php';

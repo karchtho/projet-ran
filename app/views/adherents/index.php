@@ -33,10 +33,11 @@
                     type="button"
                     data-action="edit"
                     data-type="adherent"
-                    data-adherent-id="<?= $adherent['id'] ?>"
+                    data-adherent-id="<?= $adherent['numAdherent'] ?>"
                     data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     data-adherent-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
+                    data-adherent-ville="<?=htmlspecialchars($adherent['ville']) ?>"
                     data-adherent-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
                     data-adherent-date-naissance="<?= $adherent['dateNaissance'] ?>"
                     aria-label="Modifier">
@@ -46,7 +47,7 @@
                     type="button"
                     data-action="delete"
                     data-type="adherent"
-                    data-adherent-id="<?= $adherent['id'] ?>"
+                    data-adherent-id="<?= $adherent['numAdherent'] ?>"
                     data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     aria-label="Supprimer">

@@ -37,6 +37,10 @@ function renderAdherentModale(action = 'Ajouter', data = {}) {
                 <label for="adresse">Adresse</label>
                 <input type="text" name="adresse" id="adresse" value="${data.adherentAdresse || ''}" required aria-required="true">
             </div>
+            <div class="form-stacked">
+                <label for="ville">Ville</label>
+                <input type="text" name="ville" id="ville" value="${data.adherentVille || ''}" required aria-required="true">
+            </div>
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="codePostal">Code postal</label>
@@ -70,7 +74,7 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form" data-action="${data.activiteId ? 'edit' : 'add' }" data-type="activite">
+        <form action="" method="post" class="form" data-action="${data.activiteId ? 'edit' : 'add'}" data-type="activite">
             ${data.activiteId ? `<input type="hidden" name="id" value="${data.activiteId}">` : ''}
             <div class="form-stacked">
                 <label for="nomActivite">Nom de l'activité</label>
@@ -94,7 +98,7 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
     </div>`
     overlay.innerHTML = activitesModale;
     console.log(data);
-    
+
 }
 
 /**
