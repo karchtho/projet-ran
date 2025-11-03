@@ -157,9 +157,12 @@ body.addEventListener('click', (e) => {
                 if (confirmed) {
                     // Deuxième confirmation reçue, on supprime vraiment
                     console.log(`Suppression confirmée 2x: ${action}`);
+                    console.log(pendingData.id);
+                    
                     // TODO: fetch vers le serveur
+                    const endpoint = getDeleteEndpoint(action);
+                    handleDelete(endpoint, pendingData.id)
                     resetPendingAction();
-                    closeModale();
                 } else {
                     // Première confirmation, demander la deuxième confirmation
                     overlay.classList.add('show-modale', 'error');
@@ -171,12 +174,12 @@ body.addEventListener('click', (e) => {
                 // Actions sans double confirmation (delete-participant, rate-seance, etc.)
                 console.log(`Action confirmée: ${action}`);
                 // TODO: fetch vers le serveur
+
                 resetPendingAction();
                 closeModale();
             }
             break;
         case "submit":
-            // TODO: Ajouter la logique de soumission ici
             // console.log('Soumission du formulaire');
             const endpoint = getFormEndpoint(form);
             if (endpoint) {

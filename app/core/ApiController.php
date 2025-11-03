@@ -5,12 +5,18 @@ class ApiController
     /**
      * Traite les requêtes API (POST/PUT/DELETE)
      * Reçoit les segments du routeur et execute l'action correspondante
-     * 
+     *
      * @param array $segments Segments de l'URI
      */
     public function handleRequest($segments = [])
     {
         try {
+            // Vérification de l'authentification AVANT toute opération
+            if (!Auth::isAuthenticated()) {
+                $this->sendJsonError('Authentification requise', 401);
+                return;
+            }
+
             // Vérifier qu'on a au minimum 2 segments: ressource + action
             if (count($segments) < 2) {
                 $this->sendJsonError('Route API invalide', 400);
@@ -79,6 +85,13 @@ class ApiController
                 return;
             }
 
+            // Validation des données
+            $validationError = $this->validateData($data, get_class($model));
+            if ($validationError) {
+                $this->sendJsonError($validationError, 400);
+                return;
+            }
+
             // Appeler la méthode create du modèle
             $newId = $model->create($data);
 
@@ -106,6 +119,12 @@ class ApiController
                 return;
             }
 
+            // Validation des données
+            $validationError = $this->validateData($data, get_class($model));
+            if ($validationError) {
+                $this->sendJsonError($validationError, 400);
+                return;
+            }
             // Récupérer l'ID (peut être 'id' ou 'numAdherent' selon la ressource)
             $id = $data['id'] ?? $data['numAdherent'];
 
@@ -154,6 +173,103 @@ class ApiController
         } catch (Exception $e) {
             $this->sendJsonError('Erreur lors de la suppression : ' . $e->getMessage(), 500);
         }
+    }
+
+
+    private function validateData($data, $modelClassName)
+    {
+        // Valideation selon le type de ressource
+        switch ($modelClassName) {
+            case 'Adherents':
+                return $this->validateAdherent($data);
+            case 'Activites':
+                return $this->validateActivite($data);
+            case 'Seances':
+                return $this->validateSeance($data);
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * Validation spécifique adhérents
+     * 
+     */
+    private function validateAdherent($data)
+    {
+
+        $requiredFields = ['nom', 'prenom', 'adresse', 'codePostal', 'ville', 'dateNaissance'];
+
+        foreach ($requiredFields as $field) {
+            if (empty($data[$field])){
+                return "Le champ '$field' est obligatoire";
+            }
+        }
+
+        // Validation du code postal (5 chiffres)
+        if (!preg_match('/^\d{5}$/', $data['codePostal'])) {
+            return "Le code postal doit contenir exactement 5 chiffres";
+        }
+
+        // Validation date de naissance (format YYYY-MM-DD)
+        if (!$this->isValidDate($data['dateNaissance'])) {
+            return "La date de naissance n'est pas valide";
+        }
+        return null;
+    }
+
+    private function validateActivite($data)
+    {
+        if (empty($data['nom'])) {
+            return "Le nom de l'activité est obligatoire";
+        }
+
+        if (!isset($data['coutUnitaire']) || !isset($data['prixUnitaire'])) {
+            return "Les coûts et prix unitaires sont obligatoires.";
+        }
+
+        // Validation des nombres
+        $cout = floatval($data['coutUnitaire']);
+        $prix = floatval($data['prixUnitaire']);
+
+        if ($cout < 0 || $prix < 0) {
+            return "Le prix et le coût doivent être positifs";
+        }
+
+        if ($prix < $cout) {
+            return "Le prix unitaire doit être supérieur au coût unitaire";
+        }
+        return null;
+    }
+
+    private function validateSeance($data)
+    {
+        if (empty($data['numActivite'])) {
+            return "L'activité est obligatoire";
+        }
+
+        if (empty($data['dateDebut'])) {
+            return "La date de début est obligatoire";
+        }
+
+        if (!$this->isValidDate($data['dateDebut'])) {
+            return "La date de début n'est pas valide";
+        }
+
+        return null;
+    }
+
+    /**
+     * Vérifie si une date est valide (format YYYY-MM-DD)
+     */
+    private function isValidDate($dateString)
+    {
+        if (empty($dateString)) {
+            return false;
+        }
+
+        $date = DateTime::createFromFormat('Y-m-d', $dateString);
+        return $date && $date->format('Y-m-d') === $dateString;
     }
 
     /**

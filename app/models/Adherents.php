@@ -14,7 +14,17 @@ class Adherents
 
     public function getAll()
     {
-        $sql = "SELECT * FROM Adherents ORDER BY nom ASC";
+        $sql = "SELECT 
+                numAdherent,
+                nom, 
+                prenom,
+                adresse,
+                codePostal,
+                ville,
+                dateNaissance,
+                TIMESTAMPDIFF(YEAR, dateNaissance, CURDATE()) AS age
+            FROM Adherents 
+            ORDER BY nom ASC";
         $stmt = $this->db->query($sql);
         return $this->db->fetchAll($stmt);
     }

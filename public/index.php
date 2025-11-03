@@ -3,17 +3,17 @@
 session_start();
 
 // Chargement de la configuration depuis le .env
-require_once '../config/config.php';
+require_once __DIR__ . './../config/config.php';
 
 // Autoloading des classes
-require_once '../app/core/Auth.php';
-require_once '../app/core/ApiController.php';
-require_once '../app/core/Router.php';
-require_once '../app/core/BaseController.php';
-require_once '../app/controllers/AuthController.php';
-require_once '../app/controllers/HomeController.php';
-require_once '../app/controllers/ActivitesController.php';
-require_once '../app/controllers/AdherentsController.php';
+require_once __DIR__ . './../app/core/Auth.php';
+require_once __DIR__ . './../app/core/ApiController.php';
+require_once __DIR__ . './../app/core/Router.php';
+require_once __DIR__ . './../app/core/BaseController.php';
+require_once __DIR__ . './../app/controllers/AuthController.php';
+require_once __DIR__ . './../app/controllers/HomeController.php';
+require_once __DIR__ . './../app/controllers/ActivitesController.php';
+require_once __DIR__ . './../app/controllers/AdherentsController.php';
 
 // Récupération de l'URL demandée par l'utilisateur
 $requestUri = $_SERVER['REQUEST_URI'];

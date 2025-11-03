@@ -41,7 +41,6 @@ class AdherentsController extends BaseController
         $this->loadView('adherents/index', $viewData);
     }
 
-    // Données factices des adhérents pour le développement
     private function getAdherentsData()
     {
 

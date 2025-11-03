@@ -82,13 +82,7 @@ class Router
     private function handleSpecialRoutes($segments)
     {
 
-        // Gestion des routes API (POST/PUT/DELETE)
-        if (in_array($_SERVER['REQUEST_METHOD'], ['POST', 'PUT', 'DELETE'])) {
-            // Les routes API doivent avoir au moins 2 segments: /ressource/action
-            if (count($segments) >= 2) {
-                return ['ApiController', 'handleRequest', [$segments]];
-            }
-        }
+
 
         // Si pas de segments, c'est la page d'accueil
         if (empty($segments)) {
@@ -109,6 +103,15 @@ class Router
                 return ['AuthController', 'logout', []];
             }
         }
+
+        // Gestion des routes API (POST/PUT/DELETE)
+        if (in_array($_SERVER['REQUEST_METHOD'], ['POST', 'PUT', 'DELETE'])) {
+            // Les routes API doivent avoir au moins 2 segments: /ressource/action
+            if (count($segments) >= 2) {
+                return ['ApiController', 'handleRequest', [$segments]];
+            }
+        }
+
 
         // Gestion des routes avec paramètres (ex: /activites/show/1)
         if (count($segments) >= 3) {

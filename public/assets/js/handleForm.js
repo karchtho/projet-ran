@@ -220,9 +220,7 @@ function getFormEndpoint(form) {
 
 async function submitForm(endpoint = null, form) {
   try {
-
-
-    // Construcition du payload
+    // Construction du payload
     const payload = buildPayload(form);
     console.log('Payload intellegient à envoyer :', payload);
 
@@ -233,42 +231,127 @@ async function submitForm(endpoint = null, form) {
       body: JSON.stringify(payload)
     });
 
+    const result = await response.json();
+    const { success, message, error, data } = result;
+    const httpStatus = response.status;
+    console.log(result);
+
+    console.log(response.ok);
+
     if (!response.ok) {
-      throw new Error(`Erreur HTTP ${response.status} : ${response.statusText}`);
+      switch (httpStatus) {
+        case 400:
+          // Erreur de validation
+          console.log('❌ Erreur de validation :', error);
+          renderMessageModale(error || 'Données invalides', 'Erreur de validation');
+          overlay.classList.add('error');
+          setTimeout(() => {
+            closeModale();
+          }, 5000);
+          break;
+
+        case 401:
+          // Non authentifié - redirection vers login
+          console.log('❌ Non authentifié - redirection');
+          renderMessageModale('Session expirée. Redirection...', 'Authentification requise');
+          overlay.classList.add('danger');
+          setTimeout(() => {
+            window.location.href = '/auth/login';
+          }, 4000);
+          break;
+
+        case 500:
+          // Erreur serveur
+          console.error('❌ Erreur serveur :', error);
+          renderMessageModale(error || 'Erreur serveur. Veuillez réessayer.', 'Erreur serveur');
+          overlay.classList.add('danger');
+          setTimeout(() => {
+            closeModale();
+          }, 5000);
+          break;
+
+        default:
+          // Autre erreur
+          console.error('❌ Erreur HTTP', httpStatus, ':', error);
+          renderMessageModale('Une erreur est survenue', 'Erreur');
+          overlay.classList.add('error');
+          setTimeout(() => {
+            closeModale();
+          }, 5000);
+      }
+      return;
+
     }
 
     // Destructuration de la réponse JSON
-    const { success, message, error, data } = await response.json();
-    console.log('Reponse du sevreur :', { success, message, error, data });
+    // const { success, message, error, data } = await response.json();
+    // console.log('Reponse du sevreur :', { success, message, error, data });
 
 
     if (success) {
       console.log('✅ Succès :', message);
-      renderMessageModale(message || 'Opération réussie !', 'Succés')
-      overlay.classList.add('success')
+      renderMessageModale(message || 'Opération réussie !', 'Succès');
+      overlay.classList.add('success');
       setTimeout(() => {
         closeModale();
-      },
-        3000);
-      // TODO: Rafraîchir les données (fetch pour recharger la liste)  
+        // TODO: Rafraîchir les données (fetch pour recharger la liste)
+      }, 3000);
     } else {
-      console.log('❌ Erreur serveur :', error);
-      renderMessageModale(error || 'Une erreur est survenue', 'Erreur')
+      // Cas où success: false mais pas d'erreur HTTP
+      console.log('❌ Échec :', error);
+      renderMessageModale(error || 'Une erreur est survenue', 'Erreur');
       overlay.classList.add('error');
-
       setTimeout(() => {
-        closeModale()
-      }, 5000)
+        closeModale();
+      }, 5000);
     }
-
   } catch (error) {
+    // Erreur réseau ou parsing JSON
     console.error('❌ Erreur réseau ou parsing JSON :', error);
     renderMessageModale('Une erreur réseau est survenue. Veuillez vérifier votre connexion.', 'Erreur réseau');
     overlay.classList.add('danger');
-
     setTimeout(() => {
       closeModale();
     }, 5000);
   }
 }
 
+function getDeleteEndpoint(action) {
+  const [actionType, actionAction] = action.split('-');
+  const pluralAction = actionAction + 's';
+  return `/${pluralAction}/${actionType}`;
+}
+
+async function handleDelete(endpoint, id) {
+  try {
+
+    const response = await fetch(endpoint, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ id })
+    })
+
+    const result = await response.json();
+    console.log(result);
+
+      renderMessageModale('Adhérent supprimé');
+      overlay.classList.add('success');
+      setTimeout(() => {
+        closeModale()
+      }, 4000);
+
+
+  } catch (error) {
+    // Erreur réseau ou parsing JSON
+    console.error('❌ Erreur réseau ou parsing JSON :', error);
+    renderMessageModale('Une erreur réseau est survenue. Veuillez vérifier votre connexion.', 'Erreur réseau');
+    overlay.classList.add('danger');
+    setTimeout(() => {
+      closeModale();
+    }, 5000);
+  }
+
+
+}
