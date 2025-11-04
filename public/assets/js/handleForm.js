@@ -243,76 +243,57 @@ async function submitForm(endpoint = null, form) {
         case 400:
           // Erreur de validation
           console.log('❌ Erreur de validation :', error);
-          renderMessageModale(error || 'Données invalides', 'Erreur de validation');
+          renderMessageModale(error || MSG.validationError, 'Erreur de validation');
           overlay.classList.add('error');
-          setTimeout(() => {
-            closeModale();
-          }, 5000);
+          closeModaleDelayed(5000)
           break;
 
         case 401:
           // Non authentifié - redirection vers login
           console.log('❌ Non authentifié - redirection');
-          renderMessageModale('Session expirée. Redirection...', 'Authentification requise');
+          renderMessageModale(MSG.sessionExpired, 'Authentification requise');
           overlay.classList.add('danger');
-          setTimeout(() => {
-            window.location.href = '/auth/login';
-          }, 4000);
+          closeModaleDelayed(4000);
           break;
 
         case 500:
           // Erreur serveur
           console.error('❌ Erreur serveur :', error);
-          renderMessageModale(error || 'Erreur serveur. Veuillez réessayer.', 'Erreur serveur');
+          renderMessageModale(error || MSG.serverError, 'Erreur serveur');
           overlay.classList.add('danger');
-          setTimeout(() => {
-            closeModale();
-          }, 5000);
+          closeModaleDelayed(5000);
           break;
 
         default:
           // Autre erreur
           console.error('❌ Erreur HTTP', httpStatus, ':', error);
-          renderMessageModale('Une erreur est survenue', 'Erreur');
+          renderMessageModale(MSG.genericError, 'Erreur');
           overlay.classList.add('error');
-          setTimeout(() => {
-            closeModale();
-          }, 5000);
+          closeModaleDelayed(5000);
       }
       return;
-
     }
-
-    // Destructuration de la réponse JSON
-    // const { success, message, error, data } = await response.json();
-    // console.log('Reponse du sevreur :', { success, message, error, data });
-
 
     if (success) {
       console.log('✅ Succès :', message);
-      renderMessageModale(message || 'Opération réussie !', 'Succès');
+      renderMessageModale(message || MSG.success, 'Succès');
       overlay.classList.add('success');
-      setTimeout(() => {
-        closeModale();
-        // TODO: Rafraîchir les données (fetch pour recharger la liste)
-      }, 3000);
+      closeModaleDelayed(3000);
+      // TODO: Rafraîchir les données (fetch pour recharger la liste)
+
     } else {
       // Cas où success: false mais pas d'erreur HTTP
       console.log('❌ Échec :', error);
-      renderMessageModale(error || 'Une erreur est survenue', 'Erreur');
+      renderMessageModale(error || MSG.genericError, 'Erreur');
       overlay.classList.add('error');
-      setTimeout(() => {
-        closeModale();
-      }, 5000);
+      closeModaleDelayed(5000);
     }
   } catch (error) {
     // Erreur réseau ou parsing JSON
     console.error('❌ Erreur réseau ou parsing JSON :', error);
-    renderMessageModale('Une erreur réseau est survenue. Veuillez vérifier votre connexion.', 'Erreur réseau');
+    renderMessageModale(MSG.networkError, 'Erreur réseau');
     overlay.classList.add('danger');
-    setTimeout(() => {
-      closeModale();
-    }, 5000);
+    closeModaleDelayed(5000);
   }
 }
 
@@ -335,22 +316,47 @@ async function handleDelete(endpoint, id) {
 
     const result = await response.json();
     console.log(result);
+    httpStatus = response.status;
 
-      renderMessageModale('Adhérent supprimé');
-      overlay.classList.add('success');
-      setTimeout(() => {
-        closeModale()
-      }, 4000);
-
+    if (response.ok) {
+      switch (endpoint) {
+        case '/adherents/delete':
+          renderMessageModale(MSG.adherentDeleted);
+          overlay.classList.add('success');
+          closeModaleDelayed(4000);
+          break;
+        case '/activites/delete':
+          renderMessageModale(MSG.activiteDeleted);
+          overlay.classList.add('success');
+          closeModaleDelayed(4000)
+          break;
+        case '/seances/delete':
+          renderMessageModale(MSG.seanceDeleted);
+          overlay.classList.add('success');
+          closeModaleDelayed(4000);
+          break;
+        case '/participants/delete':
+          renderMessageModale(MSG.participantDeleted);
+          overlay.classList.add('success');
+          closeModaleDelayed(4000);
+          break;
+        default:
+          break;
+      }
+    } else {
+      // Gérer les erreurs comme dans submitForm
+      const httpStatus = response.status;
+      renderMessageModale(MSG.genericError, 'Erreur');
+      overlay.classList.add('danger');
+      closeModaleDelayed(5000);
+    }
 
   } catch (error) {
     // Erreur réseau ou parsing JSON
     console.error('❌ Erreur réseau ou parsing JSON :', error);
-    renderMessageModale('Une erreur réseau est survenue. Veuillez vérifier votre connexion.', 'Erreur réseau');
+    renderMessageModale(MSG.networkError, 'Erreur réseau');
     overlay.classList.add('danger');
-    setTimeout(() => {
-      closeModale();
-    }, 5000);
+    closeModaleDelayed(5000);
   }
 
 

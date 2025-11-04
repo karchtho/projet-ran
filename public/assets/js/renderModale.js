@@ -1,11 +1,36 @@
+let closeModaleTimeout = null;
+
 /**
  * Ferme la modale et réinitialise l'overlay
  */
 function closeModale() {
+    if (closeModaleTimeout) {
+        clearTimeout(closeModaleTimeout);
+        closeModaleTimeout = null;
+    }
+
     overlay.classList.remove('show-modale', 'error', 'success', 'danger');
     body.classList.remove('no-scroll');
     overlay.innerHTML = '';
 }
+
+/**
+ * Ferme la modale après un délai (avec gestion du timeout)
+ * @param {number} delay - Délai en millisecondes
+ */
+function closeModaleDelayed(delay = 3000) {
+    // Annuler tout timeout précédent
+    if (closeModaleTimeout) {
+        clearTimeout(closeModaleTimeout);
+    }
+    
+    // Créer un nouveau timeout
+    closeModaleTimeout = setTimeout(() => {
+        closeModale();
+        closeModaleTimeout = null;
+    }, delay);
+}
+
 
 /**
  * Génère la modale d'ajout/modification d'un adhérent. Penser à

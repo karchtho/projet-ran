@@ -3,8 +3,25 @@
 const body = document.body;
 const overlay = document.querySelector('.overlay');
 
-// Récupération des fichiers de traitement php
-
+    // Messages à afficher dans les modales
+    const MSG = {
+        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Etes vous sûr(e)s ?',
+        adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
+        participantDelete: (nom) => `Êtes-vous sûr de vouloir retirer ${nom || 'cet adhérent'} de cette séance ?`,
+        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ?',
+        networkError: 'Une erreur réseau est survenue. Veuillez vérifier votre connexion.',
+        parsingError: 'Impossible de traiter la réposne du serveur',
+        serverError: 'Erreur serveur, veuillez réessayer',
+        validationError: 'Données invalides.',
+        sessionExpired: 'Session expirée, Redirection...',
+        success: 'Opération réussie !',
+        adherentDeleted: 'Adhérent supprimé avec succés.',
+        activiteDeleted: 'Activité supprimée avec succées',
+        seanceDeleted: 'Séance supprimée avec succées',
+        participantDeleted: 'Participant supprimé avec succés',
+        genericError: 'Une erreur est survenue',
+        doubleConfirm: '<span class="bold">ATTENTION</span> : Cette action est <span class="bold">IRRÉVERSIBLE</span>. Voulez-vous vraiment continuer ?'
+    };
 
 
 // Gestion des clics sur les boutons
@@ -19,16 +36,7 @@ body.addEventListener('click', (e) => {
         e.stopPropagation();
     }
 
-    // Mesagges à afficher dans les modales
-    const msg = {
-        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Etes vous sûr(e)s ?',
-        adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
-        participantDelete: `Êtes-vous sûr de vouloir retirer ${button.dataset.participantNom || 'cet adhérent'} de cette séance ?`,
-        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ?',
-        networkError: 'Une erreur réseau est survenue. Veuillez vérifier votre connexion.',
-        parsingError: 'Impossible de traiter la réposne du serveur',
-        success: 'Opération réussie !'
-    };
+
 
     const form = button.closest('form');
 
@@ -49,7 +57,7 @@ body.addEventListener('click', (e) => {
             break;
         case "delete-activite":
             showDeleteConfirmation(
-                msg.activiteDelete,
+                MSG.activiteDelete,
                 {
                     action: actionKey,
                     id: button.dataset.activiteId
@@ -70,7 +78,7 @@ body.addEventListener('click', (e) => {
             break;
         case "delete-adherent":
             showDeleteConfirmation(
-                msg.adherentDelete,
+                MSG.adherentDelete,
                 {
                     action: actionKey,
                     id: button.dataset.adherentId
@@ -94,7 +102,7 @@ body.addEventListener('click', (e) => {
 
         case "delete-seance":
             showDeleteConfirmation(
-                msg.seanceDelete,
+                MSG.seanceDelete,
                 {
                     action: actionKey,
                     id: button.dataset.seanceId,
@@ -113,7 +121,7 @@ body.addEventListener('click', (e) => {
             break;
         case "delete-participant":
             showDeleteConfirmation(
-                msg.participantDelete,
+                MSG.participantDelete(button.dataset.participantNom),
                 {
                     action: actionKey,
                     id: button.dataset.participantId,
@@ -166,7 +174,7 @@ body.addEventListener('click', (e) => {
                 } else {
                     // Première confirmation, demander la deuxième confirmation
                     overlay.classList.add('show-modale', 'error');
-                    renderWarningModale('<span class="bold">ATTENTION</span> : Cette action est <span class="bold">IRRÉVERSIBLE</span>. Voulez-vous vraiment continuer ?');
+                    renderWarningModale(MSG.doubleConfirm);
                     // Marquer comme confirmé une première fois
                     overlay.dataset.pendingAction = JSON.stringify({ ...pendingData, confirmed: true });
                 }
