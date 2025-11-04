@@ -73,7 +73,7 @@ function validateForm(form) {
   inputs.forEach(input => {
     const { name, value } = input;
 
-    if (input.type === 'hidden' || name === 'id') {
+    if (input.type === 'hidden' || name === 'id' || name === 'photo' || name === 'icone') {
       return;
     }
 

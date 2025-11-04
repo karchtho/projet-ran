@@ -207,7 +207,7 @@ class ApiController
         $requiredFields = ['nom', 'prenom', 'adresse', 'codePostal', 'ville', 'dateNaissance'];
 
         foreach ($requiredFields as $field) {
-            if (empty($data[$field])){
+            if (empty($data[$field])) {
                 return "Le champ '$field' est obligatoire";
             }
         }
@@ -244,6 +244,16 @@ class ApiController
 
         if ($prix < $cout) {
             return "Le prix unitaire doit être supérieur au coût unitaire";
+        }
+
+        // Validations optionnelles pour photo (URL valide)
+        if (!empty($data['photo']) && !filter_var($data['photo'], FILTER_VALIDATE_URL)) {
+            return "L'URL de la photo n'est pas valide";
+        }
+
+        // Validation optionnelle pour icone (format Font Awesome)
+        if (!empty($data['icone']) && !preg_match('/^fa(-(solid|regular|brands|light|thin|duotone))?\s+fa-[\w-]+$/', $data['icone'])) {
+            return "L'icone doit être au format Font Awesome (ex: fa-solid fa-mountain-sun)";
         }
         return null;
     }

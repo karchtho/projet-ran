@@ -812,7 +812,7 @@ footer {
   justify-content: space-evenly;
 }
 
-@media (min-width: 992px) {
+@media screen and (min-width: 992px) {
 
   /* Page header serch and title */
   #page-header {
@@ -911,7 +911,7 @@ footer {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.7);
     border-radius: inherit;
     z-index: 0;
   }
@@ -927,32 +927,38 @@ footer {
 
 
   /* Background photos for activites */
+
+  .activite-card-body {
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+  }
   .activite-card-body.escalade {
-    background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/50/Rock_Climbing_in_Iran.jpg);
+    /* background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/50/Rock_Climbing_in_Iran.jpg); */
     background-position: center;
 
   }
 
   .activite-card-body.raquette {
-    background-image: url(../img/photos/activites/raquette-bg.avif);
+    /* background-image: url(../img/photos/activites/raquette-bg.avif); */
     background-position: center;
 
   }
 
   .activite-card-body.cirque {
-    background-image: url(../img/photos/activites/cirque-bg.jpg);
+    /* background-image: url(../img/photos/activites/cirque-bg.jpg); */
     background-position: center;
 
   }
 
   .activite-card-body.rock-acrobatique {
-    background-image: url(../img/photos/activites/rock-bg.jpg);
+    /* background-image: url(../img/photos/activites/rock-bg.jpg); */
     background-position: center;
 
   }
 
   .activite-card-body.tricot {
-    background-image: url(../img/photos/activites/tricot-bg.jpg);
+    /* background-image: url(../img/photos/activites/tricot-bg.jpg); */
     background-position: center;
 
   }

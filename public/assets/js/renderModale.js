@@ -23,7 +23,7 @@ function closeModaleDelayed(delay = 3000) {
     if (closeModaleTimeout) {
         clearTimeout(closeModaleTimeout);
     }
-    
+
     // Créer un nouveau timeout
     closeModaleTimeout = setTimeout(() => {
         closeModale();
@@ -104,6 +104,15 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
             <div class="form-stacked">
                 <label for="nomActivite">Nom de l'activité</label>
                 <input type="text" name="nomActivite" id="nomActivite" value="${data.activiteNom || ''}" required aria-required="true">
+            </div>
+            <div class="form-stacked">
+                <label for="photo">Photo (URL)</label>
+                <input type="url" id="photo" name="photo" value="${data.activitePhoto || ''}" placeholder="https://...">
+            </div>
+
+            <div class="form-stacked">
+                <label for="icone">Icone Font Awesome</label>
+                <input type="text" id="icone" name="icone" value="${data.activiteIcone || ''}" placeholder="fa-solid fa-mountain-sun">
             </div>
             <div class="form-inline">
                 <div class="form-stacked">

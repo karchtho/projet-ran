@@ -19,15 +19,15 @@ INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) V
 -- ================================================
 -- Insertion des activités
 -- ================================================
-INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire) VALUES
-('escalade', 15.00, 25.00),
-('raquette', 20.00, 30.00),
-('cirque', 25.00, 40.00),
-('rock-acrobatique', 18.00, 28.00),
-('tricot', 30.00, 45.00),
-('pilates', 16.00, 26.00),
-('badminton', 12.00, 20.00),
-('aquagym', 22.00, 32.00);
+INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire, photo, icone) VALUES
+('escalade', 15.00, 25.00, 'https://upload.wikimedia.org/wikipedia/commons/5/50/Rock_Climbing_in_Iran.jpg', 'fa-solid fa-mountain-sun'),
+('raquette', 20.00, 30.00, 'https://images.unsplash.com/photo-1728081931321-259cebd46e2c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1171', 'fa-solid fa-table-tennis-paddle-ball'),
+('cirque', 25.00, 40.00, 'https://plus.unsplash.com/premium_photo-1721640873455-4dd01645b918?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fGNpcnF1ZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500', 'fa-solid fa-masks-theater'),
+('rock-acrobatique', 18.00, 28.00, 'https://upload.wikimedia.org/wikipedia/commons/2/23/Rock_acrobatique_tourniquet1.jpg', 'fa-solid fa-music'),
+('tricot', 30.00, 45.00, 'https://images.pexels.com/photos/5691905/pexels-photo-5691905.jpeg', 'fa-solid fa-scissors'),
+('yoga', 16.00, 26.00, NULL, 'fa-solid fa-spa'),
+('poterie', 12.00, 20.00, NULL, 'fa-solid fa-jar'),
+('randonnée', 22.00, 32.00, NULL, 'fa-solid fa-person-hiking');
 
 -- ================================================
 -- Insertion des séances

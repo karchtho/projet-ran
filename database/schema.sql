@@ -30,6 +30,8 @@ CREATE TABLE Activites (
     nomActivite VARCHAR(50) NOT NULL,
     coutUnitaire DECIMAL(6, 2) NOT NULL,
     prixUnitaire DECIMAL(6, 2) NOT NULL,
+    photo VARCHAR(255),
+    icone VARCHAR(255),
     PRIMARY KEY (numActivite),
     UNIQUE (nomActivite),
     CHECK (coutUnitaire >= 0),

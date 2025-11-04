@@ -17,7 +17,9 @@ class Activites
                 numActivite,
                 nomActivite,
                 coutUnitaire,
-                prixUnitaire
+                prixUnitaire,
+                photo,
+                icone
                 FROM Activites";
         $stmt = $this->db->query($sql);
         return $this->db->fetchAll($stmt);
@@ -36,13 +38,15 @@ class Activites
     {
         $data = $this->formatData($data);
 
-        $sql = "INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire) 
-                VALUES (:nomActivite, :coutUnitaire, :prixUnitaire)";
+        $sql = "INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire, photo, icone) 
+                VALUES (:nomActivite, :coutUnitaire, :prixUnitaire, :photo, :icone)";
         $stmt = $this->db->prepare($sql);
 
         $stmt->bindParam(':nomActivite', $data['nomActivite']);
         $stmt->bindParam(':coutUnitaire', $data['coutUnitaire']);
         $stmt->bindParam(':prixUnitaire', $data['prixUnitaire']);
+        $stmt->bindParam(':photo', $data['photo']);
+        $stmt->bindParam(':icone', $data['icone']);
 
         $stmt->execute();
         return $this->db->lastInsertId();
@@ -55,7 +59,9 @@ class Activites
         $sql = "UPDATE Activites SET
                     nomActivite = :nomActivite,
                     coutUnitaire = :coutUnitaire,
-                    prixUnitaire = :prixUnitaire
+                    prixUnitaire = :prixUnitaire,
+                    photo = :photo,
+                    icone = :icone
                 WHERE numActivite = :id";
         $stmt = $this->db->prepare($sql);
 
@@ -63,6 +69,8 @@ class Activites
         $stmt->bindParam(':nomActivite', $data['nomActivite']);
         $stmt->bindParam(':coutUnitaire', $data['coutUnitaire']);
         $stmt->bindParam(':prixUnitaire', $data['prixUnitaire']);
+        $stmt->bindParam(':photo', $data['photo']);
+        $stmt->bindParam(':icone', $data['icone']);
 
         $stmt->execute();
         return $stmt->rowCount() > 0;
@@ -83,7 +91,9 @@ class Activites
         return [
             'nomActivite' => strtolower(str_replace(' ', '-', trim($data['nomActivite']))),
             'coutUnitaire' => $data['coutUnitaire'],
-            'prixUnitaire' => $data['prixUnitaire']
+            'prixUnitaire' => $data['prixUnitaire'],
+            'photo' => $data['photo'],
+            'icone' => $data['icone']
         ];
     }
 }

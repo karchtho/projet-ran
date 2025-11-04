@@ -8,9 +8,9 @@
             <div class="activite-card h-100">
               <div class="activite-header">
                 <h2><?= htmlspecialchars($activite['nomDisplay'])?></h2>
-                <?= $activite['icone'] ?>
+                <i class="<?= htmlspecialchars($activite['icone'] ?? 'fa-solid fa-circle-question') ?>"></i>
               </div>
-              <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>">
+              <div class="activite-card-body" style="--bg-image:url(<?= htmlspecialchars($activite['photo'] ?? '/assets/img/photos/activite-placehholder.png') ?>);background-position:center;">
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro.svg" alt="">
                   <p>Coût : <?= number_format($activite['coutUnitaire'], 2, ',') ?> €</p>

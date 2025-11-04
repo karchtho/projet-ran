@@ -6,9 +6,9 @@
         <div class="activite-card">
           <div class="activite-header">
             <h2><?= htmlspecialchars($activite['nomDisplay']) ?></h2>
-            <?= $activite['icone'] ?>
+            <i class="<?= htmlspecialchars($activite['icone'] ?? 'fa-solid fa-circle-question') ?>"></i>
           </div>
-          <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>" style="<?= $activite['photo'] ? 'background-image:url(' . htmlspecialchars($activite['photo']) . ');' : '' ?>background-position:center;">
+          <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>" style="--bg-image:url(<?= htmlspecialchars($activite['photo'] ?? '/assets/img/photos/activite-placehholder.png') ?>);background-position:center;">
             <div class="activite-group">
               <img src="/assets/img/icons/euro.svg" alt="">
               <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>
@@ -31,6 +31,8 @@
                 data-activite-nom="<?= htmlspecialchars($activite['nomDisplay']) ?>"
                 data-activite-cout-unitaire="<?= number_format($activite['coutUnitaire'], 2) ?>"
                 data-activite-prix-unitaire="<?= number_format($activite['prixUnitaire'], 2) ?>"
+                data-activite-photo="<?= htmlspecialchars($activite['photo']) ?>"
+                data-activite-icone="<?= htmlspecialchars($activite['icone']) ?>"
                 aria-label="Modifier l'activité">
                 Modifier
               </button>
@@ -204,7 +206,7 @@
                               data-rating="0"
                               data-adherent-id="<?= $participant['numAdherent'] ?>"
                               data-seance-id="<?= $seance['id'] ?>"
-                              data-participant-nom="<?= htmlspecialchars( $participant['nom'] . ' ' . $participant['prenom']) ?>">
+                              data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
                                 <button type="button"
                                   class="star-button"
