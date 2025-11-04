@@ -37,6 +37,9 @@ class ApiController
                 return;
             }
 
+            // Normaliser les identifiants au format database (num*)
+            $data = $this->normalizeIdentifiers($data, ucfirst($resource));
+
             // Convertir le nom de la ressource (pluriel) en nom de classe (singulier)
             // 'adherents' -> 'Adherents', 'activites' -> 'Activites', etc.
             $modelClassName = ucfirst($resource);
@@ -113,20 +116,25 @@ class ApiController
     private function handleUpdate($model, $data)
     {
         try {
+            $modelName = get_class($model);
+
+            // Déterminer le nom de l'ID selon le modèle
+            $idField = $this->getIdField($modelName);
+
             // Vérifier que l'ID est fourni
-            if (!isset($data['id']) && !isset($data['numAdherent'])) {
-                $this->sendJsonError('ID manquant pour la modification', 400);
+            if (!isset($data[$idField])) {
+                $this->sendJsonError("ID ($idField) manquant pour la modification", 400);
                 return;
             }
 
             // Validation des données
-            $validationError = $this->validateData($data, get_class($model));
+            $validationError = $this->validateData($data, $modelName);
             if ($validationError) {
                 $this->sendJsonError($validationError, 400);
                 return;
             }
-            // Récupérer l'ID (peut être 'id' ou 'numAdherent' selon la ressource)
-            $id = $data['id'] ?? $data['numAdherent'];
+
+            $id = $data[$idField];
 
             // Vérifier que l'enregistrement existe
             if (!$model->getById($id)) {
@@ -156,17 +164,29 @@ class ApiController
     private function handleDelete($model, $data)
     {
         try {
+            $modelName = get_class($model);
+
+            // Déterminer le nom de l'ID selon le modèle
+            $idField = $this->getIdField($modelName);
+
             // Vérifier que l'ID est fourni
-            if (!isset($data['id']) && !isset($data['numAdherent'])) {
-                $this->sendJsonError('ID manquant pour la suppression', 400);
+            if (!isset($data[$idField])) {
+                $this->sendJsonError("ID ($idField) manquant pour la suppression", 400);
                 return;
             }
 
-            // Récupérer l'ID
-            $id = $data['id'] ?? $data['numAdherent'];
+            $id = $data[$idField];
 
-            // Appeler la méthode delete du modèle
-            $success = $model->delete($id);
+            // Cas spécial pour Participe (clé composée)
+            if ($modelName === 'Participe') {
+                if (!isset($data['numSeance'])) {
+                    $this->sendJsonError('numSeance manquant pour la suppression d\'un participant', 400);
+                    return;
+                }
+                $success = $model->delete($id, $data['numSeance']);
+            } else {
+                $success = $model->delete($id);
+            }
 
             if ($success) {
                 $this->sendJsonSuccess(
@@ -192,6 +212,8 @@ class ApiController
                 return $this->validateActivite($data);
             case 'Seances':
                 return $this->validateSeance($data);
+            case 'Participants':
+                return $this->validateParticipe($data);
             default:
                 return null;
         }
@@ -275,6 +297,28 @@ class ApiController
         return null;
     }
 
+    private function validateParticipe($data)
+    {
+        // Pour création : numAdherent et numSeance obligatoires
+        if (!isset($data['numAdherent'])) {
+            return "L'adhérent est obligatoire";
+        }
+
+        if (!isset($data['numSeance'])) {
+            return "La séance est obligatoire";
+        }
+
+        // Pour modification : noteAppreciation doit être NULL ou entre 1-5
+        if (isset($data['noteAppreciation'])) {
+            $note = $data['noteAppreciation'];
+            if ($note !== null && ($note < 1 || $note > 5)) {
+                return "La note doit être entre 1 et 5, ou vide";
+            }
+        }
+
+        return null;
+    }
+
     /**
      * Vérifie si une date est valide (format YYYY-MM-DD)
      */
@@ -317,5 +361,38 @@ class ApiController
             'error' => $error
         ]);
         exit;
+    }
+
+    /**
+     * Détermine le nom du champ ID selon le modèle
+     *
+     * @param string $modelClassName Le nom de la classe du modèle (ex: 'Adherents')
+     * @return string Le nom du champ ID (ex: 'numAdherent')
+     */
+    private function getIdField($modelClassName)
+    {
+        $idFields = [
+            'Adherents' => 'numAdherent',
+            'Activites' => 'numActivite',
+            'Seances' => 'numSeance',
+            'Participants' => 'numAdherent'  // Participants a une clé composée, mais on récupère d'abord numAdherent
+        ];
+
+        return $idFields[$modelClassName] ?? 'id';
+    }
+
+    /**
+     * Normalise les identifiants dans les données reçues
+     * Accepte les formats de la DB (numAdherent, numSeance, etc.)
+     *
+     * @param array $data Les données reçues
+     * @param string $modelClassName Le nom de la classe du modèle (ex: 'Adherents')
+     * @return array Les données normalisées
+     */
+    private function normalizeIdentifiers($data, $modelClassName)
+    {
+        // Aucune conversion nécessaire, on accepte directement les noms de la DB
+        // Les vues HTML et JS envoient déjà numAdherent, numSeance, numActivite
+        return $data;
     }
 }

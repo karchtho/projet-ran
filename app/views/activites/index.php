@@ -1,13 +1,13 @@
 <main>
   <div class="container">
     <div class="activites-list row g-4">
-      <?= $activite['numActivite']?>
+      <?= $activite['numActivite'] ?>
       <?php if (!empty($activites)): ?>
         <?php foreach ($activites as $activite): ?>
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
             <div class="activite-card h-100">
               <div class="activite-header">
-                <h2><?= htmlspecialchars($activite['nomDisplay'])?></h2>
+                <h2><?= htmlspecialchars($activite['nomDisplay']) ?></h2>
                 <i class="<?= htmlspecialchars($activite['icone'] ?? 'fa-solid fa-circle-question') ?>"></i>
               </div>
               <div class="activite-card-body" style="--bg-image:url(<?= htmlspecialchars($activite['photo'] ?? '/assets/img/photos/activite-placehholder.png') ?>);background-position:center;">
@@ -21,7 +21,9 @@
                 </div>
                 <div class="activite-group">
                   <img src="/assets/img/icons/agenda.svg" alt="">
-                  <p>Prochaine séance : <br> <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance'])) ?></p>
+                  <p>Prochaine séance : <br> <?php if (!empty($activite['prochaine_seance_date'])): ?>
+                      <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure'])) ?>
+                    <?php endif; ?></p>
                 </div>
                 <div class="cta-group">
                   <a class="cta cta-secondary" href="/activites/show/<?= $activite['numActivite'] ?>">Voir les détails</a>

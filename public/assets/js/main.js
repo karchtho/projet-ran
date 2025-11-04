@@ -60,7 +60,7 @@ body.addEventListener('click', (e) => {
                 MSG.activiteDelete,
                 {
                     action: actionKey,
-                    id: button.dataset.activiteId
+                    numActivite: button.dataset.numActivite
                 }
             );
             break;
@@ -81,7 +81,7 @@ body.addEventListener('click', (e) => {
                 MSG.adherentDelete,
                 {
                     action: actionKey,
-                    id: button.dataset.adherentId
+                    numAdherent: button.dataset.numAdherent
                 }
             );
             break;
@@ -105,8 +105,8 @@ body.addEventListener('click', (e) => {
                 MSG.seanceDelete,
                 {
                     action: actionKey,
-                    id: button.dataset.seanceId,
-                    type: button.dataset.activiteId  // contexte additionnel
+                    numSeance: button.dataset.numSeance,
+                    numActivite: button.dataset.numActivite  // contexte additionnel
                 }
             );
             break;
@@ -115,17 +115,17 @@ body.addEventListener('click', (e) => {
         case "add-participant":
             overlay.classList.add('show-modale');
             body.classList.add('no-scroll');
-            // TODO: Charger la liste des adhérents et passer le seanceId
-            renderSelectAdherentModale(adherents, { seanceId: button.dataset.seanceId });
-            console.log('TODO: Ajouter un participant à la séance', button.dataset.seanceId);
+            // TODO: Charger la liste des adhérents et passer le numSeance
+            renderSelectAdherentModale(adherents, { numSeance: button.dataset.numSeance });
+            console.log('TODO: Ajouter un participant à la séance', button.dataset.numSeance);
             break;
         case "delete-participant":
             showDeleteConfirmation(
                 MSG.participantDelete(button.dataset.participantNom),
                 {
                     action: actionKey,
-                    id: button.dataset.participantId,
-                    seanceId: button.dataset.seanceId  // contexte additionnel
+                    numAdherent: button.dataset.numAdherent,
+                    numSeance: button.dataset.numSeance  // contexte additionnel
                 }
             );
             break;
@@ -165,11 +165,11 @@ body.addEventListener('click', (e) => {
                 if (confirmed) {
                     // Deuxième confirmation reçue, on supprime vraiment
                     console.log(`Suppression confirmée 2x: ${action}`);
-                    console.log(pendingData.id);
+                    console.log(pendingData);
                     
                     // TODO: fetch vers le serveur
                     const endpoint = getDeleteEndpoint(action);
-                    handleDelete(endpoint, pendingData.id)
+                    handleDelete(endpoint, pendingData)
                     resetPendingAction();
                 } else {
                     // Première confirmation, demander la deuxième confirmation
@@ -182,9 +182,11 @@ body.addEventListener('click', (e) => {
                 // Actions sans double confirmation (delete-participant, rate-seance, etc.)
                 console.log(`Action confirmée: ${action}`);
                 // TODO: fetch vers le serveur
-
+                const endpoint = getDeleteEndpoint(action);
+                console.log(pendingData);
+                
+                handleDelete(endpoint, pendingData)
                 resetPendingAction();
-                closeModale();
             }
             break;
         case "submit":

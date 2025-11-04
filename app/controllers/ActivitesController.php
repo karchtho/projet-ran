@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . './../models/Activites.php';
+require_once __DIR__ . './../models/Seances.php';
+require_once __DIR__ . './../models/Participants.php';
 
 class ActivitesController extends BaseController
 {
@@ -95,14 +97,18 @@ class ActivitesController extends BaseController
             exit;
         }
 
-        // Récupération des séances liées à cette activité
-        $seances = $this->getSeancesByActivite($activiteId);
+        // Récupération des séances futures et passées
+        $seancesAVenir = $this->getSeancesByActiviteAvenir($activiteId);
+        $seancesPassees = $this->getSeancesByActivitePassees($activiteId);
 
-        // Ajouter les participants à chaquez séances
-        foreach ($seances as &$seance) { /* &$seance permet de modifier le tableau original*/
-            $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['id']);
+        // Ajouter les participants à chaque séance
+        foreach ($seancesAVenir as &$seance) {
+            $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['numSeance']);
         }
 
+        foreach ($seancesPassees as &$seance) {
+            $seance['listeParticipants'] = $this->getParticipantsBySeance($seance['numSeance']);
+        }
 
         $viewData = [
             'pageTitle' => $activite['nomDisplay'] . ' - Détails de l\'activité',
@@ -112,12 +118,8 @@ class ActivitesController extends BaseController
             'h1' => $activite['nomDisplay'],
             'isAuthenticated' => Auth::isAuthenticated(),
             'activite' => $activite,
-            'seancesAVenir' => array_filter($seances, function ($seance) {
-                return strtotime($seance['date']) >= strtotime('today');
-            }),
-            'seancesPassees' => array_filter($seances, function ($seance) {
-                return strtotime($seance['date']) < strtotime('today');
-            }),
+            'seancesAVenir' => $seancesAVenir,
+            'seancesPassees' => $seancesPassees,
 
             // Données pour le select du pageheader (générique)
             'selectOptions' => $allActivites,
@@ -140,89 +142,33 @@ class ActivitesController extends BaseController
         $this->loadView('activites/details', $viewData);
     }
 
-    // Mapping des icônes par nom d'activité
-    private function getIconeForActivite($nomActivite)
-    {
-        $icones = [
-            'Escalade' => '<i class="fa-solid fa-mountain-sun"></i>',
-            'Raquette' => '<i class="fa-solid fa-table-tennis-paddle-ball"></i>',
-            'Cirque' => '<i class="fa-solid fa-masks-theater"></i>',
-            'Rock acrobatique' => '<i class="fa-solid fa-music"></i>',
-            'Tricot' => '<i class="fa-solid fa-scissors"></i>',
-            'Yoga' => '<i class="fa-solid fa-spa"></i>',
-            'Poterie' => '<i class="fa-solid fa-jar"></i>',
-            'Randonnée' => '<i class="fa-solid fa-person-hiking"></i>'
-        ];
 
-        return $icones[$nomActivite] ?? 'fa-solid fa-circle-question'; // Icône par défaut si non trouvée
+    private function getSeancesByActiviteAvenir($activiteId)
+    {
+        $seanceModel = new Seances();
+        return $seanceModel->getByActiviteAvenir($activiteId);
     }
 
-    // Données factices des activités pour le développement
+    private function getSeancesByActivitePassees($activiteId)
+    {
+        $seanceModel = new Seances();
+        return $seanceModel->getByActivitePassees($activiteId);
+    }
     private function getActivitesData()
     {
         $activitesModel = new Activites();
         $activites = $activitesModel->getAll();
-        // $activites = [
-        //     [
-        //         'id' => 1,
-        //         'nom' => 'escalade',
-        //         'icone' => $this->getIconeForActivite('Escalade'),
-        //         'coutUnitaire' => 8.50,
-        //         'prixUnitaire' => 20.00,
-        //         'description' => 'Escalade en salle et en extérieur pour tous niveaux',
-        //         'nombreSeances' => 24,
-        //         'participants' => 45,
-        //         'prochaine_seance' => '2025-10-30 14:00'
-        //     ],
-        //     [
-        //         'id' => 2,
-        //         'nom' => 'raquette',
-        //         'icone' => $this->getIconeForActivite('Raquette'),
-        //         'coutUnitaire' => 5.00,
-        //         'prixUnitaire' => 15.00,
-        //         'description' => 'Randonnées en raquettes dans les Vosges',
-        //         'nombreSeances' => 12,
-        //         'participants' => 28,
-        //         'prochaine_seance' => '2025-10-23 09:00'
-        //     ],
-        //     [
-        //         'id' => 3,
-        //         'nom' => 'cirque',
-        //         'icone' => $this->getIconeForActivite('Cirque'),
-        //         'coutUnitaire' => 12.00,
-        //         'prixUnitaire' => 25.00,
-        //         'description' => 'Initiation aux arts du cirque : jonglage, acrobaties',
-        //         'nombreSeances' => 18,
-        //         'participants' => 35,
-        //         'prochaine_seance' => '2025-10-22 10:00'
-        //     ],
-        //     [
-        //         'id' => 4,
-        //         'nom' => 'rock_acro',
-        //         'icone' => $this->getIconeForActivite('Rock acrobatique'),
-        //         'coutUnitaire' => 10.00,
-        //         'prixUnitaire' => 22.00,
-        //         'description' => 'Danse rock avec figures acrobatiques',
-        //         'nombreSeances' => 16,
-        //         'participants' => 20,
-        //         'prochaine_seance' => '2025-10-21 16:30'
-        //     ],
-        //     [
-        //         'id' => 5,
-        //         'nom' => 'tricot',
-        //         'icone' => $this->getIconeForActivite('Tricot'),
-        //         'coutUnitaire' => 3.00,
-        //         'prixUnitaire' => 8.00,
-        //         'description' => 'Ateliers de tricot créatif et traditionnel',
-        //         'nombreSeances' => 30,
-        //         'participants' => 18,
-        //         'prochaine_seance' => '2025-10-22 14:30'
-        //     ]
-        // ];
 
-        // Enrichir chaque activité avec les noms formatés
+        // Enrichir chaque activité avec les noms formatés ET les infos de prochaine séance
         foreach ($activites as &$activite) {
             $activite['nomDisplay'] = $this->formatActiviteNameForDisplay($activite['nomActivite']);
+
+            // Ajouter les infos de prochaine séance pour chaque activité
+            $activiteWithSeance = $activitesModel->getNextSeance($activite['numActivite']);
+            if ($activiteWithSeance) {
+                $activite['prochaine_seance_date'] = $activiteWithSeance['prochaine_seance_date'];
+                $activite['prochaine_seance_heure'] = $activiteWithSeance['prochaine_seance_heure'];
+            }
         }
 
         return $activites;
@@ -253,7 +199,7 @@ class ActivitesController extends BaseController
     private function getActiviteById($id)
     {
         $activitesModel = new Activites();
-        $activite = $activitesModel->getById($id);
+        $activite = $activitesModel->getNextSeance($id);
         if ($activite) {
             $activite['nomDisplay'] = $this->formatActiviteNameForDisplay($activite['nomActivite']);
             return $activite;
@@ -264,84 +210,10 @@ class ActivitesController extends BaseController
     // Récupération des séances d'une activité spécifique
     private function getSeancesByActivite($activiteId)
     {
-        // Données factices des séances organisées par activité
-        $toutesSeances = [
-            1 => [ // Escalade
-                [
-                    'id' => 4,
-                    'date' => '2025-12-30',
-                    'heureDebut' => '14:00',
-                    'participants' => 8,
-                    'statut' => 'confirmee',
-                    'note' => 0,
-                    'listeParticipants' => []
-                ],
-                [
-                    'id' => 5,
-                    'date' => '2025-12-29',
-                    'heureDebut' => '14:00',
-                    'participants' => 8,
-                    'statut' => 'confirmee',
-                    'note' => 0,
-                    'listeParticipants' => []
-                ],
-                [
-                    'id' => 1,
-                    'date' => '2025-10-18',
-                    'heureDebut' => '14:00',
-                    'participants' => 10,
-                    'statut' => 'terminee',
-                    'note' => 0,
-                    'listeParticipants' => []
 
-                ]
-            ],
-            2 => [ // Raquette
-                [
-                    'id' => 10,
-                    'date' => '2025-10-23',
-                    'heureDebut' => '09:00',
-                    'participants' => 10,
-                    'statut' => 'confirmee',
-                    'note' => 0,
-                    'listeParticipants' => []
-
-                ]
-            ],
-            3 => [ // Cirque
-                [
-                    'id' => 3,
-                    'date' => '2025-10-22',
-                    'heureDebut' => '10:00',
-                    'participants' => 15,
-                    'note' => 0,
-                    'listeParticipants' => []
-
-                ]
-            ],
-            4 => [ // Rock acrobatique
-                [
-                    'id' => 2,
-                    'date' => '2025-10-21',
-                    'heureDebut' => '16:30',
-                    'participants' => 12,
-                    'note' => 0,
-                    'listeParticipants' => []
-                ]
-            ],
-            5 => [ // Tricot
-                [
-                    'id' => 4,
-                    'date' => '2025-10-22',
-                    'heureDebut' => '14:30',
-                    'participants' => 6,
-                    'note' => 0,
-                    'listeParticipants' => []
-                ]
-            ]
-        ];
-
-        return $toutesSeances[$activiteId] ?? [];
+        $seanceModel = new Seances();
+        $seances = $seanceModel->getByActivite($activiteId);
+        return $seances;
     }
 
 
@@ -490,32 +362,9 @@ class ActivitesController extends BaseController
      */
     private function getParticipantsBySeance($seanceId)
     {
-        $adherents = $this->getAdherentsData();
-        $participations = $this->getParticipationsData();
 
-        $participants = [];
-        // Filtrer les partcicipants de ctte séance
-        foreach ($participations as $participation) {
-            if ($participation['numSeance'] == $seanceId) {
-                //Récupérer les infos de l'adhérent
-                $adherent = null;
-                foreach ($adherents as $ad) {
-                    if ($ad['id'] == $participation['numAdherent']) {
-                        $adherent = $ad;
-                        break;
-                    }
-                }
-                if ($adherent) {
-                    $participants[] = [
-                        'numAdherent' => $adherent['id'],
-                        'nom' => $adherent['nom'],
-                        'prenom' => $adherent['prenom'],
-                        'noteAppreciation' => $participation['noteAppreciation']
-                    ];
-                }
-            }
-        }
+        $participantsModel = new Participants();
+        $participants = $participantsModel->getBySeance($seanceId);
         return $participants;
     }
 }
-// TODO: private function addParticipantToSeance()

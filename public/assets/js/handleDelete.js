@@ -4,20 +4,20 @@ function getDeleteEndpoint(action) {
   return `/${pluralAction}/${actionType}`;
 }
 
-async function handleDelete(endpoint, id) {
+async function handleDelete(endpoint, pendingData) {
   try {
-
+    console.log(pendingData);
+    
     const response = await fetch(endpoint, {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ id })
+      body: JSON.stringify(pendingData)
     })
 
     const result = await response.json();
     console.log(result);
-    httpStatus = response.status;
 
     if (response.ok) {
       switch (endpoint) {

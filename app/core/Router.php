@@ -138,6 +138,7 @@ class Router
 
             // Instanciation du contrôleur (peut échouer si le constructeur plante)
             $controller = new $controllerName();
+        
         } catch (Exception $e) {
 
             // Erreur lors de l'instanciation du contrôleur

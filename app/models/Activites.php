@@ -25,9 +25,21 @@ class Activites
         return $this->db->fetchAll($stmt);
     }
 
-    public function getById($id)
+    public function getNextSeance($id)
     {
-        $sql = "SELECT * FROM Activites WHERE numActivite = :id";
+        $sql = "SELECT 
+        a.*,
+        MIN(s.dateDebut) as prochaine_seance_date,
+        (SELECT heureDebut FROM Seances 
+         WHERE numActivite = a.numActivite 
+         AND dateDebut >= CURDATE()
+         ORDER BY dateDebut ASC LIMIT 1) as prochaine_seance_heure
+        FROM Activites a
+        LEFT JOIN Seances s ON a.numActivite = s.numActivite 
+            AND s.dateDebut >= CURDATE()
+        WHERE a.numActivite = :id
+        GROUP BY a.numActivite";
+
         $stmt = $this->db->prepare($sql);
         $stmt->bindParam(':id', $id);
         $stmt->execute();
@@ -76,7 +88,8 @@ class Activites
         return $stmt->rowCount() > 0;
     }
 
-    public function delete($id) {
+    public function delete($id)
+    {
 
         $sql = "DELETE FROM Activites WHERE numActivite = :id";
         $stmt = $this->db->prepare($sql);

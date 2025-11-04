@@ -41,39 +41,39 @@ function closeModaleDelayed(delay = 3000) {
  * @param {object} data
  */
 function renderAdherentModale(action = 'Ajouter', data = {}) {
-    const titre = data.adherentId ? 'Modification d\'un adhérent' : 'Ajout d\'un adhérent';
+    const titre = data.numAdherent ? 'Modification d\'un adhérent' : 'Ajout d\'un adhérent';
     const aherentModale = /* html */ `<div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form" data-action="${data.adherentId ? 'edit' : 'add'}" data-type="adherent">
-            ${data.adherentId ? `<input type="hidden" name="id" value="${data.adherentId}">` : ''}
+        <form action="" method="post" class="form" data-action="${data.numAdherent ? 'edit' : 'add'}" data-type="adherent">
+            ${data.numAdherent ? `<input type="hidden" name="numAdherent" value="${data.numAdherent}">` : ''}
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="nom">Nom</label>
-                    <input type="text" name="nom" id="nom" value="${data.adherentNom || ''}" required aria-required="true">
+                    <input type="text" name="nom" id="nom" value="${data.nom || ''}" required aria-required="true">
                 </div>
                 <div class="form-stacked">
                     <label for="prenom">Prénom</label>
-                    <input type="text" name="prenom" id="prenom" value="${data.adherentPrenom || ''}" required aria-required="true">
+                    <input type="text" name="prenom" id="prenom" value="${data.prenom || ''}" required aria-required="true">
                 </div>
             </div>
             <div class="form-stacked">
                 <label for="adresse">Adresse</label>
-                <input type="text" name="adresse" id="adresse" value="${data.adherentAdresse || ''}" required aria-required="true">
+                <input type="text" name="adresse" id="adresse" value="${data.adresse || ''}" required aria-required="true">
             </div>
             <div class="form-stacked">
                 <label for="ville">Ville</label>
-                <input type="text" name="ville" id="ville" value="${data.adherentVille || ''}" required aria-required="true">
+                <input type="text" name="ville" id="ville" value="${data.ville || ''}" required aria-required="true">
             </div>
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="codePostal">Code postal</label>
-                    <input type="text" name="codePostal" id="codePostal" value="${data.adherentCodePostal || ''}" pattern="[0-9]{5}" required aria-required="true">
+                    <input type="text" name="codePostal" id="codePostal" value="${data.codePostal || ''}" pattern="[0-9]{5}" required aria-required="true">
                 </div>
                 <div class="form-stacked">
                     <label for="dateNaissance">Date de naissance</label>
-                    <input type="date" name="dateNaissance" id="dateNaissance" value="${data.adherentDateNaissance || ''}" required aria-required="true">
+                    <input type="date" name="dateNaissance" id="dateNaissance" value="${data.dateNaissance || ''}" required aria-required="true">
                 </div>
             </div>
             <div class="cta-group">
@@ -94,34 +94,34 @@ function renderAdherentModale(action = 'Ajouter', data = {}) {
  * @param {object} data
  */
 function renderActivitesModale(action = 'Ajouter', data = {}) {
-    const titre = data.activiteId ? 'Modification d\'une activité' : 'Ajout d\'une activité';
+    const titre = data.numActivite ? 'Modification d\'une activité' : 'Ajout d\'une activité';
     const activitesModale = /*html*/ `    <div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form" data-action="${data.activiteId ? 'edit' : 'add'}" data-type="activite">
-            ${data.activiteId ? `<input type="hidden" name="id" value="${data.activiteId}">` : ''}
+        <form action="" method="post" class="form" data-action="${data.numActivite ? 'edit' : 'add'}" data-type="activite">
+            ${data.numActivite ? `<input type="hidden" name="numActivite" value="${data.numActivite}">` : ''}
             <div class="form-stacked">
                 <label for="nomActivite">Nom de l'activité</label>
-                <input type="text" name="nomActivite" id="nomActivite" value="${data.activiteNom || ''}" required aria-required="true">
+                <input type="text" name="nomActivite" id="nomActivite" value="${data.nomActivite || ''}" required aria-required="true">
             </div>
             <div class="form-stacked">
                 <label for="photo">Photo (URL)</label>
-                <input type="url" id="photo" name="photo" value="${data.activitePhoto || ''}" placeholder="https://...">
+                <input type="url" id="photo" name="photo" value="${data.photo || ''}" placeholder="https://...">
             </div>
 
             <div class="form-stacked">
                 <label for="icone">Icone Font Awesome</label>
-                <input type="text" id="icone" name="icone" value="${data.activiteIcone || ''}" placeholder="fa-solid fa-mountain-sun">
+                <input type="text" id="icone" name="icone" value="${data.icone || ''}" placeholder="fa-solid fa-mountain-sun">
             </div>
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="coutUnitaire">Coût unitaire (€)</label>
-                    <input type="number" name="coutUnitaire" id="coutUnitaire" value="${data.activiteCoutUnitaire || ''}" step="0.05" min="0" required aria-required="true">
+                    <input type="number" name="coutUnitaire" id="coutUnitaire" value="${data.coutUnitaire || ''}" step="0.05" min="0" required aria-required="true">
                 </div>
                 <div class="form-stacked">
                     <label for="prixUnitaire">Prix unitaire (€)</label>
-                    <input type="number" name="prixUnitaire" id="prixUnitaire" value="${data.activitePrixUnitaire || ''}" step="0.05" min="0" required aria-required="true">
+                    <input type="number" name="prixUnitaire" id="prixUnitaire" value="${data.prixUnitaire || ''}" step="0.05" min="0" required aria-required="true">
                 </div>
             </div>
             <div class="cta-group">
@@ -142,15 +142,15 @@ function renderActivitesModale(action = 'Ajouter', data = {}) {
  * @param {object} data - Données de la séance (seanceId, activiteId, dateDebut, heureDebut)
  */
 function renderSeanceModale(action = 'Ajouter', data = {}) {
-    const titre = data.seanceId ? 'Modification d\'une séance' : 'Ajout d\'une séance';
+    const titre = data.numSeance ? 'Modification d\'une séance' : 'Ajout d\'une séance';
     const seanceModale = /* html */ `
     <div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modale-header">
             <h3 id="modal-title">${titre}</h3>
         </div>
-        <form action="" method="post" class="form" data-action="${data.seanceId ? 'edit' : 'add'}" data-type='seance'>
-            ${data.seanceId ? `<input type="hidden" name="seanceId" value="${data.seanceId}">` : ''}
-            ${data.activiteId ? `<input type="hidden" name="activiteId" value="${data.activiteId}">` : ''}
+        <form action="" method="post" class="form" data-action="${data.numSeance ? 'edit' : 'add'}" data-type='seance'>
+            ${data.numSeance ? `<input type="hidden" name="numSeance" value="${data.numSeance}">` : ''}
+            ${data.numActivite ? `<input type="hidden" name="numActivite" value="${data.numActivite}">` : ''}
             <div class="form-inline">
                 <div class="form-stacked">
                     <label for="dateDebut">Date de la séance</label>
@@ -181,7 +181,7 @@ function renderSelectAdherentModale(adherents = [], context = {}) {
     const titre = 'Ajouter un adhérent à la séance';
 
     const optionsHTML = adherents.map(adherent =>
-        `<option value="${adherent.id}">${adherent.nom} ${adherent.prenom}</option>`
+        `<option value="${adherent.numAdherent}">${adherent.nom} ${adherent.prenom}</option>`
     ).join('');
 
     const selectModale = /* html */ `<div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -189,10 +189,10 @@ function renderSelectAdherentModale(adherents = [], context = {}) {
             <h3 id="modal-title">${titre}</h3>
         </div>
         <form action="" method="post" class="form" data-action="add" data-type='participant'>
-            ${context.seanceId ? `<input type="hidden" name="seanceId" value="${context.seanceId}">` : ''}
+            ${context.numSeance ? `<input type="hidden" name="numSeance" value="${context.numSeance}">` : ''}
             <div class="form-stacked">
-                <label for="adherentId">Sélectionner un adhérent</label>
-                <select name="adherentId" id="adherentId" required aria-required="true">
+                <label for="numAdherent">Sélectionner un adhérent</label>
+                <select name="numAdherent" id="numAdherent" required aria-required="true">
                     <option value="">-- Choisir un adhérent --</option>
                     ${optionsHTML}
                 </select>

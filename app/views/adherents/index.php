@@ -5,7 +5,7 @@
       <div class="row g-4 adherent-cards">
         <?php foreach ($adherents as $adherent): ?>
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-            <div class="adherent-card h-100" data-adherent-id="<?= htmlspecialchars($adherent['numAdherent']) ?>">
+            <div class="adherent-card h-100" data-num-adherent="<?= htmlspecialchars($adherent['numAdherent']) ?>">
               <div class="adherent-header">
                 <h3><span><?= htmlspecialchars($adherent['nom']) ?></span> <?= htmlspecialchars($adherent['prenom']) ?> </h3>
               </div>
@@ -33,13 +33,13 @@
                     type="button"
                     data-action="edit"
                     data-type="adherent"
-                    data-adherent-id="<?= $adherent['numAdherent'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
-                    data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
-                    data-adherent-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
-                    data-adherent-ville="<?=htmlspecialchars($adherent['ville']) ?>"
-                    data-adherent-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
-                    data-adherent-date-naissance="<?= $adherent['dateNaissance'] ?>"
+                    data-num-adherent="<?= $adherent['numAdherent'] ?>"
+                    data-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
+                    data-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
+                    data-ville="<?=htmlspecialchars($adherent['ville']) ?>"
+                    data-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
+                    data-date-naissance="<?= $adherent['dateNaissance'] ?>"
                     aria-label="Modifier">
                     <i class="fa-solid fa-pencil"></i>
                   </button>
@@ -47,9 +47,9 @@
                     type="button"
                     data-action="delete"
                     data-type="adherent"
-                    data-adherent-id="<?= $adherent['numAdherent'] ?>"
-                    data-adherent-nom="<?= htmlspecialchars($adherent['nom']) ?>"
-                    data-adherent-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
+                    data-num-adherent="<?= $adherent['numAdherent'] ?>"
+                    data-nom="<?= htmlspecialchars($adherent['nom']) ?>"
+                    data-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     aria-label="Supprimer">
                     <i class="fa-solid fa-trash"></i>
                   </button>
