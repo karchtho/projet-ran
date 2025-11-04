@@ -14,6 +14,9 @@ class AdherentsController extends BaseController
             exit;
         }
 
+        // Récupérer les infos d l'utilisateur connecté
+        $user = $this->getUser();
+
         // $user = $this->getUser();
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
@@ -24,6 +27,10 @@ class AdherentsController extends BaseController
             'adherents' => $this->getAdherentsData(),
             'h1' => 'Adhérents',
 
+            // Données pour le select du pageheader (générique)
+            'selectOptions' => $this->getAdherentsData(),
+            'filtreActif' => null,
+
             // Search group, pour la barre de recherche d'en-tete
             'searchConfig' => [
                 'action' => '/adherents',
@@ -32,10 +39,9 @@ class AdherentsController extends BaseController
                 'add' => 'un(e) adhérent(e)',
                 'id' => 'adherent',
                 /* TODO: */
-                'option' => 'nom adhérent à rendre dynamique',
-                'placeholder' => 'Filtrer les activités'
+                'option' => 'Tout(e)s les adhérent(es)',
             ],
-            'user' => $this->getUser()
+            'user' => $user
         ];
 
         $this->loadView('adherents/index', $viewData);

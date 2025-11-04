@@ -5,7 +5,7 @@
       <div class="row g-4 adherent-cards">
         <?php foreach ($adherents as $adherent): ?>
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-            <div class="adherent-card h-100">
+            <div class="adherent-card h-100" data-adherent-id="<?= htmlspecialchars($adherent['numAdherent']) ?>">
               <div class="adherent-header">
                 <h3><span><?= htmlspecialchars($adherent['nom']) ?></span> <?= htmlspecialchars($adherent['prenom']) ?> </h3>
               </div>

@@ -1,5 +1,4 @@
 <?php
-// En haut du fichier
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../core/Database.php';
 
@@ -40,6 +39,8 @@ class Adherents
 
     public function create($data)
     {
+        $data=$this->formatData($data);
+
         $sql = "INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) 
                 VALUES (:nom, :prenom, :adresse, :codePostal, :ville, :dateNaissance)";
         $stmt = $this->db->prepare($sql);
@@ -56,7 +57,9 @@ class Adherents
     }
 
     public function update($id, $data)
-    {
+    {   
+        $data = $this->formatData($data);
+
         $sql = "UPDATE Adherents SET
                     nom = :nom,
                     prenom = :prenom,
@@ -79,12 +82,25 @@ class Adherents
         return $stmt->rowCount() > 0;
     }
 
-    public function delete($id) {
-    $sql = "DELETE FROM Adherents WHERE numAdherent = :id";
-    $stmt = $this->db->prepare($sql);
-    
-    $stmt->bindParam(':id', $id);
-    $stmt->execute();
-    return $stmt->rowCount() > 0; // Retourne true si au moins une ligne a été supprimée
-}
+    public function delete($id)
+    {
+        $sql = "DELETE FROM Adherents WHERE numAdherent = :id";
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+        return $stmt->rowCount() > 0; // Retourne true si au moins une ligne a été supprimée
+    }
+
+    private function formatData($data)
+    {
+        return [
+            'nom' => strtoupper(trim($data['nom'])),
+            'prenom' => ucfirst(strtolower(trim($data['prenom']))),
+            'adresse' => ucfirst(strtolower(trim($data['adresse']))),
+            'codePostal' => trim($data['codePostal']),
+            'ville' => ucfirst(strtolower(trim($data['ville']))),
+            'dateNaissance' => $data['dateNaissance'] // Pas besoin de formater une date
+        ];
+    }
 }

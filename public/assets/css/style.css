@@ -928,7 +928,7 @@ footer {
 
   /* Background photos for activites */
   .activite-card-body.escalade {
-    background-image: url(../img/photos/activites/escalade-bg.jpg);
+    background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/50/Rock_Climbing_in_Iran.jpg);
     background-position: center;
 
   }
@@ -945,7 +945,7 @@ footer {
 
   }
 
-  .activite-card-body.rock-acro {
+  .activite-card-body.rock-acrobatique {
     background-image: url(../img/photos/activites/rock-bg.jpg);
     background-position: center;
 
@@ -993,4 +993,9 @@ footer {
   #modale {
     max-width: 40%;
   }
+}
+
+/* Classe utilitaires pour filtrer les adhérents */
+.hide {
+  display: none;
 }

@@ -5,10 +5,10 @@
       <div class="col-12 col-lg-6">
         <div class="activite-card">
           <div class="activite-header">
-            <h2><?= htmlspecialchars($activite['nom_display']) ?></h2>
+            <h2><?= htmlspecialchars($activite['nomDisplay']) ?></h2>
             <?= $activite['icone'] ?>
           </div>
-          <div class="activite-card-body <?= htmlspecialchars($activite['nom_css']) ?>">
+          <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>" style="<?= $activite['photo'] ? 'background-image:url(' . htmlspecialchars($activite['photo']) . ');' : '' ?>background-position:center;">
             <div class="activite-group">
               <img src="/assets/img/icons/euro.svg" alt="">
               <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>
@@ -27,8 +27,8 @@
                 type="button"
                 data-action="edit"
                 data-type="activite"
-                data-activite-id="<?= $activite['id'] ?>"
-                data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
+                data-activite-id="<?= $activite['numActivite'] ?>"
+                data-activite-nom="<?= htmlspecialchars($activite['nomDisplay']) ?>"
                 data-activite-cout-unitaire="<?= number_format($activite['coutUnitaire'], 2) ?>"
                 data-activite-prix-unitaire="<?= number_format($activite['prixUnitaire'], 2) ?>"
                 aria-label="Modifier l'activité">
@@ -38,8 +38,8 @@
                 class="cta cta-danger"
                 data-action="delete"
                 data-type="activite"
-                data-activite-id="<?= $activite['id'] ?>"
-                data-activite-nom="<?= htmlspecialchars($activite['nom_display']) ?>"
+                data-activite-id="<?= $activite['numActivite'] ?>"
+                data-activite-nom="<?= htmlspecialchars($activite['nomDisplay']) ?>"
                 aria-label="Supprimer l'activité">
                 Supprimer
               </button>
@@ -76,7 +76,7 @@
                       data-type="seance"
                       data-seance-id="<?= $seance['id'] ?>"
                       data-seance-date="<?= $seance['date'] ?>"
-                      data-activite-id="<?= $activite['id'] ?>"
+                      data-activite-id="<?= $activite['numActivite'] ?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
                     </button>
@@ -162,7 +162,7 @@
                       data-type="seance"
                       data-seance-id="<?= $seance['id'] ?>"
                       data-seance-date="<?= $seance['date'] ?>"
-                      data-activite-id="<?= $activite['id'] ?>"
+                      data-activite-id="<?= $activite['numActivite'] ?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
                     </button>

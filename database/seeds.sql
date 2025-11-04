@@ -1,14 +1,15 @@
 USE loisirs_co;
 
+
 -- ================================================
 -- Insertion des adhérents
 -- ================================================
 INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) VALUES
-('Dubois', 'Marie', '12 rue des Fleurs', '67000', 'Strasbourg', '1990-05-15'),
-('Martin', 'Pierre', '45 avenue de la Liberté', '67100', 'Strasbourg', '1985-08-22'),
-('Bernard', 'Sophie', '8 place Kléber', '67000', 'Strasbourg', '1992-03-10'),
+('DUBOIS', 'Marie', '12 rue des Fleurs', '67000', 'Strasbourg', '1990-05-15'),
+('MARTIN', 'Pierre', '45 avenue de la Liberté', '67100', 'Strasbourg', '1985-08-22'),
+('BERNARD', 'Sophie', '8 place Kléber', '67000', 'Strasbourg', '1992-03-10'),
 ('Petit', 'Luc', '23 rue du Vieux Marché', '67200', 'Strasbourg', '1988-11-30'),
-('Durand', 'Camille', '56 boulevard de Nancy', '67000', 'Strasbourg', '1995-07-18'),
+('DURAND', 'Camille', '56 boulevard de Nancy', '67000', 'Strasbourg', '1995-07-18'),
 ('Leroy', 'Thomas', '34 rue de la République', '67100', 'Strasbourg', '1987-01-25'),
 ('Moreau', 'Julie', '18 avenue des Vosges', '67000', 'Strasbourg', '1993-09-12'),
 ('Simon', 'Alexandre', '67 rue du Faubourg', '67200', 'Strasbourg', '1991-04-08'),
@@ -19,14 +20,14 @@ INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) V
 -- Insertion des activités
 -- ================================================
 INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire) VALUES
-('Yoga', 15.00, 25.00),
-('Natation', 20.00, 30.00),
-('Tennis', 25.00, 40.00),
-('Danse moderne', 18.00, 28.00),
-('Escalade', 30.00, 45.00),
-('Pilates', 16.00, 26.00),
-('Badminton', 12.00, 20.00),
-('Aquagym', 22.00, 32.00);
+('escalade', 15.00, 25.00),
+('raquette', 20.00, 30.00),
+('cirque', 25.00, 40.00),
+('rock-acrobatique', 18.00, 28.00),
+('tricot', 30.00, 45.00),
+('pilates', 16.00, 26.00),
+('badminton', 12.00, 20.00),
+('aquagym', 22.00, 32.00);
 
 -- ================================================
 -- Insertion des séances

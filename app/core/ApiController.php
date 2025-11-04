@@ -128,6 +128,12 @@ class ApiController
             // Récupérer l'ID (peut être 'id' ou 'numAdherent' selon la ressource)
             $id = $data['id'] ?? $data['numAdherent'];
 
+            // Vérifier que l'enregistrement existe
+            if (!$model->getById($id)) {
+                $this->sendJsonError('Cet enregistrement n\'existe pas ou a été supprimé', 404);
+                return;
+            }
+
             // Appeler la méthode update du modèle
             $success = $model->update($id, $data);
 
@@ -220,7 +226,7 @@ class ApiController
 
     private function validateActivite($data)
     {
-        if (empty($data['nom'])) {
+        if (empty($data['nomActivite'])) {
             return "Le nom de l'activité est obligatoire";
         }
 

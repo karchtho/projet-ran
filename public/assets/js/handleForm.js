@@ -254,6 +254,18 @@ async function submitForm(endpoint = null, form) {
           renderMessageModale(MSG.sessionExpired, 'Authentification requise');
           overlay.classList.add('danger');
           closeModaleDelayed(4000);
+          // Rediriger vers le login après 4 secondes
+          setTimeout(() => {
+            window.location.href = '/login';
+          }, 4000);
+          break;
+
+        case 404:
+          // Non authentifié - redirection vers login
+          console.log('❌ Non existant');
+          renderMessageModale(error || "Données manquantes", 'Erreur données');
+          overlay.classList.add('danger');
+          closeModaleDelayed(4000);
           break;
 
         case 500:
@@ -297,67 +309,3 @@ async function submitForm(endpoint = null, form) {
   }
 }
 
-function getDeleteEndpoint(action) {
-  const [actionType, actionAction] = action.split('-');
-  const pluralAction = actionAction + 's';
-  return `/${pluralAction}/${actionType}`;
-}
-
-async function handleDelete(endpoint, id) {
-  try {
-
-    const response = await fetch(endpoint, {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ id })
-    })
-
-    const result = await response.json();
-    console.log(result);
-    httpStatus = response.status;
-
-    if (response.ok) {
-      switch (endpoint) {
-        case '/adherents/delete':
-          renderMessageModale(MSG.adherentDeleted);
-          overlay.classList.add('success');
-          closeModaleDelayed(4000);
-          break;
-        case '/activites/delete':
-          renderMessageModale(MSG.activiteDeleted);
-          overlay.classList.add('success');
-          closeModaleDelayed(4000)
-          break;
-        case '/seances/delete':
-          renderMessageModale(MSG.seanceDeleted);
-          overlay.classList.add('success');
-          closeModaleDelayed(4000);
-          break;
-        case '/participants/delete':
-          renderMessageModale(MSG.participantDeleted);
-          overlay.classList.add('success');
-          closeModaleDelayed(4000);
-          break;
-        default:
-          break;
-      }
-    } else {
-      // Gérer les erreurs comme dans submitForm
-      const httpStatus = response.status;
-      renderMessageModale(MSG.genericError, 'Erreur');
-      overlay.classList.add('danger');
-      closeModaleDelayed(5000);
-    }
-
-  } catch (error) {
-    // Erreur réseau ou parsing JSON
-    console.error('❌ Erreur réseau ou parsing JSON :', error);
-    renderMessageModale(MSG.networkError, 'Erreur réseau');
-    overlay.classList.add('danger');
-    closeModaleDelayed(5000);
-  }
-
-
-}

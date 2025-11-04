@@ -1,29 +1,30 @@
 <main>
   <div class="container">
     <div class="activites-list row g-4">
+      <?= $activite['numActivite']?>
       <?php if (!empty($activites)): ?>
         <?php foreach ($activites as $activite): ?>
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
             <div class="activite-card h-100">
               <div class="activite-header">
-                <h2><?= htmlspecialchars($activite['nom_display'])?></h2>
+                <h2><?= htmlspecialchars($activite['nomDisplay'])?></h2>
                 <?= $activite['icone'] ?>
               </div>
-              <div class="activite-card-body <?= htmlspecialchars($activite['nom_css']) ?>">
+              <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>">
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro.svg" alt="">
-                  <p>Coût : <?= number_format($activite['coutUnitaire'], 2) ?> €</p>
+                  <p>Coût : <?= number_format($activite['coutUnitaire'], 2, ',') ?> €</p>
                 </div>
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro-outline.svg" alt="">
-                  <p>Prix : <?= number_format($activite['prixUnitaire'], 2) ?> €</p>
+                  <p>Prix : <?= number_format($activite['prixUnitaire'], 2, ',') ?> €</p>
                 </div>
                 <div class="activite-group">
                   <img src="/assets/img/icons/agenda.svg" alt="">
                   <p>Prochaine séance : <br> <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance'])) ?></p>
                 </div>
                 <div class="cta-group">
-                  <a class="cta cta-secondary" href="/activites/show/<?= $activite['id'] ?>">Voir les détails</a>
+                  <a class="cta cta-secondary" href="/activites/show/<?= $activite['numActivite'] ?>">Voir les détails</a>
                 </div>
               </div>
 

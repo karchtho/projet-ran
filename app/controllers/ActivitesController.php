@@ -1,5 +1,6 @@
 <?php
-// Dans app/Controllers/ActivitesController.php - version enrichie
+
+require_once __DIR__ . './../models/Activites.php';
 
 class ActivitesController extends BaseController
 {
@@ -51,7 +52,6 @@ class ActivitesController extends BaseController
                 'add' => 'une activité',
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
-                'placeholder' => 'Sélectionner une activité'
             ],
             'user' => $user
         ];
@@ -105,11 +105,11 @@ class ActivitesController extends BaseController
 
 
         $viewData = [
-            'pageTitle' => $activite['nom_display'] . ' - Détails de l\'activité',
+            'pageTitle' => $activite['nomDisplay'] . ' - Détails de l\'activité',
             'pageContext' => 'activites',
             'bodyId' => 'activite-details-page',
             'currentPage' => 'activites',
-            'h1' => $activite['nom_display'],
+            'h1' => $activite['nomDisplay'],
             'isAuthenticated' => Auth::isAuthenticated(),
             'activite' => $activite,
             'seancesAVenir' => array_filter($seances, function ($seance) {
@@ -126,7 +126,8 @@ class ActivitesController extends BaseController
             'searchConfig' => [
                 'action' => '/activites/show/' . $activiteId,
                 'type' => 'd\'activité',
-                'data-type' => 'seance',
+                'data-type' => 'activite',
+                'button-type' => 'seance',
                 'add' => 'une séance',
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
@@ -159,68 +160,69 @@ class ActivitesController extends BaseController
     // Données factices des activités pour le développement
     private function getActivitesData()
     {
-        $activites = [
-            [
-                'id' => 1,
-                'nom' => 'escalade',
-                'icone' => $this->getIconeForActivite('Escalade'),
-                'coutUnitaire' => 8.50,
-                'prixUnitaire' => 20.00,
-                'description' => 'Escalade en salle et en extérieur pour tous niveaux',
-                'nombreSeances' => 24,
-                'participants' => 45,
-                'prochaine_seance' => '2025-10-30 14:00'
-            ],
-            [
-                'id' => 2,
-                'nom' => 'raquette',
-                'icone' => $this->getIconeForActivite('Raquette'),
-                'coutUnitaire' => 5.00,
-                'prixUnitaire' => 15.00,
-                'description' => 'Randonnées en raquettes dans les Vosges',
-                'nombreSeances' => 12,
-                'participants' => 28,
-                'prochaine_seance' => '2025-10-23 09:00'
-            ],
-            [
-                'id' => 3,
-                'nom' => 'cirque',
-                'icone' => $this->getIconeForActivite('Cirque'),
-                'coutUnitaire' => 12.00,
-                'prixUnitaire' => 25.00,
-                'description' => 'Initiation aux arts du cirque : jonglage, acrobaties',
-                'nombreSeances' => 18,
-                'participants' => 35,
-                'prochaine_seance' => '2025-10-22 10:00'
-            ],
-            [
-                'id' => 4,
-                'nom' => 'rock_acro',
-                'icone' => $this->getIconeForActivite('Rock acrobatique'),
-                'coutUnitaire' => 10.00,
-                'prixUnitaire' => 22.00,
-                'description' => 'Danse rock avec figures acrobatiques',
-                'nombreSeances' => 16,
-                'participants' => 20,
-                'prochaine_seance' => '2025-10-21 16:30'
-            ],
-            [
-                'id' => 5,
-                'nom' => 'tricot',
-                'icone' => $this->getIconeForActivite('Tricot'),
-                'coutUnitaire' => 3.00,
-                'prixUnitaire' => 8.00,
-                'description' => 'Ateliers de tricot créatif et traditionnel',
-                'nombreSeances' => 30,
-                'participants' => 18,
-                'prochaine_seance' => '2025-10-22 14:30'
-            ]
-        ];
+        $activitesModel = new Activites();
+        $activites = $activitesModel->getAll();
+        // $activites = [
+        //     [
+        //         'id' => 1,
+        //         'nom' => 'escalade',
+        //         'icone' => $this->getIconeForActivite('Escalade'),
+        //         'coutUnitaire' => 8.50,
+        //         'prixUnitaire' => 20.00,
+        //         'description' => 'Escalade en salle et en extérieur pour tous niveaux',
+        //         'nombreSeances' => 24,
+        //         'participants' => 45,
+        //         'prochaine_seance' => '2025-10-30 14:00'
+        //     ],
+        //     [
+        //         'id' => 2,
+        //         'nom' => 'raquette',
+        //         'icone' => $this->getIconeForActivite('Raquette'),
+        //         'coutUnitaire' => 5.00,
+        //         'prixUnitaire' => 15.00,
+        //         'description' => 'Randonnées en raquettes dans les Vosges',
+        //         'nombreSeances' => 12,
+        //         'participants' => 28,
+        //         'prochaine_seance' => '2025-10-23 09:00'
+        //     ],
+        //     [
+        //         'id' => 3,
+        //         'nom' => 'cirque',
+        //         'icone' => $this->getIconeForActivite('Cirque'),
+        //         'coutUnitaire' => 12.00,
+        //         'prixUnitaire' => 25.00,
+        //         'description' => 'Initiation aux arts du cirque : jonglage, acrobaties',
+        //         'nombreSeances' => 18,
+        //         'participants' => 35,
+        //         'prochaine_seance' => '2025-10-22 10:00'
+        //     ],
+        //     [
+        //         'id' => 4,
+        //         'nom' => 'rock_acro',
+        //         'icone' => $this->getIconeForActivite('Rock acrobatique'),
+        //         'coutUnitaire' => 10.00,
+        //         'prixUnitaire' => 22.00,
+        //         'description' => 'Danse rock avec figures acrobatiques',
+        //         'nombreSeances' => 16,
+        //         'participants' => 20,
+        //         'prochaine_seance' => '2025-10-21 16:30'
+        //     ],
+        //     [
+        //         'id' => 5,
+        //         'nom' => 'tricot',
+        //         'icone' => $this->getIconeForActivite('Tricot'),
+        //         'coutUnitaire' => 3.00,
+        //         'prixUnitaire' => 8.00,
+        //         'description' => 'Ateliers de tricot créatif et traditionnel',
+        //         'nombreSeances' => 30,
+        //         'participants' => 18,
+        //         'prochaine_seance' => '2025-10-22 14:30'
+        //     ]
+        // ];
 
         // Enrichir chaque activité avec les noms formatés
         foreach ($activites as &$activite) {
-            $activite['nom_display'] = $this->formatActiviteNameForDisplay($activite['nom']);
-            $activite['nom_css'] = $this->formatActiviteNameForCSS($activite['nom']);
+            $activite['nomDisplay'] = $this->formatActiviteNameForDisplay($activite['nomActivite']);
         }
 
         return $activites;
@@ -238,39 +240,24 @@ class ActivitesController extends BaseController
      * @param string $activiteName Nom de l'activité en base (ex: "rock_acro")
      * @return string Nom formaté pour affichage (ex: "Rock acro")
      */
-    private function formatActiviteNameForDisplay($activiteName) {
+    private function formatActiviteNameForDisplay($activiteName)
+    {
         // Remplace les underscores par des espaces
-        $formatted = str_replace('_', ' ', $activiteName);
+        $formatted = str_replace('-', ' ', $activiteName);
         // Met la première lettre en majuscule
         return ucfirst($formatted);
     }
 
-    /**
-     * Formate le nom de l'activité pour utilisation en classe CSS
-     *
-     * Exemples :
-     * - "escalade" → "escalade"
-     * - "rock_acro" → "rock-acro"
-     *
-     * @param string $activiteName Nom de l'activité en base (ex: "rock_acro")
-     * @return string Nom formaté pour CSS (ex: "rock-acro")
-     */
-    private function formatActiviteNameForCSS($activiteName) {
-        // Remplace les underscores par des tirets pour usage en classe CSS
-        return str_replace('_', '-', strtolower($activiteName));
-    }
 
     // Récupération d'une activité spécifique par son ID
     private function getActiviteById($id)
     {
-        $activites = $this->getActivitesData();
-
-        foreach ($activites as $activite) {
-            if ($activite['id'] == $id) {
-                return $activite;
-            }
+        $activitesModel = new Activites();
+        $activite = $activitesModel->getById($id);
+        if ($activite) {
+            $activite['nomDisplay'] = $this->formatActiviteNameForDisplay($activite['nomActivite']);
+            return $activite;
         }
-
         return null; // Activité non trouvée
     }
 

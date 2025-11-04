@@ -1,16 +1,20 @@
 <div id="page-header">
-  <h1><?= htmlspecialchars($h1 ?? $activite['nom_display'] ?? $adherent['nom'] ?? 'Page') ?></h1>
+  <h1><?= htmlspecialchars($h1 ?? $activite['nomDisplay'] ?? $adherent['nom'] ?? 'Page') ?></h1>
   <div class="search-add">
     <?php if (isset($searchConfig)): ?>
       <form action="<?= $searchConfig['action'] ?>" method="GET" class="search-form">
         <div class="form-group">
           <label for="search">Recherche <?= $searchConfig['type'] ?></label>
-          <select name="<?= $searchConfig['id'] ?>_id" id=search onchange="this.form.submit()">
+          <select name="<?= $searchConfig['id'] ?>_id" id=search <?= $searchConfig['data-type'] === 'activite' ? 'onchange="this.form.submit()"' : '' ?>>
             <option value=""><?= $searchConfig['option'] ?></option>
             <?php foreach ($selectOptions ?? [] as $option): ?>
-              <option value="<?= $option['id'] ?>"
-                <?= ($filtreActif == $option['id']) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($option['nom_display'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
+              <?php
+              // Déterminer la bonne clé selon le type de donnée
+              $optionId = $searchConfig['data-type'] === 'adherent' ? $option['numAdherent'] : $option['numActivite'];
+              ?>
+              <option value="<?= $optionId ?>"
+                <?= ($filtreActif == $optionId) ? 'selected' : '' ?>>
+                <?= htmlspecialchars($option['nomDisplay'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
               </option>
             <?php endforeach; ?>
           </select>
@@ -19,7 +23,7 @@
       <button type="button"
         class="cta cta-outline-secondary"
         data-action="add"
-        data-type="<?= $searchConfig['data-type'] ?>"
+        data-type="<?=  $searchConfig['button-type'] ?? $searchConfig['data-type'] ?>"
         aria-label="Ajouter <?= $searchConfig['add'] ?>">
         Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i>
       </button>
