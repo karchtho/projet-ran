@@ -383,7 +383,7 @@ label {
   background-color: var(--color-primary);
   color: var(--color-tertiary);
   padding: 1.2rem 2.8rem;
-  width: 100.1%;
+  width: 100.2%;
   transform: translate(-0.5px, -0.5px);
   z-index: 0;
   border-radius: 4px 4px 0 0;
@@ -1004,4 +1004,8 @@ footer {
 /* Classe utilitaires pour filtrer les adhérents */
 .hide {
   display: none;
+}
+
+input[name='nomActivite'] {
+  text-transform: capitalize;
 }

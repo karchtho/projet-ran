@@ -5,10 +5,11 @@ function getDeleteEndpoint(action) {
 }
 
 async function handleDelete(endpoint, pendingData) {
+  let response;
   try {
     console.log(pendingData);
-    
-    const response = await fetch(endpoint, {
+
+    response = await fetch(endpoint, {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json'
@@ -27,8 +28,8 @@ async function handleDelete(endpoint, pendingData) {
           closeModaleDelayed(4000);
           //TODO: redirection, quick fix pour recharger liste à vérifier pour les autres.
           setTimeout(() => {
-          window.location.href = '/adherents';
-          },3500)
+            window.location.href = '/adherents';
+          }, 3500)
           break;
         case '/activites/delete':
           renderMessageModale(MSG.activiteDeleted);
@@ -52,14 +53,44 @@ async function handleDelete(endpoint, pendingData) {
     } else {
       // Gérer les erreurs comme dans submitForm
       const httpStatus = response.status;
-      renderMessageModale(MSG.genericError, 'Erreur');
+      console.error('❌ Erreur HTTP:', httpStatus, result);
+
+      if (httpStatus === 500) {
+        const errorMessage = result.error || MSG.genericError;
+
+        switch (true) {
+          case errorMessage.includes('SQLSTATE[23000]'):
+            renderMessageModale('Cette action ne peut pas être effectuée car d\'autres données en dépendent.<br/>Veuillez contacter un technicien pour opérer cette suppression.',
+              'Action impossible')
+            break;
+          case errorMessage.includes('SQLSTATE'):
+            // Autres erreurs SQL
+            renderMessageModale(
+              'Une erreur de base de données est survenue.<br/>Veuillez contacter un technicien.',
+              'Erreur serveur'
+            );
+            break;
+
+          default:
+            // Erreur générique 500
+            renderMessageModale(errorMessage, 'Erreur serveur');
+        }
+      } else {
+        // Autres codes HTTP d'erreur (4xx, etc.)
+        renderMessageModale(result.error || MSG.genericError, 'Erreur');
+      }
       overlay.classList.add('danger');
-      closeModaleDelayed(5000);
+      closeModaleDelayed(8000);
     }
 
   } catch (error) {
     // Erreur réseau ou parsing JSON
     console.error('❌ Erreur réseau ou parsing JSON :', error);
+    if (response) {
+      console.error('Status:', response.status);
+      console.error('Response text:', response.statusText);
+    }
+
     renderMessageModale(MSG.networkError, 'Erreur réseau');
     overlay.classList.add('danger');
     closeModaleDelayed(5000);

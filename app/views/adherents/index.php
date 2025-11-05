@@ -7,7 +7,7 @@
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
             <div class="adherent-card h-100" data-num-adherent="<?= htmlspecialchars($adherent['numAdherent']) ?>">
               <div class="adherent-header">
-                <h3><span><?= htmlspecialchars($adherent['nom']) ?></span> <?= htmlspecialchars($adherent['prenom']) ?> </h3>
+                <h3><span><?= htmlspecialchars(strtoupper($adherent['nom'])) ?></span> <?= htmlspecialchars($adherent['prenom']) ?> </h3>
               </div>
               <div class="adherent-body">
                 <div class="adherent-group">
@@ -23,7 +23,7 @@
                 <div class="adherent-group">
                   <p class="caption">Séances à venir :</p>
                   <?php if ($adherent['seances'] > 0): ?>
-                    <p><?= $adherent['seances'] ?></p>
+                    <p><?= htmlspecialchars($adherent['seances'] )?></p>
                   <?php else: ?>
                     <p>Aucune participation prévue à ce jour.</p>
                   <?php endif ?>
@@ -33,13 +33,13 @@
                     type="button"
                     data-action="edit"
                     data-type="adherent"
-                    data-num-adherent="<?= $adherent['numAdherent'] ?>"
+                    data-num-adherent="<?= htmlspecialchars($adherent['numAdherent'] )?>"
                     data-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     data-adresse="<?= htmlspecialchars($adherent['adresse']) ?>"
                     data-ville="<?=htmlspecialchars($adherent['ville']) ?>"
                     data-code-postal="<?= htmlspecialchars($adherent['codePostal']) ?>"
-                    data-date-naissance="<?= $adherent['dateNaissance'] ?>"
+                    data-date-naissance="<?= htmlspecialchars($adherent['dateNaissance']) ?>"
                     aria-label="Modifier">
                     <i class="fa-solid fa-pencil"></i>
                   </button>
@@ -47,7 +47,7 @@
                     type="button"
                     data-action="delete"
                     data-type="adherent"
-                    data-num-adherent="<?= $adherent['numAdherent'] ?>"
+                    data-num-adherent="<?= htmlspecialchars($adherent['numAdherent'] ) ?>"
                     data-nom="<?= htmlspecialchars($adherent['nom']) ?>"
                     data-prenom="<?= htmlspecialchars($adherent['prenom']) ?>"
                     aria-label="Supprimer">

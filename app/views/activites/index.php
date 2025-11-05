@@ -1,7 +1,6 @@
 <main>
   <div class="container">
     <div class="activites-list row g-4">
-      <?= $activite['numActivite'] ?>
       <?php if (!empty($activites)): ?>
         <?php foreach ($activites as $activite): ?>
           <div class="col-12 col-md-6 col-lg-4 col-xl-3">
@@ -26,7 +25,7 @@
                     <?php endif; ?></p>
                 </div>
                 <div class="cta-group">
-                  <a class="cta cta-secondary" href="/activites/show/<?= $activite['numActivite'] ?>">Voir les détails</a>
+                  <a class="cta cta-secondary" href="/activites/show/<?= htmlspecialchars($activite['numActivite']) ?>">Voir les détails</a>
                 </div>
               </div>
 

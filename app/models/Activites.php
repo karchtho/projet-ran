@@ -11,6 +11,10 @@ class Activites
         $this->db = new Database();
     }
 
+
+    /**
+     * Récupère toutes les activités
+     */
     public function getAll()
     {
         $sql = "SELECT
@@ -25,17 +29,33 @@ class Activites
         return $this->db->fetchAll($stmt);
     }
 
-    public function getNextSeance($id)
+    /** 
+     * Récupère une activité par son ID
+     * @param int $id
+     */
+    public function getById($id)
     {
-        $sql = "SELECT 
-        a.*,
-        MIN(s.dateDebut) as prochaine_seance_date,
-        (SELECT heureDebut FROM Seances 
-         WHERE numActivite = a.numActivite 
-         AND dateDebut >= CURDATE()
-         ORDER BY dateDebut ASC LIMIT 1) as prochaine_seance_heure
+        $sql = "SELECT * FROM Activites WHERE numActivite = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':id', $id);
+        $stmt->execute();
+        return $this->db->fetchOne($stmt);
+    }
+
+    /**
+     * Récupère un activité par son id et la prochaine séance, pour l'affichage (dans détails.php)
+     * @param int $id
+     */
+    public function getActiviteWithNextSeance($id)
+    {
+        $sql = "SELECT a.*,
+                        MIN(s.dateDebut) as prochaine_seance_date,
+                        (SELECT heureDebut FROM Seances
+                        WHERE numActivite = a.numActivite
+                        AND dateDebut >= CURDATE()
+                        ORDER BY dateDebut ASC LIMIT 1) as prochaine_seance_heure
         FROM Activites a
-        LEFT JOIN Seances s ON a.numActivite = s.numActivite 
+        LEFT JOIN Seances s ON a.numActivite = s.numActivite
             AND s.dateDebut >= CURDATE()
         WHERE a.numActivite = :id
         GROUP BY a.numActivite";

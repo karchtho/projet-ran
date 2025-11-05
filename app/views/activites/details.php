@@ -11,16 +11,16 @@
           <div class="activite-card-body <?= htmlspecialchars($activite['nomActivite']) ?>" style="--bg-image:url(<?= htmlspecialchars($activite['photo'] ?? '/assets/img/photos/activite-placehholder.png') ?>);background-position:center;">
             <div class="activite-group">
               <img src="/assets/img/icons/euro.svg" alt="">
-              <p>Coût : <?= number_format($activite['coutUnitaire'], 2, ',') ?> €</p>
+              <p>Coût : <?= htmlspecialchars(number_format($activite['coutUnitaire'], 2, ',')) ?> €</p>
             </div>
             <div class="activite-group">
               <img src="/assets/img/icons/euro-outline.svg" alt="">
-              <p>Prix : <?= number_format($activite['prixUnitaire'], 2, ',') ?> €</p>
+              <p>Prix : <?= htmlspecialchars(number_format($activite['prixUnitaire'], 2, ','))  ?> €</p>
             </div>
             <div class="activite-group">
               <img src="/assets/img/icons/agenda.svg" alt="">
               <p>Prochaine séance : <br> <?php if (!empty($activite['prochaine_seance_date'])): ?>
-                  <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure'])) ?>
+                  <?= htmlspecialchars(date('d/m/Y H:i', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure']))) ?>
                 <?php endif; ?></p>
             </div>
             <div class="cta-group">
@@ -29,10 +29,10 @@
                 type="button"
                 data-action="edit"
                 data-type="activite"
-                data-num-activite="<?= $activite['numActivite'] ?>"
-                data-nom-activite="<?= htmlspecialchars($activite['nomDisplay']) ?>"
-                data-cout-unitaire="<?= $activite['coutUnitaire'] ?>"
-                data-prix-unitaire="<?= $activite['prixUnitaire'] ?>"
+                data-num-activite="<?= htmlspecialchars($activite['numActivite'])  ?>"
+                data-nom-activite="<?= htmlspecialchars($activite['nomActivite']) ?>"
+                data-cout-unitaire="<?= htmlspecialchars($activite['coutUnitaire'])  ?>"
+                data-prix-unitaire="<?= htmlspecialchars($activite['prixUnitaire'] ) ?>"
                 data-photo="<?= htmlspecialchars($activite['photo']) ?>"
                 data-icone="<?= htmlspecialchars($activite['icone']) ?>"
                 aria-label="Modifier l'activité">
@@ -42,7 +42,7 @@
                 class="cta cta-danger"
                 data-action="delete"
                 data-type="activite"
-                data-num-activite="<?= $activite['numActivite'] ?>"
+                data-num-activite="<?= htmlspecialchars($activite['numActivite'] ) ?>"
                 data-nomActivite="<?= htmlspecialchars($activite['nomDisplay']) ?>"
                 aria-label="Supprimer l'activité">
                 Supprimer
@@ -64,23 +64,23 @@
                   <div class="left">
                     <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                     <p>
-                      <?= date('d/m/Y', strtotime($seance['dateDebut'])) ?> -
-                      <?= $seance['heureDebut'] ?>
+                      <?= htmlspecialchars(date('d/m/Y', strtotime($seance['dateDebut'])))  ?> -
+                      <?= htmlspecialchars($seance['heureDebut']) ?>
                     </p>
                   </div>
                   <div class="right">
-                    <p class="caption"><?= $seance['nbParticipants'] ?> pax</p>
+                    <p class="caption"><?= htmlspecialchars($seance['nbParticipants'])  ?> pax</p>
                     <p>
                       n/a
-                      <i class="fa-solid fa-star"></i>
+                      <i class="fa-regular fa-star"></i>
                     </p>
                     <button type="button"
                       class="cta cta-danger"
                       data-action="delete"
                       data-type="seance"
-                      data-num-seance="<?= $seance['numSeance'] ?>"
-                      data-dateDebut="<?= $seance['dateDebut'] ?>"
-                      data-num-activite="<?= $activite['numActivite'] ?>"
+                      data-num-seance="<?= htmlspecialchars($seance['numSeance'])  ?>"
+                      data-dateDebut="<?= htmlspecialchars($seance['dateDebut']) ?>"
+                      data-num-activite="<?= htmlspecialchars($activite['numActivite'] )?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
                     </button>
@@ -109,9 +109,9 @@
                               class="cta cta-outline-danger"
                               data-action="delete"
                               data-type="participant"
-                              data-num-adherent="<?= $participant['numAdherent'] ?>"
+                              data-num-adherent="<?= htmlspecialchars($participant['numAdherent'])  ?>"
                               data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>"
-                              data-num-seance="<?= $seance['numSeance'] ?>"
+                              data-num-seance="<?= htmlspecialchars($seance['numSeance'] )?>"
                               aria-label="Retirer le participant">
                               <i class="fa-solid fa-trash"></i>
                             </button>
@@ -123,7 +123,7 @@
                           class="cta cta-primary"
                           data-action="add"
                           data-type="participant"
-                          data-num-seance="<?= $seance['numSeance'] ?>">
+                          data-num-seance="<?= htmlspecialchars($seance['numSeance'] ) ?>">
                           Ajouter un adhérent <i class="fa-solid fa-plus"></i>
                         </button>
                       </div>
@@ -134,7 +134,7 @@
                           class="cta cta-primary"
                           data-action="add"
                           data-type="participant"
-                          data-num-seance="<?= $seance['numSeance'] ?>">
+                          data-num-seance="<?= htmlspecialchars($seance['numSeance'] ) ?>">
                           Ajouter un adhérent <i class="fa-solid fa-plus"></i>
                         </button>
                   <?php endif; ?>
@@ -158,23 +158,23 @@
                   <div class="left">
                     <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                     <p>
-                      <?= date('d/m/Y', strtotime($seance['dateDebut'])) ?> -
-                      <?= $seance['heureDebut'] ?>
+                      <?= htmlspecialchars(date('d/m/Y', strtotime($seance['dateDebut']))) ?> -
+                      <?= htmlspecialchars($seance['heureDebut']) ?>
                     </p>
                   </div>
                   <div class="right">
-                    <p class="caption"><?= $seance['nbParticipants'] ?> pax</p>
+                    <p class="caption"><?= htmlspecialchars($seance['nbParticipants'] )?> pax</p>
                     <p>
-                      <?= $seance['moyenne_notes'] ?>
+                      <?= htmlspecialchars($seance['moyenne_notes'])  ?>
                       <i class="fa-solid fa-star"></i>
                     </p>
                     <button type="button"
                       class="cta cta-danger"
                       data-action="delete"
                       data-type="seance"
-                      data-num-seance="<?= $seance['numSeance'] ?>"
-                      data-dateDebut="<?= $seance['dateDebut'] ?>"
-                      data-num-activite="<?= $activite['numActivite'] ?>"
+                      data-num-seance="<?= htmlspecialchars($seance['numSeance'])  ?>"
+                      data-dateDebut="<?=  htmlspecialchars($seance['dateDebut'] )?>"
+                      data-num-activite="<?= htmlspecialchars($activite['numActivite']) ?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
                     </button>
@@ -193,19 +193,19 @@
                           <?php if ($participant['noteAppreciation'] !== null): ?>
                             <div class="rating rating-interactive"
 
-                              data-rating="<?= $participant['noteAppreciation'] ?>"
-                              data-num-adherent="<?= $participant['numAdherent'] ?>"
-                              data-num-seance="<?= $seance['numSeance'] ?>"
+                              data-rating="<?= htmlspecialchars($participant['noteAppreciation'])  ?>"
+                              data-num-adherent="<?= htmlspecialchars($participant['numAdherent']) ?>"
+                              data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                               data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
-                                <?php $isFilled = $i <= $participant['noteAppreciation']; ?>
+                                <?php $isFilled = $i <= htmlspecialchars($participant['noteAppreciation']); ?>
                                 <button type="button"
                                   class="star-button"
                                   data-action="rate"
                                   data-type="seance"
                                   data-rating="<?= $i ?>"
-                                  data-num-adherent="<?= $participant['numAdherent'] ?>"
-                                  data-num-seance="<?= $seance['numSeance'] ?>"
+                                  data-num-adherent="<?= htmlspecialchars($participant['numAdherent'])  ?>"
+                                  data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                                   data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                                   <i class="fa-<?= $isFilled ? 'solid' : 'regular' ?> fa-star star" data-value="<?= $i ?>"></i>
                                 </button>
@@ -214,8 +214,8 @@
                           <?php else: ?>
                             <div class="rating rating-interactive rating-empty"
                               data-rating="0"
-                              data-num-adherent="<?= $participant['numAdherent'] ?>"
-                              data-num-seance="<?= $seance['numSeance'] ?>"
+                              data-num-adherent="<?= htmlspecialchars($participant['numAdherent'] )?>"
+                              data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                               data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
                                 <button type="button"
@@ -223,8 +223,8 @@
                                   data-action="rate"
                                   data-type="seance"
                                   data-rating="<?= $i ?>"
-                                  data-num-adherent="<?= $participant['numAdherent'] ?>"
-                                  data-num-seance="<?= $seance['numSeance'] ?>"
+                                  data-num-adherent="<?= htmlspecialchars($participant['numAdherent']) ?>"
+                                  data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                                   data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                                   <i class="fa-regular fa-star star" data-value="<?= $i ?>"></i>
                                 </button>

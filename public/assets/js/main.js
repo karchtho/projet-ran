@@ -3,25 +3,25 @@
 const body = document.body;
 const overlay = document.querySelector('.overlay');
 
-    // Messages à afficher dans les modales
-    const MSG = {
-        activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Etes vous sûr(e)s ?',
-        adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
-        participantDelete: (nom) => `Êtes-vous sûr de vouloir retirer ${nom || 'cet adhérent'} de cette séance ?`,
-        seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ?',
-        networkError: 'Une erreur réseau est survenue. Veuillez vérifier votre connexion.',
-        parsingError: 'Impossible de traiter la réposne du serveur',
-        serverError: 'Erreur serveur, veuillez réessayer',
-        validationError: 'Données invalides.',
-        sessionExpired: 'Session expirée, Redirection...',
-        success: 'Opération réussie !',
-        adherentDeleted: 'Adhérent supprimé avec succés.',
-        activiteDeleted: 'Activité supprimée avec succées',
-        seanceDeleted: 'Séance supprimée avec succées',
-        participantDeleted: 'Participant supprimé avec succés',
-        genericError: 'Une erreur est survenue',
-        doubleConfirm: '<span class="bold">ATTENTION</span> : Cette action est <span class="bold">IRRÉVERSIBLE</span>. Voulez-vous vraiment continuer ?'
-    };
+// Messages à afficher dans les modales
+const MSG = {
+    activiteDelete: 'Cette action supprimera l\'activité et toutes les informatisons associés (séances, prix, coûts, statistiques...). <br> Etes vous sûr(e)s ?',
+    adherentDelete: 'Etes-vous sûrs de vouloir supprimer l\'adhérent ? Il/elle sera retiré(e) de tout les séances sur lesquels il/elle est enregistré(e)',
+    participantDelete: (nom) => `Êtes-vous sûr de vouloir retirer ${nom || 'cet adhérent'} de cette séance ?`,
+    seanceDelete: 'Êtes-vous sûr de vouloir supprimer cette séance ?',
+    networkError: 'Une erreur réseau est survenue. Veuillez vérifier votre connexion.',
+    parsingError: 'Impossible de traiter la réposne du serveur',
+    serverError: 'Erreur serveur, veuillez réessayer',
+    validationError: 'Données invalides.',
+    sessionExpired: 'Session expirée, Redirection...',
+    success: 'Opération réussie !',
+    adherentDeleted: 'Adhérent supprimé avec succés.',
+    activiteDeleted: 'Activité supprimée avec succées',
+    seanceDeleted: 'Séance supprimée avec succées',
+    participantDeleted: 'Participant supprimé avec succés',
+    genericError: 'Une erreur est survenue',
+    doubleConfirm: '<span class="bold">ATTENTION</span> : Cette action est <span class="bold">IRRÉVERSIBLE</span>. Voulez-vous vraiment continuer ?'
+};
 
 
 // Gestion des clics sur les boutons
@@ -75,6 +75,8 @@ body.addEventListener('click', (e) => {
             overlay.classList.add('show-modale');
             body.classList.add('no-scroll');
             renderAdherentModale("Modifier", button.dataset);
+            console.log(button.dataset);
+
             break;
         case "delete-adherent":
             showDeleteConfirmation(
@@ -111,7 +113,7 @@ body.addEventListener('click', (e) => {
             );
             break;
 
-        // Actions pour les participants (ajouter un adhérent à une séance)
+        // Actions pour les participants (ajouter ou supprimer un adhérent pour une séance)
         case "add-participant":
             overlay.classList.add('show-modale');
             body.classList.add('no-scroll');
@@ -135,6 +137,13 @@ body.addEventListener('click', (e) => {
             overlay.classList.add('show-modale', 'warning');
             body.classList.add('no-scroll');
             renderWarningModale(`Mettre une note de ${button.dataset.rating}/5 ?`);
+            // Stocker les données de participation pour l'update
+            overlay.dataset.pendingAction = JSON.stringify({
+                action: 'rate-seance',
+                numAdherent: button.dataset.numAdherent,
+                numSeance: button.dataset.numSeance,
+                noteAppreciation: button.dataset.rating
+            });
             break;
         default:
             break;
@@ -164,10 +173,8 @@ body.addEventListener('click', (e) => {
             if (doubleConfirmActions.includes(action)) {
                 if (confirmed) {
                     // Deuxième confirmation reçue, on supprime vraiment
-                    console.log(`Suppression confirmée 2x: ${action}`);
-                    console.log(pendingData);
-                    
-                    // TODO: fetch vers le serveur
+                    // console.log(`Suppression confirmée 2x: ${action}`);
+                    // console.log(pendingData);
                     const endpoint = getDeleteEndpoint(action);
                     handleDelete(endpoint, pendingData)
                     resetPendingAction();
@@ -180,17 +187,22 @@ body.addEventListener('click', (e) => {
                 }
             } else {
                 // Actions sans double confirmation (delete-participant, rate-seance, etc.)
-                console.log(`Action confirmée: ${action}`);
-                // TODO: fetch vers le serveur
-                const endpoint = getDeleteEndpoint(action);
-                console.log(pendingData);
-                
-                handleDelete(endpoint, pendingData)
+                // console.log(`Action confirmée: ${action}`);
+                if (action === 'rate-seance') {
+                    const endpoint = '/participants/update';
+                    handleRating(endpoint, pendingData);
+                } else {
+                    const endpoint = getDeleteEndpoint(action);
+                    // console.log(pendingData);
+                    handleDelete(endpoint, pendingData)
+
+                }
                 resetPendingAction();
             }
             break;
         case "submit":
-            // console.log('Soumission du formulaire');
+            console.log('Soumission du formulaire');
+            console.log(button.dataset);
             const endpoint = getFormEndpoint(form);
             if (endpoint) {
                 console.log(endpoint);

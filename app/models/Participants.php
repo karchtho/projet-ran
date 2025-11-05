@@ -22,9 +22,9 @@ class Participants
     }
 
     /**
-     * Récupère les participants d'une séance avec les infos des adhérents
+     * Récupère les adhérents participants d'une séance
      */
-    public function getBySeance($seanceId)
+    public function getAdherentsBySeance($seanceId)
     {
         $sql = "SELECT Adherents.numAdherent, noteAppreciation, nom, prenom 
                 FROM Participe 
@@ -33,7 +33,6 @@ class Participants
                 WHERE numSeance = :id";
 
         $stmt = $this->db->prepare($sql);
-
         $stmt->bindParam(':id', $seanceId);
         $stmt->execute();
 
@@ -43,7 +42,7 @@ class Participants
     /**
      * Récupère tous les participations d'un adhérent
      */
-    public function getByAdherent($adherentId)
+    public function getSeancesByAdherent($adherentId)
     {
         $sql = "SELECT Participe.numSeance, noteAppreciation, dateDebut, heureDebut, nomActivite
                 FROM Participe
@@ -55,7 +54,6 @@ class Participants
                 ORDER BY dateDebut DESC";
 
         $stmt = $this->db->prepare($sql);
-
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->execute();
 
@@ -63,11 +61,28 @@ class Participants
     }
 
     /**
-     * Récupère la participation d'un adhérent à une séance
+     * Récupère une participation par ID adhérent (pour vérification d'existence)
+     * Note: Participants a une clé composée, mais cette méthode vérifie juste l'existence d'un adhérent
+     * @param int $adherentId
      */
-    public function getById($adherentId, $seanceId)
+    public function getById($adherentId)
     {
-        $sql = "SELECT * FROM Participe 
+        $sql = "SELECT * FROM Participe
+                WHERE numAdherent = :adherentId LIMIT 1";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':adherentId', $adherentId);
+        $stmt->execute();
+
+        return $this->db->fetchOne($stmt);
+    }
+
+    /**
+     * Récupère une participation spécifique (adhérent + séance)
+     */
+    public function getParticipation($adherentId, $seanceId)
+    {
+        $sql = "SELECT * FROM Participe
                 WHERE numAdherent = :adherentId AND numSeance = :seanceId";
 
         $stmt = $this->db->prepare($sql);
@@ -99,7 +114,8 @@ class Participants
     }
 
     /**
-     * Modifie une participation (ex: mettre une note)
+     * Met à jour une participation (note d'appréciation)
+     * Nom un peu générique, essentiel par rapport a la conception de l'API controlleur
      */
     public function update($adherentId, $data)
     {
@@ -129,7 +145,7 @@ class Participants
         $stmt->bindParam(':seanceId', $seanceId);
 
         $stmt->execute();
-        return $stmt->rowCount();
+        return $stmt->rowCount() > 0;
     }
 
     private function formatData($data)

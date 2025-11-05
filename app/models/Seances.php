@@ -33,21 +33,21 @@ class Seances
         return $this->db->fetchOne($stmt);
     }
 
-    public function getByActivite($activiteId)
-    {
-        $sql = "SELECT * FROM Seances WHERE numActivite = :activiteId ORDER BY dateDebut DESC";
+    // public function getByActivite($activiteId)
+    // {
+    //     $sql = "SELECT * FROM Seances WHERE numActivite = :activiteId ORDER BY dateDebut DESC";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':activiteId', $activiteId);
-        $stmt->execute();
+    //     $stmt = $this->db->prepare($sql);
+    //     $stmt->bindParam(':activiteId', $activiteId);
+    //     $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
-    }
+    //     return $this->db->fetchAll($stmt);
+    // }
 
     /**
      * Récupère les séances futures d'une activité
      */
-    public function getByActiviteAvenir($activiteId)
+    public function getUpcomingByActivite($activiteId)
     {
         $sql = "SELECT 
             s.*,
@@ -70,7 +70,7 @@ class Seances
     /**
      * Récupère les séances passées d'une activité
      */
-    public function getByActivitePassees($activiteId)
+    public function getPastWithStatsByActivite($activiteId)
     {
         $sql =  "SELECT 
             s.*,
@@ -104,10 +104,19 @@ class Seances
         $stmt->bindParam(':dateDebut', $data['dateDebut']);
         $stmt->bindParam(':heureDebut', $data['heureDebut']);
 
-        $stmt->execute();
+        if (!$stmt->execute()) {
+            throw new Exception('Erreur lors de l\'insertion de la séance');
+        }
+
         return $this->db->lastInsertId();
     }
 
+    /**
+     * Fonction pour chnager les infos d'une séance, non utilisée pour l'insant
+     * @param int $id
+     * @param array $data
+     * @return bool
+     */
     public function update($id, $data)
     {
         $data = $this->formatData($data);

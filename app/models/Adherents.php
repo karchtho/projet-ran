@@ -14,16 +14,31 @@ class Adherents
     public function getAll()
     {
         $sql = "SELECT 
-                numAdherent,
-                nom, 
-                prenom,
-                adresse,
-                codePostal,
-                ville,
-                dateNaissance,
+                *,
                 TIMESTAMPDIFF(YEAR, dateNaissance, CURDATE()) AS age
             FROM Adherents 
             ORDER BY nom ASC";
+        $stmt = $this->db->query($sql);
+        return $this->db->fetchAll($stmt);
+    }
+
+    /**
+     * Récurpère tout les adherents avec toutes leurs informations
+     * et le nombre de séances quxquelles ils sont inscrits
+     * @return void
+     */
+    public function getAllWithUpcomingSeanceCount()
+    {
+        $sql = "SELECT 
+                a.*,
+                TIMESTAMPDIFF(YEAR, a.dateNaissance, CURDATE()) AS age,
+                COUNT(DISTINCT CASE WHEN s.dateDebut >= CURDATE() THEN p.numSeance ELSE NULL END) as seances
+            FROM Adherents a
+            LEFT JOIN Participe p ON a.numAdherent = p.numAdherent
+            LEFT JOIN Seances s ON p.numSeance = s.numSeance
+            GROUP BY a.numAdherent
+            ORDER BY a.nom ASC";
+
         $stmt = $this->db->query($sql);
         return $this->db->fetchAll($stmt);
     }
@@ -39,7 +54,7 @@ class Adherents
 
     public function create($data)
     {
-        $data=$this->formatData($data);
+        $data = $this->formatData($data);
 
         $sql = "INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) 
                 VALUES (:nom, :prenom, :adresse, :codePostal, :ville, :dateNaissance)";
@@ -57,7 +72,7 @@ class Adherents
     }
 
     public function update($id, $data)
-    {   
+    {
         $data = $this->formatData($data);
 
         $sql = "UPDATE Adherents SET

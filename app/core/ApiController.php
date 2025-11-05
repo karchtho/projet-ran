@@ -37,9 +37,6 @@ class ApiController
                 return;
             }
 
-            // Normaliser les identifiants au format database (num*)
-            $data = $this->normalizeIdentifiers($data, ucfirst($resource));
-
             // Convertir le nom de la ressource (pluriel) en nom de classe (singulier)
             // 'adherents' -> 'Adherents', 'activites' -> 'Activites', etc.
             $modelClassName = ucfirst($resource);
@@ -136,6 +133,7 @@ class ApiController
 
             $id = $data[$idField];
 
+
             // Vérifier que l'enregistrement existe
             if (!$model->getById($id)) {
                 $this->sendJsonError('Cet enregistrement n\'existe pas ou a été supprimé', 404);
@@ -177,8 +175,8 @@ class ApiController
 
             $id = $data[$idField];
 
-            // Cas spécial pour Participe (clé composée)
-            if ($modelName === 'Participe') {
+            // Cas spécial pour Participants (clé composée)
+            if ($modelName === 'Participants') {
                 if (!isset($data['numSeance'])) {
                     $this->sendJsonError('numSeance manquant pour la suppression d\'un participant', 400);
                     return;
@@ -381,18 +379,4 @@ class ApiController
         return $idFields[$modelClassName] ?? 'id';
     }
 
-    /**
-     * Normalise les identifiants dans les données reçues
-     * Accepte les formats de la DB (numAdherent, numSeance, etc.)
-     *
-     * @param array $data Les données reçues
-     * @param string $modelClassName Le nom de la classe du modèle (ex: 'Adherents')
-     * @return array Les données normalisées
-     */
-    private function normalizeIdentifiers($data, $modelClassName)
-    {
-        // Aucune conversion nécessaire, on accepte directement les noms de la DB
-        // Les vues HTML et JS envoient déjà numAdherent, numSeance, numActivite
-        return $data;
-    }
 }

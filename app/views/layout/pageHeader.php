@@ -14,7 +14,7 @@
               ?>
               <option value="<?= $optionId ?>"
                 <?= ($filtreActif == $optionId) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($option['nomDisplay'] ?? $option['prenom'] . ' ' . $option['nom']) ?>
+                <?= htmlspecialchars($option['nomDisplay'] ?? $option['prenom'] . ' ' . strtoupper($option['nom'])) ?>
               </option>
             <?php endforeach; ?>
           </select>
@@ -23,6 +23,8 @@
       <button type="button"
         class="cta cta-outline-secondary"
         data-action="add"
+        data-num-activite="<?= htmlspecialchars($filtreActif ?? $activite['numActivite'] ?? '') ?>"
+        data-nom-activite="<?= htmlspecialchars($activite['nomActivite'] ?? '') ?>"
         data-type="<?=  $searchConfig['button-type'] ?? $searchConfig['data-type'] ?>"
         aria-label="Ajouter <?= $searchConfig['add'] ?>">
         Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i>
