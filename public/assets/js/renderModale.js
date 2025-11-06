@@ -12,6 +12,7 @@ function closeModale() {
     overlay.classList.remove('show-modale', 'error', 'success', 'danger');
     body.classList.remove('no-scroll');
     overlay.innerHTML = '';
+    location.reload();
 }
 
 /**
@@ -28,6 +29,8 @@ function closeModaleDelayed(delay = 3000) {
     closeModaleTimeout = setTimeout(() => {
         closeModale();
         closeModaleTimeout = null;
+        // TODO: penser à vérifier si je veux garder le reload ou non... 
+        location.reload();
     }, delay);
 }
 
@@ -177,11 +180,11 @@ function renderSeanceModale(action = 'Ajouter', data = {}) {
  * @param {array} adherents - Liste des adhérents disponibles
  * @param {object} context - Contexte avec seanceId
  */
-function renderSelectAdherentModale(adherents = [], context = {}) {
+async function renderSelectAdherentModale(adherents = [], context = {}) {
     const titre = 'Ajouter un adhérent à la séance';
-
+    adherents = await getAdherentsList('/adherents/list') 
     const optionsHTML = adherents.map(adherent =>
-        `<option value="${adherent.numAdherent}">${adherent.nom} ${adherent.prenom}</option>`
+        `<option value="${adherent.numAdherent}">${adherent.nom.toUpperCase()} ${adherent.prenom}</option>`
     ).join('');
 
     const selectModale = /* html */ `<div id="modale" role="dialog" aria-modal="true" aria-labelledby="modal-title">

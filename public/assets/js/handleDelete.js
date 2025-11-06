@@ -26,9 +26,7 @@ async function handleDelete(endpoint, pendingData) {
           renderMessageModale(MSG.adherentDeleted);
           overlay.classList.add('success');
           closeModaleDelayed(4000);
-          //TODO: redirection, quick fix pour recharger liste à vérifier pour les autres.
           setTimeout(() => {
-            window.location.href = '/adherents';
           }, 3500)
           break;
         case '/activites/delete':

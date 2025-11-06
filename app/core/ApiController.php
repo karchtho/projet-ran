@@ -62,7 +62,9 @@ class ApiController
                 case 'delete':
                     $this->handleDelete($model, $data);
                     break;
-
+                case 'list':
+                    $this->handleList($model);
+                    break;
                 default:
                     $this->sendJsonError("Action '{$action}' non reconnue", 400);
                     break;
@@ -199,6 +201,15 @@ class ApiController
         }
     }
 
+    private function handleList($model) {
+        try {
+            $data = $model->getAll();
+
+            $this->sendJsonSuccess($data, 'Liste récupérée');
+        } catch (Exception $e) {
+            $this->sendJsonError('Erreur : ' . $e->getMessage(), 500);
+        }
+    }
 
     private function validateData($data, $modelClassName)
     {

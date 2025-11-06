@@ -32,7 +32,7 @@
                 data-num-activite="<?= htmlspecialchars($activite['numActivite'])  ?>"
                 data-nom-activite="<?= htmlspecialchars($activite['nomActivite']) ?>"
                 data-cout-unitaire="<?= htmlspecialchars($activite['coutUnitaire'])  ?>"
-                data-prix-unitaire="<?= htmlspecialchars($activite['prixUnitaire'] ) ?>"
+                data-prix-unitaire="<?= htmlspecialchars($activite['prixUnitaire']) ?>"
                 data-photo="<?= htmlspecialchars($activite['photo']) ?>"
                 data-icone="<?= htmlspecialchars($activite['icone']) ?>"
                 aria-label="Modifier l'activité">
@@ -42,8 +42,8 @@
                 class="cta cta-danger"
                 data-action="delete"
                 data-type="activite"
-                data-num-activite="<?= htmlspecialchars($activite['numActivite'] ) ?>"
-                data-nomActivite="<?= htmlspecialchars($activite['nomDisplay']) ?>"
+                data-num-activite="<?= htmlspecialchars($activite['numActivite']) ?>"
+                data-nom-activite="<?= htmlspecialchars($activite['nomDisplay']) ?>"
                 aria-label="Supprimer l'activité">
                 Supprimer
               </button>
@@ -80,7 +80,7 @@
                       data-type="seance"
                       data-num-seance="<?= htmlspecialchars($seance['numSeance'])  ?>"
                       data-dateDebut="<?= htmlspecialchars($seance['dateDebut']) ?>"
-                      data-num-activite="<?= htmlspecialchars($activite['numActivite'] )?>"
+                      data-num-activite="<?= htmlspecialchars($activite['numActivite']) ?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
                     </button>
@@ -91,13 +91,12 @@
                   <hr>
                   <h3>Liste des participants</h3>
                   <hr>
-                  
+
                   <?php if (!empty($seance['listeParticipants'])): ?>
                     <ul>
                       <?php foreach ($seance['listeParticipants'] as $participant): ?>
                         <li>
-                          <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
-
+                          <p><?= htmlspecialchars(strtoupper(strtoupper($participant['nom'])) . ' ' . ucfirst($participant['prenom'])) ?></p>
                           <div class="utils">
                             <div class="rating rating-empty">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
@@ -111,32 +110,34 @@
                               data-type="participant"
                               data-num-adherent="<?= htmlspecialchars($participant['numAdherent'])  ?>"
                               data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>"
-                              data-num-seance="<?= htmlspecialchars($seance['numSeance'] )?>"
+                              data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                               aria-label="Retirer le participant">
                               <i class="fa-solid fa-trash"></i>
                             </button>
                           </div>
                         </li>
                       <?php endforeach; ?>
-                      <div class="cta-group">
-                        <button type="button"
-                          class="cta cta-primary"
-                          data-action="add"
-                          data-type="participant"
-                          data-num-seance="<?= htmlspecialchars($seance['numSeance'] ) ?>">
-                          Ajouter un adhérent <i class="fa-solid fa-plus"></i>
-                        </button>
-                      </div>
                     </ul>
+                    <div class="cta-group">
+                      <button type="button"
+                        class="cta cta-primary"
+                        data-action="add"
+                        data-type="participant"
+                        data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>">
+                        Ajouter un adhérent <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
                   <?php else: ?>
                     <p>Aucun participant à cette séance</p>
-                    <button type="button"
-                          class="cta cta-primary"
-                          data-action="add"
-                          data-type="participant"
-                          data-num-seance="<?= htmlspecialchars($seance['numSeance'] ) ?>">
-                          Ajouter un adhérent <i class="fa-solid fa-plus"></i>
-                        </button>
+                    <div class="cta-group">
+                      <button type="button"
+                        class="cta cta-primary"
+                        data-action="add"
+                        data-type="participant"
+                        data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>">
+                        Ajouter un adhérent <i class="fa-solid fa-plus"></i>
+                      </button>
+                    </div>
                   <?php endif; ?>
                 </div>
               </details>
@@ -145,6 +146,7 @@
           <?php else: ?>
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
+
         </div>
 
         <!-- Séances passéee -->
@@ -163,9 +165,9 @@
                     </p>
                   </div>
                   <div class="right">
-                    <p class="caption"><?= htmlspecialchars($seance['nbParticipants'] )?> pax</p>
+                    <p class="caption"><?= htmlspecialchars($seance['nbParticipants']) ?> pax</p>
                     <p>
-                      <?= htmlspecialchars($seance['moyenne_notes'])  ?>
+                      <?= htmlspecialchars($seance['moyenne_notes'] ?? ' ')  ?>
                       <i class="fa-solid fa-star"></i>
                     </p>
                     <button type="button"
@@ -173,7 +175,7 @@
                       data-action="delete"
                       data-type="seance"
                       data-num-seance="<?= htmlspecialchars($seance['numSeance'])  ?>"
-                      data-dateDebut="<?=  htmlspecialchars($seance['dateDebut'] )?>"
+                      data-dateDebut="<?= htmlspecialchars($seance['dateDebut']) ?>"
                       data-num-activite="<?= htmlspecialchars($activite['numActivite']) ?>"
                       aria-label="Supprimer la séance">
                       <i class="fa-solid fa-trash"></i>
@@ -189,7 +191,7 @@
                     <ul>
                       <?php foreach ($seance['listeParticipants'] as $participant): ?>
                         <li>
-                          <p><?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?></p>
+                          <p><?= htmlspecialchars(strtoupper($participant['nom']) . ' ' . $participant['prenom']) ?></p>
                           <?php if ($participant['noteAppreciation'] !== null): ?>
                             <div class="rating rating-interactive"
 
@@ -214,7 +216,7 @@
                           <?php else: ?>
                             <div class="rating rating-interactive rating-empty"
                               data-rating="0"
-                              data-num-adherent="<?= htmlspecialchars($participant['numAdherent'] )?>"
+                              data-num-adherent="<?= htmlspecialchars($participant['numAdherent']) ?>"
                               data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>"
                               data-participant-nom="<?= htmlspecialchars($participant['nom'] . ' ' . $participant['prenom']) ?>">
                               <?php for ($i = 1; $i <= 5; $i++): ?>
@@ -248,4 +250,33 @@
         </div>
       </div>
 
+      <div>
+  <canvas id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('myChart');
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+      datasets: [{
+        label: '# of Votes',
+        data: [12, 19, 3, 5, 2, 3],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+ 
 </main>

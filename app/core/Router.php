@@ -112,6 +112,13 @@ class Router
             }
         }
 
+        if (
+            $_SERVER['REQUEST_METHOD'] === "GET"
+            && count($segments) >= 2
+            && $segments[1] === 'list')
+            {
+                return ['ApiController', 'handleRequest', [$segments]];
+        }
 
         // Gestion des routes avec paramètres (ex: /activites/show/1)
         if (count($segments) >= 3) {
@@ -138,7 +145,6 @@ class Router
 
             // Instanciation du contrôleur (peut échouer si le constructeur plante)
             $controller = new $controllerName();
-        
         } catch (Exception $e) {
 
             // Erreur lors de l'instanciation du contrôleur

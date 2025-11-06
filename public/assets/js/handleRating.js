@@ -17,10 +17,6 @@ async function handleRating(endpoint, pendingData) {
       overlay.classList.add('success');
       closeModaleDelayed(3000);
 
-      // Optionnel: recharger la page pour voir la note mise à jour
-      setTimeout(() => {
-        location.reload();
-      }, 2500);
     } else {
       // Gérer les erreurs
       const httpStatus = response.status;

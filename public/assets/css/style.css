@@ -513,6 +513,7 @@ footer {
   text-align: center;
   background-color: var(--color-tertiary);
   padding: 1.8rem 0;
+  margin-top: 2.4rem;
 }
 
 /* Standard form rules */
@@ -697,6 +698,13 @@ footer {
   padding-bottom: 1.2rem;
 }
 
+.seance-body .cta-group  {
+  justify-content: flex-end;
+  margin: 1.2rem 3.2rem 1.2rem 0;
+  margin-right: 3.2rem;
+
+}
+
 .card-seance[open] .seance-body {
   opacity: 1;
   animation: all 3s ease;
@@ -718,6 +726,7 @@ footer {
   display: flex;
   justify-content: space-between;
   margin-bottom: 1.2rem;
+  align-items: center;
 }
 
 .card-seance li .utils {

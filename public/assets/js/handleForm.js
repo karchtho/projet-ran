@@ -184,17 +184,26 @@ function addRealTimeValidation(form) {
 function buildPayload(form) {
   const payload = {};
   const inputs = form.querySelectorAll('input');
+  const select = form.querySelector('select');
 
-  inputs.forEach(input => {
-    const { name, value } = input;
+  if (select) {
+    const {name, value} = select
+    payload[name] = value
+  }
 
-    if (name && name != 'submit') {
-      payload[name] = value || null;
-    }
-  });
+  if (inputs) {
+    inputs.forEach(input => {
+      const { name, value } = input;
 
-  return payload;
+      if (name && name != 'submit') {
+        payload[name] = value || null;
+      }
+    });
+
+    return payload;
+  } 
 }
+
 
 // Fonction pour détecter le type de formulaire et retourner l'endpoint
 function getFormEndpoint(form) {
@@ -256,7 +265,6 @@ async function submitForm(endpoint = null, form) {
           closeModaleDelayed(4000);
           // Rediriger vers le login après 4 secondes
           setTimeout(() => {
-            window.location.href = '/login';
           }, 4000);
           break;
 

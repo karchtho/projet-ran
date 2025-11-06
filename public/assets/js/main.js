@@ -118,7 +118,7 @@ body.addEventListener('click', (e) => {
             overlay.classList.add('show-modale');
             body.classList.add('no-scroll');
             // TODO: Charger la liste des adhérents et passer le numSeance
-            renderSelectAdherentModale(adherents, { numSeance: button.dataset.numSeance });
+            renderSelectAdherentModale(adherents = [], { numSeance: button.dataset.numSeance });
             console.log('TODO: Ajouter un participant à la séance', button.dataset.numSeance);
             break;
         case "delete-participant":
