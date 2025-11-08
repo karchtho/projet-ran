@@ -97,16 +97,33 @@ class ApiController
             // Appeler la méthode create du modèle
             $newId = $model->create($data);
 
+
+            // Message personnalisé selon le type
+            $modelClass = get_class($model);
+            $messages = [
+                'Participants' => 'Adhérent(e) ajouté(e) à la séance avec succès',
+                'Adherents' => 'Adhérent(e) créé(e) avec succès',
+                'Activites' => 'Activité créée avec succès',
+                'Seances' => 'Séance créée avec succès',
+            ];
+
+            $message = $messages[$modelClass] ?? 'Enregistrement créé avec succès';
+
             // Retourner succès avec l'ID du nouvel enregistrement
             $this->sendJsonSuccess(
-                [
-                    'id' => $newId,
-                    'message' => 'Enregistrement créé avec succès'
-                ],
-                'Création réussie'
+                ['id' => $newId, 'message' => $message], $message
             );
+            
         } catch (Exception $e) {
-            $this->sendJsonError('Erreur lors de la création : ' . $e->getMessage(), 500);
+            if (strpos($e->getMessage(), 1062 !== false)) {
+                if (get_class($model) === 'Participants') {
+                    $this->sendJsonError('Cet adhérent est déjà inscrit à cette séance', 500);
+                } else {
+                    $this->sendJsonError('Cette donnée existe déjà', 409);
+                }
+            } else {
+                $this->sendJsonError('Erreur lors de la création : ' . $e->getMessage(), 500);
+            }
         }
     }
     /**
@@ -201,7 +218,8 @@ class ApiController
         }
     }
 
-    private function handleList($model) {
+    private function handleList($model)
+    {
         try {
             $data = $model->getAll();
 
@@ -389,5 +407,4 @@ class ApiController
 
         return $idFields[$modelClassName] ?? 'id';
     }
-
 }

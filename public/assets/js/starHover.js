@@ -5,9 +5,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const stars = rating.querySelectorAll(".star");
 
     // Gestion du survol
-    stars.forEach((star, index) => {
+    stars.forEach((star, index, array) => { // J'aurai appris ici foEach peut renvoier l'élément courant, son index, et la tableau entier.
       star.addEventListener("mouseenter", () => {
         highlightStars(stars, index);
+        // console.log(index);
+        // console.log(array);
+
       })
     })
 
@@ -27,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 function highlightStars(stars, maxIndex) {
   stars.forEach((star, index) => {
+    // console.log(index + ' ' + maxIndex);
     if (index <= maxIndex) {
       star.classList.add('hover-highlight');
       star.classList.remove('fa-regular');
