@@ -20,7 +20,7 @@
             <div class="activite-group">
               <img src="/assets/img/icons/agenda.svg" alt="">
               <p>Prochaine séance : <br> <?php if (!empty($activite['prochaine_seance_date'])): ?>
-                  <?= htmlspecialchars(date('d/m/Y H:i', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure']))) ?>
+                  <?= htmlspecialchars(date('d/m/y - H\hi', strtotime($activite['prochaine_seance_date'] .  $activite['prochaine_seance_heure']))) ?>
                 <?php endif; ?></p>
             </div>
             <div class="cta-group">
@@ -64,8 +64,7 @@
                   <div class="left">
                     <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                     <p>
-                      <?= htmlspecialchars(date('d/m/Y', strtotime($seance['dateDebut'])))  ?> -
-                      <?= htmlspecialchars($seance['heureDebut']) ?>
+                      <?= htmlspecialchars(string: date('d/m/y - H\hi', strtotime($seance['dateDebut'] . $seance['heureDebut'])))  ?>
                     </p>
                   </div>
                   <div class="right">
@@ -160,8 +159,7 @@
                   <div class="left">
                     <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
                     <p>
-                      <?= htmlspecialchars(date('d/m/Y', strtotime($seance['dateDebut']))) ?> -
-                      <?= htmlspecialchars($seance['heureDebut']) ?>
+                      <?= htmlspecialchars(date('d/m/Y - H\hi', strtotime($seance['dateDebut'] . $seance['heureDebut']))) ?>
                     </p>
                   </div>
                   <div class="right">

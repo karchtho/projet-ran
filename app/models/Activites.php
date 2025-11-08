@@ -129,4 +129,28 @@ class Activites
             'icone' => $data['icone']
         ];
     }
+
+    /**
+     * Compte le nombre d'adhérents distincts ayant participé par activité (30 derniers jours)
+     * @return array
+     */
+    public function getRecentActiveByAdherents()
+    {
+        $sql = "SELECT a.nomActivite,
+                    COUNT(p.numAdherent) as nbAdherents
+                FROM Activites a
+                INNER JOIN Seances s
+                    ON a.numActivite = s.numActivite
+                LEFT JOIN Participe p
+                    ON s.numSeance = p.numSeance
+                WHERE s.dateDebut >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
+                    AND s.dateDebut <= CURRENT_DATE()
+                GROUP BY a.nomActivite
+                ORDER BY a.nomActivite  LIMIT 5;";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return $this->db->fetchAll($stmt);
+    }
 }

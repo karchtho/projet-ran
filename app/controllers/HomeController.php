@@ -13,6 +13,7 @@ class HomeController extends BaseController {
         $user = $this->getUser();
         $dashboardData = $this->getDashboardData();
 
+
         $viewData = [
             'pageTitle' => 'Tableau de bord - Loisirs&Co',
             'currentPage' => 'home',
@@ -20,6 +21,8 @@ class HomeController extends BaseController {
             'h1' => 'Tableau de bord',
             'isAuthenticated' => Auth::isAuthenticated(),
             'user' => $user,
+
+            // Dashboard data
             'dashboardData' => $dashboardData
         ];
         
@@ -34,16 +37,27 @@ class HomeController extends BaseController {
     
     // Récupération des données pour alimenter le dashboard
     private function getDashboardData() {
-        // Pour l'instant, données statiques pour tester la structure
-        // Plus tard, tu appelleras tes modèles pour récupérer les vraies données
+
+        $activitesModel = new Activites();
+        $adherentsModel = new Adherents();
+        $seancesModel = new Seances();
+        $participantsModel = new Participants();
+
         return [
             
             // 'userName' => $_SESSION['user_name'] ?? 'Utilisateur',
             // 'userRole' => $_SESSION['user_role'] ?? 'Non défini',
             // 'userPhoto' => '/assets/img/photos/admin.webp',
-            'activitesCount' => 12, // Sera récupéré du modèle Activite
-            'adherentsCount' => 125, // Sera récupéré du modèle Adherent
-            'prochaines_seances' => [] // Sera récupéré du modèle Seance
+
+            // Grapiques rangées 1
+            'recentRatings' => $participantsModel->getRecentRatings(),
+            'recentActiviteByAdherents' => $activitesModel->getRecentActiveByAdherents(),
+
+            // Graohiques rangées 2
+            'activitesByDay' => $seancesModel->getActivitiesByDayOfWeek(),
+            'participationsByAge' => $adherentsModel->getParticipationByAgeRange(),
+            'prochainesSeances' => $seancesModel->getUpcomingSeances(6)
+            // 'attendanceRate' => $this-> $seancesModel->getAttendanceRate(),
         ];
     }
 

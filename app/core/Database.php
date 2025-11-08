@@ -26,7 +26,7 @@ class Database
         return $this->pdo->query($sql);
     }
 
-    public function prepare($sql)
+    public function prepare($sql): PDOStatement|false
     {
         return $this->pdo->prepare($sql);
     }

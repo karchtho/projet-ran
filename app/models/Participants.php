@@ -148,6 +148,39 @@ class Participants
         return $stmt->rowCount() > 0;
     }
 
+
+
+/**
+ * Récupère les notes récentes (30 derniers jours)
+ * @return array
+ */
+public function getRecentRatings() 
+{
+    $sql = "SELECT valeur_note as noteAppreciation,
+    COALESCE(COUNT(p.noteAppreciation), 0) as nombre
+        FROM (
+            SELECT 1 as valeur_note UNION ALL
+            SELECT 2 UNION ALL
+            SELECT 3 UNION ALL
+            SELECT 4 UNION ALL
+            SELECT 5
+                    ) as toutes_les_notes
+        LEFT JOIN Participe p
+            ON p.noteAppreciation = toutes_les_notes.valeur_note
+        LEFT JOIN Seances s
+            ON p.numSeance = s.numSeance
+            AND s.dateDebut >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
+            AND s.dateDebut <= CURRENT_DATE()
+        GROUP BY valeur_note
+        ORDER BY valeur_note DESC;";
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute();
+
+    return $this->db->fetchAll($stmt);
+}
+
+
     private function formatData($data)
     {
         return [

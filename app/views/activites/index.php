@@ -21,7 +21,7 @@
                 <div class="activite-group">
                   <img src="/assets/img/icons/agenda.svg" alt="">
                   <p>Prochaine séance : <br> <?php if (!empty($activite['prochaine_seance_date'])): ?>
-                      <?= date('d/m/Y H:i', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure'])) ?>
+                      <?= date('d/m/y H\hi', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure'])) ?>
                     <?php endif; ?></p>
                 </div>
                 <div class="cta-group">

@@ -112,10 +112,6 @@ button {
   cursor: pointer;
 }
 
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
 
 ::selection {
   background-color: var(--color-primary);
@@ -371,7 +367,7 @@ label {
   z-index: 3;
 }
 
-#modale p{
+#modale p {
   text-align: center;
 }
 
@@ -418,7 +414,7 @@ label {
   justify-content: flex-end;
 }
 
-.error #modale  {
+.error #modale {
   border-color: var(--color-danger);
 }
 
@@ -426,7 +422,7 @@ label {
   background-color: var(--color-danger);
 }
 
-.danger #modale  {
+.danger #modale {
   border-color: var(--color-warning);
 }
 
@@ -435,24 +431,26 @@ label {
 
 }
 
-.success #modale  {
+.success #modale {
   border-color: var(--color-succes);
 }
 
-.success #modale .modale-header  {
+.success #modale .modale-header {
   background-color: var(--color-succes);
 }
 
 /* Gestion d'erreurs fomulaires */
 /* Inputs en erreur */
 .input-error {
-  border-color: var(--color-danger); /* Rouge */
+  border-color: var(--color-danger);
+  /* Rouge */
   border-width: 2px;
 }
 
 /* Inputs valides */
 .input-valid {
-  border-color: var(--color-succes); /* Vert */
+  border-color: var(--color-succes);
+  /* Vert */
   border-width: 2px;
 }
 
@@ -590,6 +588,64 @@ footer {
   align-items: center;
 }
 
+#dashboard h2 {
+  margin-bottom: 3.2rem;
+}
+
+#dashboard .container>div {
+  margin-bottom: 3.2rem;
+}
+
+#dashboard .card {
+  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+}
+
+#dashboard .card-header {
+  box-shadow: var(--shadow-card);
+  padding: 1.8rem 1.2rem;
+  border-radius: 10px 10px 0 0;
+  background-color: var(--color-primary);
+  color: white;
+}
+
+#dashboard .card-body {
+  padding: 1.2rem;
+}
+
+#dashboard span {
+  color: inherit;
+}
+
+#dashboard table {
+  border-collapse: separate;
+  border-spacing: 0 1.2rem;
+  width: 100%;
+}
+
+#dashboard tr {
+  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  font-size: var(--size-body);
+}
+
+#dashboard td {
+  padding: 1.2rem 0;
+}
+
+#dashboard td:first-child {
+  padding-left: 0.6rem;
+}
+
+#dashboard td:nth-child(2) {
+  padding-right: 2.4rem;
+}
+
+#dashboard td:last-child {
+  padding-right: 0.6rem;
+}
+
+
 .activite-card {
   box-shadow: var(--shadow-card);
   transition: ease-in-out 0.3s;
@@ -698,7 +754,7 @@ footer {
   padding-bottom: 1.2rem;
 }
 
-.seance-body .cta-group  {
+.seance-body .cta-group {
   justify-content: flex-end;
   margin: 1.2rem 3.2rem 1.2rem 0;
   margin-right: 3.2rem;
@@ -776,7 +832,8 @@ footer {
 }
 
 .rating-interactive .star.hover-highlight.fa-regular {
-  font-weight: 900; /* Simule le fa-solid */
+  font-weight: 900;
+  /* Simule le fa-solid */
 }
 
 /* Adhérents */
@@ -903,6 +960,14 @@ footer {
     margin-bottom: 0rem;
   }
 
+ #activite-details-page .activites-list {
+    position: relative;
+
+  }
+  #activite-details-page .activite-card {
+    position: sticky;
+    top: 4.8rem;
+  }
 
   .activite-card-body {
     position: relative;
@@ -942,35 +1007,7 @@ footer {
     background-size: cover;
     background-position: center;
   }
-  .activite-card-body.escalade {
-    /* background-image: url(https://upload.wikimedia.org/wikipedia/commons/5/50/Rock_Climbing_in_Iran.jpg); */
-    background-position: center;
 
-  }
-
-  .activite-card-body.raquette {
-    /* background-image: url(../img/photos/activites/raquette-bg.avif); */
-    background-position: center;
-
-  }
-
-  .activite-card-body.cirque {
-    /* background-image: url(../img/photos/activites/cirque-bg.jpg); */
-    background-position: center;
-
-  }
-
-  .activite-card-body.rock-acrobatique {
-    /* background-image: url(../img/photos/activites/rock-bg.jpg); */
-    background-position: center;
-
-  }
-
-  .activite-card-body.tricot {
-    /* background-image: url(../img/photos/activites/tricot-bg.jpg); */
-    background-position: center;
-
-  }
 
   #activites-page .activite-card-body .cta-secondary,
   #activite-details-page .activite-card-body .cta-secondary {

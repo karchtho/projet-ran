@@ -145,6 +145,56 @@ class Seances
         $stmt->execute();
         return $stmt->rowCount() > 0;
     }
+
+    /**
+     * Récupère le nombre d'activités par jour de la semaine
+     * @return array ['lundi' => 5, 'mardi' => 3, ...]
+     */
+    public function getActivitiesByDayOfWeek()
+    {
+        $sql = "SELECT DATE_FORMAT(dateDebut, '%W') as dayOfWeek, 
+                COUNT(dateDebut) as nbActiviteByDay 
+                    FROM Seances
+                    GROUP by dayOfWeek
+                    ORDER BY DAYOFWEEK(dateDebut);";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return $this->db->fetchAll($stmt);
+    }
+
+
+    /**
+     * Récupère les prochaines séances pour le dashboard
+     * @param int $limit
+     * @return array
+     */
+    public function getUpcomingSeances($limit = 5)
+    {
+        $sql =  "SELECT nomActivite, icone, dateDebut, heureDebut
+                    FROM Activites a
+                        INNER JOIN Seances s
+                        ON a.numActivite = s.numActivite
+                    WHERE s.dateDebut >= CURDATE()
+                    ORDER BY s.dateDebut ASC, s.heureDebut ASC
+                    LIMIT $limit";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+
+        return $this->db->fetchAll($stmt);
+
+        }
+
+    /**
+     * Récupère le taux de présence global
+     * @return array
+     */
+    // public function getAttendanceRate() {
+
+    // }
+
     private function formatData($data)
     {
         return [
