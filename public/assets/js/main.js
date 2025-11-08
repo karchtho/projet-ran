@@ -134,16 +134,18 @@ body.addEventListener('click', (e) => {
 
         //Noter la séance (par participant)
         case "rate-seance":
-            overlay.classList.add('show-modale', 'warning');
+            overlay.classList.add('show-modale', 'success');
             body.classList.add('no-scroll');
-            renderWarningModale(`Mettre une note de ${button.dataset.rating}/5 ?`);
-            // Stocker les données de participation pour l'update
-            overlay.dataset.pendingAction = JSON.stringify({
+            renderMessageModale(`Note de ${button.dataset.rating}/5 enregistrée !`);
+
+            const endpoint = '/participants/update';
+            const ratingData = {
                 action: 'rate-seance',
                 numAdherent: button.dataset.numAdherent,
                 numSeance: button.dataset.numSeance,
                 noteAppreciation: button.dataset.rating
-            });
+            };
+            handleRating(endpoint, ratingData);
             break;
         default:
             break;
@@ -158,6 +160,7 @@ body.addEventListener('click', (e) => {
         case "confirm":
             // Récupérer les données de l'action en attente (stockées en JSON)
             const pendingData = overlay.dataset.pendingAction ? JSON.parse(overlay.dataset.pendingAction) : null;
+            console.log(pendingData);
 
             if (!pendingData) {
                 closeModale();
@@ -188,15 +191,9 @@ body.addEventListener('click', (e) => {
             } else {
                 // Actions sans double confirmation (delete-participant, rate-seance, etc.)
                 // console.log(`Action confirmée: ${action}`);
-                if (action === 'rate-seance') {
-                    const endpoint = '/participants/update';
-                    handleRating(endpoint, pendingData);
-                } else {
-                    const endpoint = getDeleteEndpoint(action);
-                    // console.log(pendingData);
-                    handleDelete(endpoint, pendingData)
-
-                }
+                const endpoint = getDeleteEndpoint(action);
+                // console.log(pendingData);
+                handleDelete(endpoint, pendingData)
                 resetPendingAction();
             }
             break;

@@ -643,6 +643,7 @@ footer {
 
 #dashboard td:last-child {
   padding-right: 0.6rem;
+  text-align: right;
 }
 
 
@@ -710,9 +711,19 @@ footer {
   gap: 1.2rem;
 }
 
+.card-seances-header {
+  display: flex;
+  align-items: center;
+  gap: 3.4rem;
+}
+
+/* .card-seances-header h2 {
+  margin-bottom: 0;
+}
+
 .cards-seances h2 {
   margin-bottom: 1.2rem;
-}
+} */
 
 .card-seance {
   background-color: var(--color-tertiary);
@@ -770,12 +781,17 @@ footer {
   overflow: hidden;
 }
 
-.card-seance[open] .arrow {
+.arrow {
+  transition: transform 0.3s ease;
+  transform: rotate(-90deg);
+}
+
+.cards-seances[open] > summary .arrow {
   transform: rotate(0deg);
 }
 
-.arrow {
-  transition: transform 0.3s ease;
+.card-seance[open] > summary .arrow {
+  transform: rotate(0deg);
 }
 
 .card-seance li {
@@ -960,14 +976,11 @@ footer {
     margin-bottom: 0rem;
   }
 
- #activite-details-page .activites-list {
+  #activite-details-page .activites-list {
     position: relative;
 
   }
-  #activite-details-page .activite-card {
-    position: sticky;
-    top: 4.8rem;
-  }
+
 
   .activite-card-body {
     position: relative;
@@ -1023,6 +1036,8 @@ footer {
   }
 
   #activite-details-page .activite-card {
+    position: sticky;
+    top: 4.8rem;
     height: 400px;
   }
 

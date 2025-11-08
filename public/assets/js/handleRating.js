@@ -1,19 +1,19 @@
-async function handleRating(endpoint, pendingData) {
+async function handleRating(endpoint, data = {}) {
   let response;
   try {
-    console.log('Rating data:', pendingData);
+    console.log('Rating data:', data);
     response = await fetch(endpoint, {
       method: "POST",
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(pendingData)
+      body: JSON.stringify(data)
     })
 
     const result = await response.json();
     console.log('Rating result : ', result);
     if (response.ok) {
-      renderMessageModale('Note enregistrée avec succès !');
+      renderMessageModale(`Note de ${data.noteAppreciation} / 5 enregistrée !`);
       overlay.classList.add('success');
       closeModaleDelayed(3000);
 

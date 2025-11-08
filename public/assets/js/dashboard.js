@@ -1,11 +1,16 @@
 // Stocker les instances des graphiques
 let chartInstances = {};
 
+function capitalize(str) {
+  if (!str) return '';
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+}
+
 function renderDashboard() {
   const { recentRatings,
     recentActiviteByAdherents,
     activitesByDay,
-    participationsByAge } = dashboardData;
+    participationsByAge} = dashboardData;
 
   // Détruire les anciens graphiques avant d'en créer de nouveaux
   Object.values(chartInstances).forEach(chart => {
@@ -30,6 +35,8 @@ function renderDashboard() {
         }]
       },
       options: {
+              responsive: true,
+        aspectRatio: 1.4,
         indexAxis: 'y',
         scales: {
           x: {
@@ -43,7 +50,7 @@ function renderDashboard() {
   // Adhérents par activités 30 derniers jours.
   const ctxadherentsByRecentSeanceAndActivite = document.getElementById('chartRecentActiviteByAdherents');
 
-  const nomActivite = recentActiviteByAdherents.map(e => e.nomActivite)
+  const nomActivite = recentActiviteByAdherents.map(e => capitalize(e.nomActivite))
   const participations = recentActiviteByAdherents.map(e => e.nbAdherents)
   chartInstances.activitesByAdherents = new Chart(ctxadherentsByRecentSeanceAndActivite, {
       type: 'bar',
@@ -58,6 +65,8 @@ function renderDashboard() {
         }]
       },
       options: {
+        responsive: true,
+        aspectRatio: 1.4,
         indexAxis: 'x',
         scales: {
           x: {
@@ -69,7 +78,7 @@ function renderDashboard() {
 
   // Nombre d'activitées par jour de la semaine
   const ctxNumberAcivitesByDay = document.getElementById('chartNumberActivitesbyDay');
-  const jour = activitesByDay.map(e => e.dayOfWeek)
+  const jour = activitesByDay.map(e => capitalize(e.dayOfWeek))
   const nbActivites = activitesByDay.map(e => e.nbActiviteByDay)
   chartInstances.activitesByDay = new Chart(ctxNumberAcivitesByDay, {
       type: 'line',
@@ -79,15 +88,20 @@ function renderDashboard() {
           label: 'Nombre d\'activité',
           data: nbActivites,
           borderWidth: 1,
-          backgroundColor: '#E77000',
-          borderColor: '#E77000',
+          backgroundColor: '#2C3E50',
+          borderColor: '#2C3E50',
           tension: 0.15
         }]
       },
       options: {
+        responsive: true,
+        aspectRatio: 0.9,
         indexAxis: 'x',
         scales: {
           x: {
+            beginAtZero: true
+          },
+          y: {
             beginAtZero: true
           }
         }

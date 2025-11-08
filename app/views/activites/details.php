@@ -51,13 +51,17 @@
           </div>
         </div>
       </div>
+
       <!-- Div pour boostrap -->
       <div class="col-12 col-lg-6">
         <!-- Séances à venir -->
-        <div class="cards-seances">
-          <h2>Séances à venir</h2>
-          <?php if (!empty($seancesAVenir)): ?>
 
+        <details class="cards-seances">
+          <summary class="card-seances-header">
+            <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
+            <h2>Séances à venir</h2>
+          </summary>
+          <?php if (!empty($seancesAVenir)): ?>
             <?php foreach ($seancesAVenir as $seance): ?>
               <details class="card-seance">
                 <summary class="seance-header">
@@ -123,7 +127,7 @@
                         data-action="add"
                         data-type="participant"
                         data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>">
-                        Ajouter un adhérent <i class="fa-solid fa-plus"></i>
+                        Ajouter un(e) adhérent(e) <i class="fa-solid fa-plus"></i>
                       </button>
                     </div>
                   <?php else: ?>
@@ -134,7 +138,7 @@
                         data-action="add"
                         data-type="participant"
                         data-num-seance="<?= htmlspecialchars($seance['numSeance']) ?>">
-                        Ajouter un adhérent <i class="fa-solid fa-plus"></i>
+                        Ajouter un(e) adhérent(e) <i class="fa-solid fa-plus"></i>
                       </button>
                     </div>
                   <?php endif; ?>
@@ -146,11 +150,14 @@
             <p>Aucune séance à venir pour le moment.</p>
           <?php endif; ?>
 
-        </div>
+        </details>
 
         <!-- Séances passéee -->
-        <div class="cards-seances">
-          <h2>Séances passées</h2>
+        <details class="cards-seances">
+                    <summary class="card-seances-header">
+            <img src="/assets/img/icons/triangle.svg" class="arrow" alt="">
+            <h2>Séances Passées</h2>
+          </summary>
           <?php if (!empty($seancesPassees)): ?>
 
             <?php foreach ($seancesPassees as $seance): ?>
@@ -245,11 +252,11 @@
             <p>Aucune séance passées pour le moment.</p>
           <?php endif; ?>
 
-        </div>
+        </details>
       </div>
 
 
 
 
- 
+
 </main>
