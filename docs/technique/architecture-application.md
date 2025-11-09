@@ -205,7 +205,7 @@ public static function isAuthenticated(): bool {
 }
 ```
 
-#### `Auth::login($userId, $userName): void`
+#### `Auth::login($userId, $username): void`
 
 Connecte un utilisateur et initialise sa session.
 
@@ -215,11 +215,11 @@ Connecte un utilisateur et initialise sa session.
 3. Enregistre l'heure de connexion et de dernière activité
 
 ```php
-public static function login($userId, $userName): void {
+public static function login($userId, $username): void {
     session_regenerate_id(true); // Sécurité anti-fixation
 
     $_SESSION['user_id'] = $userId;
-    $_SESSION['user_name'] = $userName;
+    $_SESSION['user_name'] = $username;
     $_SESSION['last_activity'] = time();
     $_SESSION['login_time'] = time();
 }
@@ -375,11 +375,11 @@ Traite la soumission du formulaire de connexion (méthode POST).
 
 **Algorithme:**
 1. Vérifie que la requête est en POST
-2. Récupère `userName` et `userPass` depuis `$_POST`
+2. Récupère `username` et `userpass` depuis `$_POST`
 3. Valide que les deux champs sont remplis
-4. Appelle `authenticateUser($userName, $userPass)` pour vérifier les identifiants
+4. Appelle `authenticateUser($username, $userpass)` pour vérifier les identifiants
 5. Si authentification réussie :
-   - Appelle `Auth::login($userId, $userName)`
+   - Appelle `Auth::login($userId, $username)`
    - Redirige vers le tableau de bord
 6. Sinon :
    - Stocke un message d'erreur dans `$_SESSION['login_error']`
@@ -455,10 +455,10 @@ private function authenticateUser($identifier, $password) {
    ↓
 5. Router → AuthController::processLogin()
    ↓
-6. Validation des champs (userName, userPass)
+6. Validation des champs (username, userpass)
    ↓
-7. authenticateUser($userName, $userPass)
-   ├─ SUCCÈS → Auth::login($userId, $userName)
+7. authenticateUser($username, $userpass)
+   ├─ SUCCÈS → Auth::login($userId, $username)
    │           Redirection vers /
    └─ ÉCHEC → $_SESSION['login_error'] = "..."
               Redirection vers /auth/login
@@ -502,7 +502,7 @@ Récupère les données à afficher sur le tableau de bord.
     'bodyId' => 'dashboard',
     'h1' => 'Tableau de bord',
     'isAuthenticated' => true,
-    'userName' => $_SESSION['user_name'],  // Ex: "Jean Dupont"
+    'username' => $_SESSION['user_name'],  // Ex: "Jean Dupont"
     'activitesCount' => 12,                 // Nombre total d'activités
     'adherentsCount' => 125,                // Nombre total d'adhérents
     'prochaines_seances' => []              // Liste des prochaines séances
@@ -537,7 +537,7 @@ Affiche la liste de toutes les activités.
     'bodyId' => 'activites',
     'h1' => 'Activités',
     'isAuthenticated' => true,
-    'userName' => $_SESSION['user_name'],
+    'username' => $_SESSION['user_name'],
     'activites' => [...],  // Liste des activités
     'searchConfig' => [
         'placeholder' => 'Toutes les activités',
@@ -571,7 +571,7 @@ Affiche les détails d'une activité spécifique avec ses séances et participan
     'bodyId' => 'activite-details',
     'h1' => 'Escalade',
     'isAuthenticated' => true,
-    'userName' => $_SESSION['user_name'],
+    'username' => $_SESSION['user_name'],
     'activite' => [...],        // Détails de l'activité
     'seancesAVenir' => [...],   // Séances futures
     'seancesPassees' => [...]   // Séances terminées
@@ -669,7 +669,7 @@ Affiche la liste de tous les adhérents.
     'bodyId' => 'adherents',
     'h1' => 'Adhérents',
     'isAuthenticated' => true,
-    'userName' => $_SESSION['user_name'],
+    'username' => $_SESSION['user_name'],
     'adherents' => [...],
     'searchConfig' => [
         'placeholder' => 'Tous les adhérents',
@@ -748,7 +748,7 @@ Retourne la liste de tous les adhérents (actuellement hardcodés).
 │      • Retourne true                                         │
 │    - showDashboard()                                         │
 │      • getDashboardData()                                    │
-│        - userName = $_SESSION['user_name']                   │
+│        - username = $_SESSION['user_name']                   │
 │        - activitesCount = 12                                 │
 │        - adherentsCount = 125                                │
 │      • loadView('home/dashboard', $data)                     │
@@ -757,7 +757,7 @@ Retourne la liste de tous les adhérents (actuellement hardcodés).
                          ▼
 ┌──────────────────────────────────────────────────────────────┐
 │ 6. BaseController::loadView('home/dashboard', $data)        │
-│    - extract($data) → $pageTitle, $userName, etc.            │
+│    - extract($data) → $pageTitle, $username, etc.            │
 │    - require layout/header.php                               │
 │      → <!DOCTYPE>, <head>, <header>, <nav>                   │
 │    - require layout/pageHeader.php                           │
@@ -946,7 +946,7 @@ $data = [
     'h1' => 'Activités',                      // <h1>
     'currentPage' => 'activites',             // Lien actif dans nav
     'isAuthenticated' => true,                // Affichage de la nav
-    'userName' => 'Jean Dupont',              // Nom utilisateur
+    'username' => 'Jean Dupont',              // Nom utilisateur
     'activites' => [...],                     // Données spécifiques
     'searchConfig' => [...]                   // Config du select
 ];
@@ -958,7 +958,7 @@ $this->loadView('activites/index', $data);
 
 ```php
 <!-- views/activites/index.php -->
-<h2>Bonjour <?= $userName ?></h2>
+<h2>Bonjour <?= $username ?></h2>
 
 <?php foreach ($activites as $activite): ?>
     <div class="card">
@@ -1215,7 +1215,7 @@ Pour une requête `GET /activites/show/1` :
 │  │   • Valide last_activity < 30 min                  │  │
 │  │   • Met à jour last_activity                       │  │
 │  │                                                     │  │
-│  │ - login($userId, $userName): void                  │  │
+│  │ - login($userId, $username): void                  │  │
 │  │   • session_regenerate_id(true)                    │  │
 │  │   • Stocke user_id, user_name                      │  │
 │  │   • Stocke last_activity, login_time               │  │
@@ -1283,7 +1283,7 @@ Auth OK             Auth FAIL
 Auth::login()            │
     ├─ session_regenerate_id(true)
     ├─ $_SESSION['user_id'] = $userId
-    ├─ $_SESSION['user_name'] = $userName
+    ├─ $_SESSION['user_name'] = $username
     ├─ $_SESSION['last_activity'] = time()
     ├─ $_SESSION['login_time'] = time()
     │

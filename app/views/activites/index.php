@@ -10,10 +10,14 @@
                 <i class="<?= htmlspecialchars($activite['icone'] ?? 'fa-solid fa-circle-question') ?>"></i>
               </div>
               <div class="activite-card-body" style="--bg-image:url(<?= htmlspecialchars($activite['photo'] ?? '/assets/img/photos/activite-placehholder.png') ?>);background-position:center;">
-                <div class="activite-group">
-                  <img src="/assets/img/icons/euro.svg" alt="">
-                  <p>Coût : <?= number_format($activite['coutUnitaire'], 2, ',') ?> €</p>
-                </div>
+
+                <?php if ($user['role'] === 'admin'): ?>
+                  <div class="activite-group">
+                    <img src="/assets/img/icons/euro.svg" alt="">
+                    <p>Coût : <?= number_format($activite['coutUnitaire'], 2, ',') ?> €</p>
+                  </div>
+                <?php endif; ?>
+
                 <div class="activite-group">
                   <img src="/assets/img/icons/euro-outline.svg" alt="">
                   <p>Prix : <?= number_format($activite['prixUnitaire'], 2, ',') ?> €</p>

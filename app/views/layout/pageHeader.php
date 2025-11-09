@@ -20,6 +20,8 @@
           </select>
         </div>
       </form>
+      
+      <?php if ($user['role'] === 'admin'):?>
       <button type="button"
         class="cta cta-outline-secondary"
         data-action="add"
@@ -30,11 +32,13 @@
         Ajouter <?= $searchConfig['add'] ?> <i class="fa-solid fa-plus"></i>
       </button>
     <?php endif; ?>
+
+    <?php endif; ?>
   </div>
   <div class="user">
     <img src="<?= $user['photo'] ?>" alt="Photo de l'utilisateur actuel">
     <div class="user-info">
-      <p><?= htmlspecialchars($user['username']) ?> </p>
+      <p><?= !empty($user['nom']) ? htmlspecialchars($user['nom'] . ' ' . $user['prenom']) : htmlspecialchars($user['username']) ?> </p>
       <p class="caption"><?= htmlspecialchars($user['role']) ?></p>
     </div>
 

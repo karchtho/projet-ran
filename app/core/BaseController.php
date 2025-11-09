@@ -52,26 +52,20 @@ class BaseController
         }
     }
 
-    /**
-     * Récupère les informations complètes de l'utilisateur connecté
-     * 
-     * @return array|null Tableau avec les infos de l'utilisateur ou null si non connecte
-     */
-    protected function getUser()
+    protected function requireRole($role)
     {
-        $user = Auth::getCurrentUser();
-
-        if (!$user) {
-            return null;
+        if (!Auth::isAuthenticated()) {
+            header('Location: /auth/login');
+            exit;
         }
-        return [
-            'id' => $user['id'],
-            'name' => $user['name'],
-            'username' => $user['name'], // Alias pour la compatibilité
-            'role' => $user['role'],   
-            'photo' => $user['photo']
-        ];
+
+        $user = Auth::getCurrentUser();
+        if ($user['role'] !== $role) {
+            header('Location: /auth/login');
+            exit;
+        }
     }
+
 
 
     /**
@@ -162,4 +156,3 @@ class BaseController
     }
 }
 // TODO: ajouter requireAuth()
-?>
