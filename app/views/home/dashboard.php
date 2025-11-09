@@ -1,6 +1,6 @@
 <main>
   <div class="container">
-    <h2>Bienvenue <?= htmlspecialchars($user['username']) ?> !</h2>
+    <h2>Bienvenue <?= htmlspecialchars($user['prenom']) ?> !</h2>
 
     <!-- Première rangée : 2 cartes statistiques -->
     <div class="row g-5 mb-5">

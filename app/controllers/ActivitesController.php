@@ -28,8 +28,6 @@ class ActivitesController extends BaseController
             exit;
         }
 
-        // Récupérer les infos d l'utilisateur connecté
-        $user = $this->getUser();
 
         // Sinon, afficher toutes les activités
         $viewData = [
@@ -55,7 +53,7 @@ class ActivitesController extends BaseController
                 'id' => 'activite',
                 'option' => 'Toutes les activités',
             ],
-            'user' => $user
+            'user' => Auth::getCurrentUser()
         ];
 
         $this->loadView('activites/index', $viewData);
@@ -136,7 +134,7 @@ class ActivitesController extends BaseController
                 'placeholder' => 'Changer d\'activité'
             ],
             //  Utilisateur loggé 
-            'user' => $this->getUser()
+            'user' => Auth::getCurrentUser()
         ];
 
         $this->loadView('activites/details', $viewData);

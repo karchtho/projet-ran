@@ -9,13 +9,7 @@ class AdherentsController extends BaseController
     public function index()
     {
         // Vérification de l'authentification
-        if (!Auth::isAuthenticated()) {
-            header('Location: /auth/login');
-            exit;
-        }
-
-        // Récupérer les infos d l'utilisateur connecté
-        $user = $this->getUser();
+        $this->requireRole('admin');
 
         // $user = $this->getUser();
         $viewData = [
@@ -41,7 +35,7 @@ class AdherentsController extends BaseController
                 /* TODO: */
                 'option' => 'Tout(e)s les adhérent(es)',
             ],
-            'user' => $user
+            'user' => Auth::getCurrentUser()
         ];
 
         $this->loadView('adherents/index', $viewData);

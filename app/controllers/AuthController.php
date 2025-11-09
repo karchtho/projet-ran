@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../models/Users.php';
 class AuthController extends BaseController
 {
 
@@ -40,8 +41,8 @@ class AuthController extends BaseController
         }
 
         // Récupération et nettoyage des données du formulaire
-        $identifier = trim($_POST['userName']);
-        $password = $_POST['userPass'] ?? '';
+        $identifier = trim($_POST['username']);
+        $password = $_POST['userpass'] ?? '';
 
         // Validation de base des données reçues
         if (empty($identifier) || empty($password)) {
@@ -54,11 +55,7 @@ class AuthController extends BaseController
 
         if ($user) {
             // Succès : création de la session et redirection vers le dashboard
-            Auth::login($user['id'], $user['nom'], [
-                'role' => $user['role'],
-                'photo' => $user['photo'],
-                'email' => $user['email']
-            ]);
+            Auth::login($user);
             $this->redirectToDashboard();
         } else {
             // Échec : redirection vers le formulaire avec message d'erreur
@@ -66,63 +63,27 @@ class AuthController extends BaseController
         }
     }
 
-    // Vérification des identifiants contre la base de données
+    /**
+     * Cherche l'utilisateur en base de données et vérifie son mot de passe
+     * @param mixed $identifier L'identifiant récupéré dans processLogin
+     * @param mixed $password Le mot de passe récupéré dans processLogin
+     *
+     * @return array | bool Si confirmé, l'ensemble des infos de 'lutilisateur, sinon false
+     */
     private function authenticateUser($identifier, $password)
     {
-        // AUTHENTIFICATION SIMPLIFIÉE POUR LE DÉVELOPPEMENT
-        // N'importe quel identifiant/mot de passe fonctionne
-        // TODO: Remplacer par une vraie authentification en production
-        // TODO: // Remplacer les données en dur par une requête BDD
-        // $userModel = new User();
-        // $user = $userModel->findByUsername($identifier);
+        $userModel = new Users();
+        $user = $userModel->findByUsername($identifier);
 
-        // if ($user && password_verify($password, $user['password'])) {
-        //     return [
-        //         'id' => $user['id'],
-        //         'nom' => $user['nom'],
-        //         'role' => $user['role'],
-        //         'email' => $user['email'],
-        //         'photo' => $user['photo'] ?? '/assets/img/photos/default-avatar.jpg'
-        //     ];
-        // }
-
-        if (!empty($identifier) && !empty($password)) {
-            return [
-                'id' => 1,
-                'nom' => ucfirst($identifier),
-                'role' => 'admin',
-                'email' => 'admin@loisirs.co',
-                'photo' => '/assets/img/photos/admin.webp' // Utilise l'identifiant comme nom
-            ];
-        }
-
-        return false;
-
-        /* VERSION SÉCURISÉE (à réactiver plus tard) :
-        TODO: C'est par ici
-        $validUsers = [
-            'admin' => [
-                'id' => 1,
-                'nom' => 'Administrateur',
-                'password' => password_hash('admin123', PASSWORD_DEFAULT)
-            ]
-        ];
-
-        if (!isset($validUsers[$identifier])) {
+        if (!$user) {
             return false;
         }
 
-        $user = $validUsers[$identifier];
-
-        if (password_verify($password, $user['password'])) {
-            return [
-                'id' => $user['id'],
-                'nom' => $user['nom']
-            ];
+        if (!password_verify($password, $user['password'])) {
+            return false;
         }
 
-        return false;
-        */
+        return $user;
     }
 
     // Déconnexion de l'utilisateur

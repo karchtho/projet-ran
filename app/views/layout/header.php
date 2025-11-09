@@ -33,14 +33,14 @@
               <span>Activités</span>
             </a>
           </li>
-
+          <?php if ($user['role'] === 'admin'):?>
           <li>
             <a href="/adherents" class="cta cta-secondary nav-link <?php echo (isset($currentPage) && $currentPage === 'adherents') ? 'active' : ''; ?>">
               <i class="fa-solid fa-users"></i>
               <span>Adhérents</span>
             </a>
           </li>
-
+            <?php endif; ?>
           <li>
             <a href="/auth/logout" class="cta cta-danger">
               <i class="fa-solid fa-xmark"></i>

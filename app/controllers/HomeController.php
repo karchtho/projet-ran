@@ -1,8 +1,10 @@
 <?php
-class HomeController extends BaseController {
-    
+class HomeController extends BaseController
+{
+
     // Point d'entrée principal de la page d'accueil
-    public function index() {
+    public function index()
+    {
         // Simple vérification et redirection appropriée
         if (!Auth::isAuthenticated()) {
             // Redirection vers le contrôleur d'authentification
@@ -10,7 +12,7 @@ class HomeController extends BaseController {
             exit;
         }
 
-        $user = $this->getUser();
+        $user = Auth::getCurrentUser();
         $dashboardData = $this->getDashboardData();
 
 
@@ -25,18 +27,19 @@ class HomeController extends BaseController {
             // Dashboard data
             'dashboardData' => $dashboardData
         ];
-        
+
         // Si authentifié, affichage du dashboard
         $this->loadView('home/dashboard', $viewData);
     }
-    
+
     // private function showDashboard() {
     //     $dashboardData = $this->getDashboardData();
     //     $this->loadView('home/dashboard', $dashboardData);
     // }
-    
+
     // Récupération des données pour alimenter le dashboard
-    private function getDashboardData() {
+    private function getDashboardData()
+    {
 
         $activitesModel = new Activites();
         $adherentsModel = new Adherents();
@@ -44,8 +47,8 @@ class HomeController extends BaseController {
         $participantsModel = new Participants();
 
         return [
-            
-            // 'userName' => $_SESSION['user_name'] ?? 'Utilisateur',
+
+            // 'username' => $_SESSION['user_name'] ?? 'Utilisateur',
             // 'userRole' => $_SESSION['user_role'] ?? 'Non défini',
             // 'userPhoto' => '/assets/img/photos/admin.webp',
 
@@ -63,8 +66,7 @@ class HomeController extends BaseController {
 
     // TODO: retirer en prod, penser à tester avec home/testError
     public function testError()
-{
-    throw new Exception("Ceci est une erreur de test !");
-}
-
+    {
+        throw new Exception("Ceci est une erreur de test !");
+    }
 }

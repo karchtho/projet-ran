@@ -43,18 +43,44 @@ class Auth
     }
 
     // Connexion d'un utilisateur avec création de session sécurisée
-    public static function login($userId, $userName, $additionalData = [])
+    public static function login($user)
     {
         // Régénération de l'ID de session pour éviter la fixation de session
         session_regenerate_id(true);
 
         // Stockage des informations utilisateur
-        $_SESSION['user_id'] = $userId;
-        $_SESSION['user_name'] = $userName;
-        $_SESSION['user_role'] = $additionalData['role'] ?? 'user';
-        $_SESSION['user_photo'] = $additionalData['photo'] ?? '/assets/img/photos/default-avatar.jpg';
+        $_SESSION['user_id'] = $user['userId'];
+        if (!empty($user['numAdherent'])) {
+            $_SESSION['numAdherent'] = $user['numAdherent'];
+        }
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['nom'] = $user['nom'];
+        $_SESSION['prenom'] = $user['prenom'];
+        $_SESSION['role'] = $user['role'] ?? 'membre';
+        $_SESSION['photo'] = $user['photo'] ?? '/assets/img/photos/default-avatar.jpg';
         $_SESSION['last_activity'] = time();
         $_SESSION['login_time'] = time();
+    }
+
+    /**
+     * Repasse les données de session dasn la variable $user pour y accéder dans les vues
+     *
+     * @return array{id: mixed, photo: mixed, role: mixed, username: mixed|null} | null
+     */
+    public static function getCurrentUser()
+    {
+        if (!self::isAuthenticated()) {
+            return null;
+        }
+        return [
+            'id' => $_SESSION['user_id'],
+            'numAdherent' => $_SESSION['numAdherent'] ?? null,
+            'username' => $_SESSION['username'],
+            'nom' => $_SESSION['nom'],
+            'prenom' => $_SESSION['prenom'],
+            'role' => $_SESSION['role'],
+            'photo' => $_SESSION['photo']
+        ];
     }
 
     // Déconnexion avec nettoyage complet de la session
@@ -80,20 +106,5 @@ class Auth
         // Destruction finale de la session
         session_unset();
         session_destroy();
-    }
-
-    // Récupération de l'utilisateur connecté
-    public static function getCurrentUser()
-    {
-        if (!self::isAuthenticated()) {
-            return null;
-        }
-
-        return [
-            'id' => $_SESSION['user_id'],
-            'name' => $_SESSION['user_name'],
-            'role' => $_SESSION['user_role'] ?? 'user',
-            'photo' => $_SESSION['user_photo'] ?? '/assets/img/photos/default-avatar.jpg'
-        ];
     }
 }

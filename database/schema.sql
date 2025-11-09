@@ -22,6 +22,20 @@ CREATE TABLE Adherents (
     PRIMARY KEY (numAdherent)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+
+-- ================================================
+-- Table des utilisateurs
+-- ================================================
+CREATE TABLE Users (
+    userId INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    photo VARCHAR(255) DEFAULT NULL,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'membre') DEFAULT 'membre',
+    numAdherent INT,
+    Foreign Key (numAdherent) REFERENCES Adherents (numAdherent) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
 -- ================================================
 -- Table des activités
 -- ================================================
@@ -83,6 +97,14 @@ INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire, photo, icone) VA
 ('poterie', 12.00, 20.00, NULL, 'fa-solid fa-jar'),
 ('randonnée', 22.00, 32.00, NULL, 'fa-solid fa-person-hiking');
 
+
+INSERT INTO Users (username, password, role) 
+VALUES('admin', '$2y$10$S9yYF6.nXEeNuW5BtTWo7uB79NayGMkI4cRFOa2DOWo/ubKWg4xpK', 'admin');
+
+
+INSERT INTO Users (username, password, role, numAdherent) VALUES
+('salway.osten', '$2y$10$U3huFsTHr/gZKPgLnJwnheALk8pMZ/lTBTpgsq7QHkLm8ItDIgaoa', 'membre', 1),
+('thomas.karcher', '$2y$10$3j7M8VTn.v25FCqhkDw4ie5WdnD2R/hDYX1OhOeuPbHf7ot.NiTiO', 'admin', 151);
 
 -- ================================================
 -- DONNÉES DE TEST (pour vérifier les erreurs)
