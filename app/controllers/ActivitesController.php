@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . './../models/Activites.php';
-require_once __DIR__ . './../models/Seances.php';
-require_once __DIR__ . './../models/Participants.php';
+require_once __DIR__ . '/../models/Activites.php';
+require_once __DIR__ . '/../models/Seances.php';
+require_once __DIR__ . '/../models/Participants.php';
 
 class ActivitesController extends BaseController
 {
@@ -11,10 +11,7 @@ class ActivitesController extends BaseController
     public function index()
     {
         // Vérification de l'authentification
-        if (!Auth::isAuthenticated()) {
-            header('Location: /auth/login');
-            exit;
-        }
+        $this->requireAuth();
 
         // Récupérer les infos pour le select
         $allActivites = $this->getActivitesData();
@@ -63,10 +60,7 @@ class ActivitesController extends BaseController
     public function show($activiteId)
     {
         // Vérification de l'authentification
-        if (!Auth::isAuthenticated()) {
-            header('Location: /auth/login');
-            exit;
-        }
+        $this->requireAuth();
 
         // Récupération de toutes les activités pour le select
         $allActivites = $this->getActivitesData();
@@ -204,16 +198,6 @@ class ActivitesController extends BaseController
         }
         return null; // Activité non trouvée
     }
-
-    // Récupération des séances d'une activité spécifique
-    //Obsolète, on récupère en triant directement en SQL
-    // private function getSeancesByActivite($activiteId)
-    // {
-
-    //     $seanceModel = new Seances();
-    //     $seances = $seanceModel->getByActivite($activiteId);
-    //     return $seances;
-    // }
 
     /**
      * Récupère les participants d'une séance spécifique

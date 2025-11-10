@@ -299,8 +299,6 @@ async function submitForm(endpoint = null, form) {
       renderMessageModale(message || MSG.success, 'Succès');
       overlay.classList.add('success');
       closeModaleDelayed(3000);
-      // TODO: Rafraîchir les données (fetch pour recharger la liste)
-
     } else {
       // Cas où success: false mais pas d'erreur HTTP
       console.log('❌ Échec :', error);

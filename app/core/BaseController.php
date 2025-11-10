@@ -52,17 +52,17 @@ class BaseController
         }
     }
 
-    protected function requireRole($role)
+
+    protected function requireAuth($role = null)
     {
         if (!Auth::isAuthenticated()) {
             header('Location: /auth/login');
             exit;
         }
 
-        $user = Auth::getCurrentUser();
-        if ($user['role'] !== $role) {
-            header('Location: /auth/login');
-            exit;
+        if ($role && Auth::getCurrentUser()['role'] !== $role) {
+            http_response_code(403);
+            exit("Accès refusé");
         }
     }
 
@@ -155,4 +155,3 @@ class BaseController
         $this->loadView("errors/{$code}", $data);
     }
 }
-// TODO: ajouter requireAuth()

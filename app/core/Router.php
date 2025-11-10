@@ -12,7 +12,7 @@ class Router
             $specialRoute = $this->handleSpecialRoutes($segments);
 
             if ($specialRoute) {
-                list($controllerName, $actionName, $params) = $specialRoute;
+                [$controllerName, $actionName, $params ] = $specialRoute;
             } else {
                 $controllerName = $this->getControllerName($segments);
                 $actionName = $this->getActionName($segments);
@@ -32,7 +32,7 @@ class Router
         $uri = strtok($uri, '?');
 
         // Suppression du préfixe /projet-ran/public/ si présent
-        $uri = str_replace('/projet-ran/public/', '', $uri);
+        $uri = str_replace(APP_BASE_PATH, '', $uri);
 
         // Suppression du préfixe /public/ si présent (au cas où)
         $uri = str_replace('/public/', '', $uri);
@@ -81,8 +81,6 @@ class Router
     // Gestion des routes spécials, type login
     private function handleSpecialRoutes($segments)
     {
-
-
 
         // Si pas de segments, c'est la page d'accueil
         if (empty($segments)) {

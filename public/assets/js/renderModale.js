@@ -29,7 +29,6 @@ function closeModaleDelayed(delay = 3000) {
     closeModaleTimeout = setTimeout(() => {
         closeModale();
         closeModaleTimeout = null;
-        // TODO: penser à vérifier si je veux garder le reload ou non... 
         location.reload();
     }, delay);
 }

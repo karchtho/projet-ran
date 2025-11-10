@@ -46,7 +46,17 @@ class AuthController extends BaseController
 
         // Validation de base des données reçues
         if (empty($identifier) || empty($password)) {
-            $this->redirectToLogin('Veuillez remplir tous les champs');
+            $this->redirectToLogin(errorMessage: 'Veuillez remplir tous les champs');
+            return;
+        }
+
+        if (strlen($identifier) < 3 || strlen($identifier) > 50) {
+            $this->redirectToLogin('Identifiant non conforme, 3-50 caractères requis');
+            return;
+        }
+
+        if (!preg_match('/^[a-zA-Z0-9_.-]+$/', $identifier)) {
+            $this->redirectToLogin(errorMessage: 'Identifiant non conforme, caractères non autorisés');
             return;
         }
 

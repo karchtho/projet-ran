@@ -9,9 +9,8 @@ class AdherentsController extends BaseController
     public function index()
     {
         // Vérification de l'authentification
-        $this->requireRole('admin');
+        $this->requireAuth('admin');
 
-        // $user = $this->getUser();
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
             'pageContext' => 'adherents',
@@ -32,7 +31,6 @@ class AdherentsController extends BaseController
                 'data-type' => 'adherent',
                 'add' => 'un(e) adhérent(e)',
                 'id' => 'adherent',
-                /* TODO: */
                 'option' => 'Tout(e)s les adhérent(es)',
             ],
             'user' => Auth::getCurrentUser()
