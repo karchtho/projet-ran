@@ -1,4 +1,4 @@
-USE loisirs-co
+USE loisirs_co
 
 insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (1, 'Salway', 'Costen', '1625 Elmside Lane', 13002, 'Bao’an', '1977-02-24');
 insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (2, 'Bushaway', 'Worsham', '532 Forest Hill', 69010, 'Denver', '1998-02-12');
@@ -150,7 +150,7 @@ insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dat
 insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (148, 'Lyness', 'Soares', '064 Linden Alley', 69006, 'Arklow', '1986-04-17');
 insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (149, 'Kinset', 'Mole', '318 Miller Terrace', 69015, 'Yanglin', '1997-01-04');
 insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (150, 'Snufflebottom', 'Illem', '275 Kipling Avenue', 13014, 'Jinshan', '2004-01-05');
-insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (151, 'Karcher', 'Thomas', '275 blabla Street', 13014, 'Strasbourg', '1991-12-01');
+insert into Adherents (numAdherent, nom, prenom, adresse, codePostal, ville, dateNaissance) values (151, 'Karcher', 'Thomas', '275 blabla Street', 13014, 'Strasbourg', '1991-01-12');
 
 -- Séances
 

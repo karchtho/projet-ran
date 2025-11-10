@@ -14,7 +14,7 @@
               ?>
               <option value="<?= $optionId ?>"
                 <?= ($filtreActif == $optionId) ? 'selected' : '' ?>>
-                <?= htmlspecialchars($option['nomDisplay'] ?? $option['prenom'] . ' ' . strtoupper($option['nom'])) ?>
+                <?= htmlspecialchars($option['nomDisplay'] ?? strtoupper($option['nom']) . ' '. $option['prenom']) ?>
               </option>
             <?php endforeach; ?>
           </select>
