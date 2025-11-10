@@ -81,7 +81,9 @@ dry_run_ssh_keygen() {
     fi
 }
 
-CONFIG_DIR="./config"
+# Obtenir le répertoire du script pour trouver le dossier config
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_DIR="${SCRIPT_DIR}/config"
 CONFIG_FILES=("$CONFIG_DIR"/*.conf)
 SELECTED_CONFIG=""
 
@@ -90,13 +92,31 @@ SELECTED_CONFIG=""
 # -------------------------------
 if [ -e "${CONFIG_FILES[0]}" ]; then
     echo "📄 Fichiers de config trouvés dans $CONFIG_DIR :"
-    select CONF in "${CONFIG_FILES[@]}" "Aucune / Mode interactif"; do
-        if [ "$CONF" == "Aucune / Mode interactif" ]; then
+
+    # Créer un tableau avec les noms de fichiers colorés
+    DISPLAY_OPTIONS=()
+    COLORS=('\033[1;31m' '\033[1;32m' '\033[1;33m' '\033[1;34m' '\033[1;35m' '\033[1;36m' '\033[1;91m' '\033[1;92m' '\033[1;93m' '\033[1;94m')
+
+    for i in "${!CONFIG_FILES[@]}"; do
+        if [ $i -lt 10 ]; then
+            filename=$(basename "${CONFIG_FILES[i]}")
+            color="${COLORS[i]}"
+            DISPLAY_OPTIONS+=("$(echo -e "${color}${filename}\033[0m")")
+        else
+            filename=$(basename "${CONFIG_FILES[i]}")
+            DISPLAY_OPTIONS+=("$filename")
+        fi
+    done
+    DISPLAY_OPTIONS+=("$(echo -e '\033[1;37mAucune / Mode interactif\033[0m')")
+
+    select CHOICE in "${DISPLAY_OPTIONS[@]}"; do
+        if [[ "$CHOICE" == *"Mode interactif"* ]]; then
             echo "⚠️ Mode interactif sélectionné."
             break
-        elif [ -n "$CONF" ]; then
-            SELECTED_CONFIG="$CONF"
-            echo "🔧 Utilisation de $SELECTED_CONFIG"
+        elif [ -n "$CHOICE" ]; then
+            # Retrouver le fichier original basé sur l'index
+            SELECTED_CONFIG="${CONFIG_FILES[$((REPLY-1))]}"
+            echo "🔧 Utilisation de $(basename "$SELECTED_CONFIG")"
             source "$SELECTED_CONFIG"
             break
         fi
@@ -187,7 +207,7 @@ fi
 echo "✅ Environnement sélectionné : $ENVIRONMENT"
 
 # Charger la configuration d'environnement
-ENV_CONFIG_FILE="./config/environments/${ENVIRONMENT}.env"
+ENV_CONFIG_FILE="${CONFIG_DIR}/environments/${ENVIRONMENT}.env"
 if [ -f "$ENV_CONFIG_FILE" ]; then
     echo "🔧 Chargement de la configuration d'environnement : $ENV_CONFIG_FILE"
     source "$ENV_CONFIG_FILE"
@@ -200,7 +220,7 @@ fi
 CPUS=${CPUS:-2}
 MEM=${MEM:-"4G"}
 DISK=${DISK:-"15G"}
-DB_NAME=${DB_NAME:-"${PROJECT_NAME}_db"}
+DB_NAME=${DB_NAME:-"${PROJECT_NAME}"}
 PHPMYADMIN_PASS=${PHPMYADMIN_PASS:-"phpmyadmin"}
 
 # -------------------------------
@@ -334,9 +354,12 @@ systemctl enable --now php\${PHP_VERSION}-fpm
 a2enmod proxy_fcgi setenvif
 a2enconf php\${PHP_VERSION}-fpm
 
-# Configuration Apache spécifique à l'environnement
+# Activer mod_rewrite pour TOUS les environnements
+a2enmod rewrite headers
+
+# Configuration Apache spécifique à l'environnement (SSL uniquement en production)
 if [ '$ENVIRONMENT' = 'production' ]; then
-    a2enmod headers ssl rewrite
+    a2enmod ssl
 fi
 
 # Corriger le warning ServerName
@@ -476,8 +499,11 @@ if [ '$WEB_ROOT_TYPE' = 'public' ]; then
     echo '✅ Dossier public créé pour architecture MVC'
 fi
 
-# Créer un fichier index.php de test dans le bon répertoire
-cat > $WEB_ROOT_PATH/index.php <<EOL_INDEX
+# Créer un fichier index.php de test SEULEMENT si pas de repo à cloner
+# (éviter les conflits lors du clonage)
+if [ -z '${GITLAB_REPO:-}' ] && [ -z '${GITHUB_REPO:-}' ]; then
+    echo '📄 Création du fichier index.php de test...'
+    cat > $WEB_ROOT_PATH/index.php <<EOL_INDEX
 <?php
 echo '<h1>✅ Projet $PROJECT_NAME</h1>';
 echo '<p>Architecture: ' . ('$WEB_ROOT_TYPE' === 'public' ? 'MVC (dossier public)' : 'Directe') . '</p>';
@@ -518,8 +544,11 @@ echo '<p>OPcache: ' . (extension_loaded('opcache') && ini_get('opcache.enable') 
 ?>
 EOL_INDEX
 
-chown ubuntu:www-data $WEB_ROOT_PATH/index.php
-chmod 664 $WEB_ROOT_PATH/index.php
+    chown ubuntu:www-data $WEB_ROOT_PATH/index.php
+    chmod 664 $WEB_ROOT_PATH/index.php
+else
+    echo '⏭️ Repos GitLab/GitHub détecté - index.php de test non créé (sera remplacé par le clonage)'
+fi
 "
 
 # -------------------------------
@@ -563,6 +592,8 @@ read -p "⏸️ Ajoute la clé ci-dessus dans GitLab/GitHub, puis appuie sur Ent
 # -------------------------------
 # CLONAGE DES REPOS (SI FOURNIS)
 # -------------------------------
+ACTUAL_WEB_ROOT_PATH="$WEB_ROOT_PATH"  # Par défaut, utiliser le WEB_ROOT_PATH défini
+
 if [ -n "${GITLAB_REPO:-}" ]; then
     multipass exec "$VM_NAME" -- bash -c "
 cd /var/www/html/$PROJECT_NAME
@@ -576,6 +607,26 @@ cd /var/www/html/$PROJECT_NAME
 "
 fi
 
+# DÉTECTION AUTOMATIQUE DU RÉPERTOIRE WEB (SI REPO CLONÉ)
+# Si un repo a été cloné, vérifier si le dossier public existe
+if [ -n "${GITLAB_REPO:-}" ] || [ -n "${GITHUB_REPO:-}" ]; then
+    echo "🔍 Détection automatique de l'architecture du projet cloné..."
+    DETECTED_WEB_ROOT=$(multipass exec "$VM_NAME" -- bash -c "
+if [ -d /var/www/html/$PROJECT_NAME/public ]; then
+    echo '/var/www/html/$PROJECT_NAME/public'
+else
+    echo '/var/www/html/$PROJECT_NAME'
+fi
+")
+    ACTUAL_WEB_ROOT_PATH="$DETECTED_WEB_ROOT"
+
+    if [ "$ACTUAL_WEB_ROOT_PATH" = "/var/www/html/$PROJECT_NAME/public" ]; then
+        echo "✅ Architecture MVC détectée (dossier public trouvé)"
+    else
+        echo "✅ Architecture directe détectée (pas de dossier public)"
+    fi
+fi
+
 # -------------------------------
 # CREATION VIRTUAL HOST (SI DÉFINI)
 # -------------------------------
@@ -585,14 +636,16 @@ if [ -n "${VHOST_DOMAIN:-}" ]; then
 VHOST_FILE='/etc/apache2/sites-available/$VHOST_DOMAIN.conf'
 if [ -f \$VHOST_FILE ]; then
     sed -i 's/^\\s*ServerName .*/ServerName $VHOST_DOMAIN/' \$VHOST_FILE
+    sed -i 's|^\\s*DocumentRoot .*|DocumentRoot $ACTUAL_WEB_ROOT_PATH|' \$VHOST_FILE
+    sed -i 's|^\\s*<Directory .*|<Directory $ACTUAL_WEB_ROOT_PATH>|' \$VHOST_FILE
     echo '✅ Virtual Host existant mis à jour'
 else
 cat > \$VHOST_FILE <<EOL
 <VirtualHost *:80>
     ServerName $VHOST_DOMAIN
-    DocumentRoot $WEB_ROOT_PATH
+    DocumentRoot $ACTUAL_WEB_ROOT_PATH
 
-    <Directory $WEB_ROOT_PATH>
+    <Directory $ACTUAL_WEB_ROOT_PATH>
         Options Indexes FollowSymLinks
         AllowOverride All
         Require all granted

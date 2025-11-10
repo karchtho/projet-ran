@@ -2,15 +2,13 @@
 
 ## Vue d'ensemble
 
-Ce dossier contient des scripts pour automatiser la création et la gestion de machines virtuelles Multipass destinées au développement web.
+Ce dépôt contient des scripts pour automatiser la création et la gestion de machines virtuelles Multipass destinées au développement web.
 
 ### Scripts principaux
 
 - **`create_webvm.sh`** — Création et configuration complète d'une VM avec stack LAMP
 - **`connect_project.sh`** — Utilitaire de connexion et gestion des projets
-- **`diagnostique.sh`** — Outil de diagnostic et dépannage complet
-- **`cleanup.sh`** — Nettoyage interactif des VMs et configurations
-- **`mount_transfer.sh`** — Montage de dossiers entre hôte et VM
+- **`diagnostique.sh`** — Outil de diagnostic et dépannage
 
 ## Objectifs
 
@@ -43,16 +41,7 @@ Ce dossier contient des scripts pour automatiser la création et la gestion de m
 Si VS Code Remote-SSH ne fonctionne pas :
 1. Vérifiez le fichier `~/.ssh/config`
 2. Vérifiez les permissions du dossier `~/.ssh` (doit être 700)
-3. Utilisez le script de diagnostic : `./diagnostique.sh VM_NAME PROJECT_NAME`
-
-### Nettoyage et maintenance
-Pour nettoyer les VMs et configurations :
-1. Utilisez `./cleanup.sh` pour un menu interactif
-2. Options disponibles :
-   - Supprimer des VMs spécifiques ou toutes les VMs arrêtées
-   - Nettoyer les entrées `/etc/hosts` orphelines
-   - Supprimer les configurations SSH obsolètes
-   - Gérer les backups automatiques `/etc/hosts`
+3. Utilisez le script de diagnostic : `./diagnostique.sh`
 
 
 ## Configuration
@@ -68,13 +57,6 @@ Les scripts utilisent des fichiers `.conf` dans le dossier `config/` pour automa
 VM_NAME="webvm-projet"
 PROJECT_NAME="mon-projet"
 VHOST_DOMAIN="mon-projet.local"
-
-# Type de répertoire web : "direct" ou "public" (pour architecture MVC)
-WEB_ROOT_TYPE="direct"
-
-# Environnement : "development", "test", ou "production"
-# Si non défini, le script demandera interactivement
-ENVIRONMENT="development"
 
 # Configuration Git
 GIT_USER_NAME="John Doe"
@@ -103,8 +85,6 @@ INSTALL_OHMYZSH="yes"  # Installer Oh My Zsh (optionnel)
 |----------|-------------|-------------------|
 | `VM_NAME` | Nom de la VM Multipass | Demandé interactivement |
 | `PROJECT_NAME` | Nom du projet web | Demandé interactivement |
-| `WEB_ROOT_TYPE` | Type d'architecture : "direct" ou "public" | Demandé interactivement |
-| `ENVIRONMENT` | Environnement : "development", "test", "production" | Demandé interactivement |
 | `VHOST_DOMAIN` | Domaine local (ex: projet.local) | Optionnel |
 | `CPUS` | Nombre de cœurs CPU | 2 |
 | `MEM` | Mémoire allouée | 4G |
@@ -112,57 +92,75 @@ INSTALL_OHMYZSH="yes"  # Installer Oh My Zsh (optionnel)
 | `DB_NAME` | Nom de la base de données | `${PROJECT_NAME}_db` |
 | `INSTALL_OHMYZSH` | Installer Oh My Zsh | Demandé interactivement |
 
+## Installation
+
+### Ajout des scripts au PATH (Recommandé)
+
+Pour pouvoir utiliser les scripts depuis n'importe quel répertoire :
+
+```bash
+# Pour Bash
+echo 'export PATH="$PATH:/home/thomas/Documents/CDA 2025/Utilities/script-de-creation-vm-multipass"' >> ~/.bashrc
+source ~/.bashrc
+
+# Pour Zsh
+echo 'export PATH="$PATH:/home/thomas/Documents/CDA 2025/Utilities/script-de-creation-vm-multipass"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+### Préparation des permissions
+
+```bash
+chmod +x create_webvm.sh
+chmod +x connect_project.sh
+chmod +x diagnostique.sh
+```
+
 ## Utilisation
 
-### Étapes de base
+Une fois installé, les scripts sont disponibles depuis n'importe où :
 
-1. **Préparation**
+1. **Création d'une VM**
    ```bash
-   chmod +x *.sh
+   create_webvm.sh
    ```
 
-2. **Création d'une VM**
+2. **Connexion à la VM**
    ```bash
-   # Mode normal
-   ./create_webvm.sh
+   connect_project.sh
    ```
 
-3. **Connexion à la VM**
+3. **Diagnostic en cas de problème**
    ```bash
-   # Mode normal
-   ./connect_project.sh
-   ```
-
-4. **Diagnostic en cas de problème**
-   ```bash
-   ./diagnostique.sh VM_NAME PROJECT_NAME VHOST_DOMAIN
-   ```
-
-5. **Nettoyage et maintenance**
-   ```bash
-   ./cleanup.sh
+   diagnostique.sh                           # Diagnostic général
+   diagnostique.sh VM_NAME                   # VM spécifique
+   diagnostique.sh VM_NAME PROJECT_NAME      # + vérifications projet
    ```
 
 ### Workflow complet
 
 1. Créer un fichier de configuration dans `config/`
-2. Exécuter le script de création
+2. Exécuter `create_webvm.sh` pour créer la VM
 3. Ajouter la clé SSH publique de la VM sur GitLab/GitHub (si demandé)
-4. Utiliser le script de connexion pour accéder au projet
+4. Utiliser `connect_project.sh` pour accéder au projet
 5. Développer avec VS Code Remote-SSH
+
+### Nouvelles fonctionnalités
+
+- **Interface colorée** : Sélection de fichiers de configuration avec couleurs pour améliorer la lisibilité
+- **Exécution globale** : Scripts disponibles depuis n'importe quel répertoire après ajout au PATH
+- **Diagnostic amélioré** : Interface colorée avec statuts des VMs en couleur selon leur état
 
 ## Ressources créées
 
 ### Dans la VM
-- **Système** : Ubuntu 24.04 avec stack LAMP configuré par environnement
-- **Web** : Apache2 avec PHP-FPM et virtual host optionnel
-- **Base de données** : MariaDB + phpMyAdmin + utilisateurs projet
+- **Système** : Ubuntu 24.04 avec stack LAMP
+- **Web** : Apache2 avec virtual host optionnel
+- **Base de données** : MariaDB + phpMyAdmin
 - **Développement** : Git, SSH, Oh My Zsh (optionnel)
-- **Projets** : Dossier `/var/www/html/PROJECT_NAME` (direct ou MVC/public)
-- **Environnement** : Configuration spécialisée dev/test/production
+- **Projets** : Dossier `/var/www/html/PROJECT_NAME`
 
 ### Sur l'hôte
 - **Configuration SSH** : `~/.ssh/config` mis à jour pour VS Code
-- **Virtual hosts** : `/etc/hosts` configuré pour domaines locaux (avec backups)
+- **Virtual hosts** : `/etc/hosts` configuré pour domaines locaux
 - **Clés SSH** : Génération et configuration automatique
-- **Maintenance** : Scripts de nettoyage et diagnostic

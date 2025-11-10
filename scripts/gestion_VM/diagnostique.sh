@@ -2,7 +2,7 @@
 # Script de diagnostic complet pour VM de développement
 # Usage: ./diagnostique.sh [VM_NAME] [PROJECT_NAME] [VHOST_DOMAIN]
 
-set -uo pipefail
+set -euo pipefail
 
 # -------------------------------
 # COULEURS POUR L'AFFICHAGE
@@ -19,6 +19,7 @@ NC='\033[0m' # No Color
 VM_NAME=${1:-}
 PROJECT_NAME=${2:-}
 VHOST_DOMAIN=${3:-}
+VM_IP=""
 
 # -------------------------------
 # FONCTIONS D'AFFICHAGE
@@ -146,7 +147,7 @@ diagnostic_host() {
         # Known hosts
         if [ -f "$SSH_DIR/known_hosts" ]; then
             print_ok "Fichier known_hosts existe"
-            if [ -n "$VM_IP" ]; then
+            if [ -n "$VM_NAME" ] && [ -n "${VM_IP:-}" ]; then
                 # Vérifier IP directe ou hachée
                 if grep -q "$VM_IP" "$SSH_DIR/known_hosts" || ssh-keygen -F "$VM_IP" -f "$SSH_DIR/known_hosts" >/dev/null 2>&1; then
                     print_ok "VM IP présente dans known_hosts"
@@ -616,22 +617,29 @@ main() {
 # VÉRIFICATION DES ARGUMENTS
 # -------------------------------
 if [ $# -eq 0 ]; then
-    echo "Usage: $0 [VM_NAME] [PROJECT_NAME] [VHOST_DOMAIN]"
+    echo -e "${BLUE}Usage:${NC} diagnostique.sh ${YELLOW}[VM_NAME] [PROJECT_NAME] [VHOST_DOMAIN]${NC}"
     echo ""
-    echo "Exemples:"
-    echo "  $0                                    # Diagnostic général"
-    echo "  $0 webvm                             # Diagnostic VM spécifique"
-    echo "  $0 webvm projet1                     # + vérifications projet"
-    echo "  $0 webvm projet1 projet1.local       # + vérifications vhost"
+    echo -e "${GREEN}Exemples:${NC}"
+    echo -e "  ${BLUE}diagnostique.sh${NC}                                    ${YELLOW}# Diagnostic général${NC}"
+    echo -e "  ${BLUE}diagnostique.sh${NC} ${GREEN}webvm${NC}                             ${YELLOW}# Diagnostic VM spécifique${NC}"
+    echo -e "  ${BLUE}diagnostique.sh${NC} ${GREEN}webvm${NC} ${GREEN}projet1${NC}                     ${YELLOW}# + vérifications projet${NC}"
+    echo -e "  ${BLUE}diagnostique.sh${NC} ${GREEN}webvm${NC} ${GREEN}projet1${NC} ${GREEN}projet1.local${NC}       ${YELLOW}# + vérifications vhost${NC}"
     echo ""
-    echo "VMs disponibles:"
+    echo -e "${GREEN}VMs disponibles:${NC}"
     if command_exists multipass; then
-        multipass list | awk 'NR>1 {print "  " $1 " [" $2 "]"}'
+        multipass list | awk -v green="$GREEN" -v red="$RED" -v yellow="$YELLOW" -v nc="$NC" 'NR>1 {
+            state_color = ""
+            if ($2 == "Running") state_color = green
+            else if ($2 == "Stopped") state_color = red
+            else state_color = yellow
+            printf "  %s%s%s [%s%s%s]\n", green, $1, nc, state_color, $2, nc
+        }'
     else
-        echo "  Multipass non installé"
+        echo -e "  ${RED}Multipass non installé${NC}"
     fi
     echo ""
-    read -p "Continuer le diagnostic général ? (y/N) " -n 1 -r
+    echo -e -n "${YELLOW}Continuer le diagnostic général ? (y/N)${NC} "
+    read -n 1 -r
     echo
     [[ ! $REPLY =~ ^[Yy]$ ]] && exit 0
 fi

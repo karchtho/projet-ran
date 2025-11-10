@@ -249,18 +249,39 @@ restore_hosts_backup() {
 # -------------------------------
 # SELECTION DU FICHIER CONFIG
 # -------------------------------
-CONFIG_FILES=(./config/*.conf)
+# Obtenir le répertoire du script pour trouver le dossier config
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILES=("${SCRIPT_DIR}"/config/*.conf)
 
 if [ ! -e "${CONFIG_FILES[0]}" ]; then
-    echo "⚠️ Aucun fichier .conf trouvé dans ./config/, passage en mode interactif."
+    echo "⚠️ Aucun fichier .conf trouvé dans ${SCRIPT_DIR}/config/, passage en mode interactif."
 else
     echo "📌 Sélectionne un fichier de configuration :"
-    select CONFIG_FILE in "${CONFIG_FILES[@]}" "$(echo -e '\033[1;34mAucune / Mode interactif\033[0m')"; do
-        if [[ "$CONFIG_FILE" == *"Mode interactif"* ]]; then
+
+    # Créer un tableau avec les noms de fichiers colorés
+    DISPLAY_OPTIONS=()
+    COLORS=('\033[1;31m' '\033[1;32m' '\033[1;33m' '\033[1;34m' '\033[1;35m' '\033[1;36m' '\033[1;91m' '\033[1;92m' '\033[1;93m' '\033[1;94m')
+
+    for i in "${!CONFIG_FILES[@]}"; do
+        if [ $i -lt 10 ]; then
+            filename=$(basename "${CONFIG_FILES[i]}")
+            color="${COLORS[i]}"
+            DISPLAY_OPTIONS+=("$(echo -e "${color}${filename}\033[0m")")
+        else
+            filename=$(basename "${CONFIG_FILES[i]}")
+            DISPLAY_OPTIONS+=("$filename")
+        fi
+    done
+    DISPLAY_OPTIONS+=("$(echo -e '\033[1;37mAucune / Mode interactif\033[0m')")
+
+    select CHOICE in "${DISPLAY_OPTIONS[@]}"; do
+        if [[ "$CHOICE" == *"Mode interactif"* ]]; then
             echo "⚠️ Mode interactif choisi."
             break
-        elif [ -n "$CONFIG_FILE" ]; then
-            echo "✅ Fichier choisi : $CONFIG_FILE"
+        elif [ -n "$CHOICE" ]; then
+            # Retrouver le fichier original basé sur l'index
+            CONFIG_FILE="${CONFIG_FILES[$((REPLY-1))]}"
+            echo "✅ Fichier choisi : $(basename "$CONFIG_FILE")"
             source "$CONFIG_FILE"
             break
         fi
@@ -426,6 +447,34 @@ else
     echo "✅ Répertoire web : $WEB_ROOT_PATH (projet direct)"
 fi
 
+# DÉTECTION AUTOMATIQUE DU RÉPERTOIRE WEB
+# Vérifier si le dossier /public existe et l'utiliser en priorité
+echo "🔍 Détection automatique de l'architecture du projet..."
+DETECTED_WEB_ROOT=$(dry_run_multipass exec "$VM_NAME" -- bash -c "
+if [ -d /var/www/html/$PROJECT_NAME/public ]; then
+    echo '/var/www/html/$PROJECT_NAME/public'
+else
+    echo '/var/www/html/$PROJECT_NAME'
+fi
+")
+
+if [ "$DETECTED_WEB_ROOT" != "$WEB_ROOT_PATH" ]; then
+    echo "⚠️ Architecture détectée diffère du choix initial"
+    echo "  Choisi: $WEB_ROOT_PATH"
+    echo "  Détecté: $DETECTED_WEB_ROOT"
+    read -p "Utiliser l'architecture détectée ? [Y/n] : " USE_DETECTED
+    if [ "${USE_DETECTED:-Y}" = "Y" ] || [ "${USE_DETECTED:-Y}" = "y" ] || [ -z "$USE_DETECTED" ]; then
+        WEB_ROOT_PATH="$DETECTED_WEB_ROOT"
+        echo "✅ Utilisation de : $WEB_ROOT_PATH"
+    fi
+fi
+
+if [ "$WEB_ROOT_PATH" = "/var/www/html/$PROJECT_NAME/public" ]; then
+    echo "✅ Architecture MVC détectée (dossier public)"
+else
+    echo "✅ Architecture directe détectée"
+fi
+
 # --- VHOST_DOMAIN ---
 if [ -z "${VHOST_DOMAIN:-}" ]; then
     # Recherche d'un virtual host existant pour ce projet
@@ -519,9 +568,13 @@ if [ -n "${VHOST_DOMAIN:-}" ]; then
     ErrorLog \${APACHE_LOG_DIR}/${VHOST_DOMAIN}_error.log
     CustomLog \${APACHE_LOG_DIR}/${VHOST_DOMAIN}_access.log combined
 </VirtualHost>"
-    
+
     # Créer le fichier de configuration sur la VM
     dry_run_multipass exec "$VM_NAME" -- bash -c "echo '$VHOST_CONFIG' | sudo tee /etc/apache2/sites-available/${VHOST_DOMAIN}.conf > /dev/null"
+
+    # Activer mod_rewrite et mod_headers pour tous les environnements
+    echo "🔧 Activation de mod_rewrite et mod_headers..."
+    dry_run_multipass exec "$VM_NAME" -- sudo a2enmod rewrite headers
 
     # Activer le site et redémarrer Apache
     dry_run_multipass exec "$VM_NAME" -- sudo a2ensite "${VHOST_DOMAIN}.conf"
