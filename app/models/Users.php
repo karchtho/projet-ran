@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 class Users
 {
-    private $db;
+    private $pdo;
 
     public function __construct()
     {
-        $this->db = new Database();
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
     /**
@@ -16,18 +16,18 @@ class Users
      */
     public function findByUsername($username)
     {
-        $sql = "SELECT u.*, a.nom, a.prenom 
+        $sql = "SELECT u.*, a.nom, a.prenom
                 FROM Users u
-                LEFT JOIN Adherents a 
+                LEFT JOIN Adherents a
                     ON u.numAdherent = a.numAdherent
                 WHERE u.username = :username
                 LIMIT 1";
-        
-        $stmt = $this->db->prepare($sql);
+
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':username', $username);
         $stmt->execute();
-        
-        return $this->db->fetchOne($stmt);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
         /**

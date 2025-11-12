@@ -1,4 +1,28 @@
+---
+title: Guide d'Installation du Projet
+author: T. KARCHER
+creator: Typora inc.
+subject: Documentation
+header:
+footer: Guide d'Installation du Projet - T. KARCHER - Page "${pageNo}" / "${totalPages}"
+
+---
+
 # Guide d'Installation du Projet
+
+---
+
+**Date de création :** 01/09/2025 - T. KARCHER
+**Date de modification :** 12/11/2025 - T. KARCHER
+**Matière :** Documentation
+
+---
+
+## Sommaire
+
+> [TOC]
+
+<div style="page-break-after:always"></div>
 
 ## Prérequis
 - PHP 7.4+

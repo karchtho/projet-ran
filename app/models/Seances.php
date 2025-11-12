@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 class Seances
 {
-    private $db;
+    private $pdo;
 
     public function __construct()
     {
-        $this->db = new Database();
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
     /**
@@ -17,8 +17,8 @@ class Seances
     public function getAll()
     {
         $sql = "SELECT * FROM Seances ORDER BY dateDebut DESC";
-        $stmt = $this->db->query($sql);
-        return $this->db->fetchAll($stmt);
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getById($id)
@@ -26,11 +26,11 @@ class Seances
 
         $sql = "SELECT * FROM Seances WHERE numSeance = :id";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id', $id);
         $stmt->execute();
 
-        return $this->db->fetchOne($stmt);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     // public function getByActivite($activiteId)
@@ -49,22 +49,22 @@ class Seances
      */
     public function getUpcomingByActivite($activiteId)
     {
-        $sql = "SELECT 
+        $sql = "SELECT
             s.*,
             COUNT(p.numAdherent) as nbParticipants
         FROM Seances s
-            LEFT JOIN Participe p 
+            LEFT JOIN Participe p
                 ON s.numSeance = p.numSeance
-        WHERE s.numActivite = :activiteId 
+        WHERE s.numActivite = :activiteId
         AND s.dateDebut >= CURDATE()
         GROUP BY s.numSeance
         ORDER BY s.dateDebut ASC";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':activiteId', $activiteId);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -72,24 +72,24 @@ class Seances
      */
     public function getPastWithStatsByActivite($activiteId)
     {
-        $sql =  "SELECT 
+        $sql =  "SELECT
             s.*,
             COUNT(p.numAdherent) as nbParticipants,
-            ROUND(AVG(CASE WHEN p.noteAppreciation IS NOT NULL 
+            ROUND(AVG(CASE WHEN p.noteAppreciation IS NOT NULL
                 THEN p.noteAppreciation ELSE NULL END), 1) as moyenne_notes
         FROM Seances s
-            LEFT JOIN Participe p 
+            LEFT JOIN Participe p
                 ON s.numSeance = p.numSeance
-        WHERE s.numActivite = :activiteId 
+        WHERE s.numActivite = :activiteId
         AND s.dateDebut < CURDATE()
         GROUP BY s.numSeance
         ORDER BY s.dateDebut DESC";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':activiteId', $activiteId);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function create($data)
@@ -98,7 +98,7 @@ class Seances
 
         $sql = "INSERT INTO Seances (numActivite, dateDebut, heureDebut)
                 VALUES (:numActivite, :dateDebut, :heureDebut)";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':numActivite', $data['numActivite']);
         $stmt->bindParam(':dateDebut', $data['dateDebut']);
@@ -108,7 +108,7 @@ class Seances
             throw new Exception('Erreur lors de l\'insertion de la séance');
         }
 
-        return $this->db->lastInsertId();
+        return $this->pdo->lastInsertId();
     }
 
     /**
@@ -126,7 +126,7 @@ class Seances
                     dateDebut = :dateDebut,
                     heureDebut = :heureDebut
                 WHERE numSeance = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':id', $id);
         $stmt->bindParam(':numActivite', $data['numActivite']);
@@ -140,7 +140,7 @@ class Seances
     public function delete($id)
     {
         $sql = "DELETE FROM Seances WHERE numSeance = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id', $id);
         $stmt->execute();
         return $stmt->rowCount() > 0;
@@ -152,16 +152,16 @@ class Seances
      */
     public function getActivitiesByDayOfWeek()
     {
-        $sql = "SELECT DATE_FORMAT(dateDebut, '%W') as dayOfWeek, 
-                COUNT(dateDebut) as nbActiviteByDay 
+        $sql = "SELECT DATE_FORMAT(dateDebut, '%W') as dayOfWeek,
+                COUNT(dateDebut) as nbActiviteByDay
                     FROM Seances
                     GROUP by dayOfWeek
                     ORDER BY DAYOFWEEK(dateDebut);";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
 
@@ -180,10 +180,10 @@ class Seances
                     ORDER BY s.dateDebut ASC, s.heureDebut ASC
                     LIMIT $limit";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         }
 

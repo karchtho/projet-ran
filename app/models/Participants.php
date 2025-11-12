@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 class Participants
 {
-    private $db;
+    private $pdo;
 
     public function __construct()
     {
-        $this->db = new Database();
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
     /**
@@ -17,8 +17,8 @@ class Participants
     public function getAll()
     {
         $sql = "SELECT * FROM Participe";
-        $stmt = $this->db->query($sql);
-        return $this->db->fetchAll($stmt);
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -26,17 +26,17 @@ class Participants
      */
     public function getAdherentsBySeance($seanceId)
     {
-        $sql = "SELECT Adherents.numAdherent, noteAppreciation, nom, prenom 
-                FROM Participe 
-                    INNER JOIN Adherents 
+        $sql = "SELECT Adherents.numAdherent, noteAppreciation, nom, prenom
+                FROM Participe
+                    INNER JOIN Adherents
                         ON Adherents.numAdherent = Participe.numAdherent
                 WHERE numSeance = :id";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id', $seanceId);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -46,18 +46,18 @@ class Participants
     {
         $sql = "SELECT Participe.numSeance, noteAppreciation, dateDebut, heureDebut, nomActivite
                 FROM Participe
-                    INNER JOIN Seances 
+                    INNER JOIN Seances
                         ON Participe.numSeance = Seances.numSeance
-                            INNER JOIN Activites 
+                            INNER JOIN Activites
                                 ON Seances.numActivite = Activites.numActivite
                 WHERE numAdherent = :id
                 ORDER BY dateDebut DESC";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -70,11 +70,11 @@ class Participants
         $sql = "SELECT * FROM Participe
                 WHERE numAdherent = :adherentId LIMIT 1";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->execute();
 
-        return $this->db->fetchOne($stmt);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -85,13 +85,13 @@ class Participants
         $sql = "SELECT * FROM Participe
                 WHERE numAdherent = :adherentId AND numSeance = :seanceId";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->bindParam(':seanceId', $seanceId);
         $stmt->execute();
 
-        return $this->db->fetchOne($stmt);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -103,7 +103,7 @@ class Participants
 
         $sql = "INSERT INTO Participe (numAdherent, numSeance, noteAppreciation)
                 VALUES (:numAdherent, :numSeance, :noteAppreciation)";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':numAdherent', $data['numAdherent']);
         $stmt->bindParam(':numSeance', $data['numSeance']);
@@ -124,7 +124,7 @@ class Participants
         $sql = "UPDATE Participe SET
                     noteAppreciation = :noteAppreciation
                 WHERE numAdherent = :adherentId AND numSeance = :numSeance";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->bindParam(':numSeance', $data['numSeance']);
@@ -139,7 +139,7 @@ class Participants
         $sql = "DELETE FROM Participe
             WHERE numAdherent = :adherentId AND numSeance = :seanceId";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':adherentId', $adherentId);
         $stmt->bindParam(':seanceId', $seanceId);
@@ -154,7 +154,7 @@ class Participants
  * Récupère les notes récentes (30 derniers jours)
  * @return array
  */
-public function getRecentRatings() 
+public function getRecentRatings()
 {
     $sql = "SELECT valeur_note as noteAppreciation,
     COALESCE(COUNT(p.noteAppreciation), 0) as nombre
@@ -174,10 +174,10 @@ public function getRecentRatings()
         GROUP BY valeur_note
         ORDER BY valeur_note DESC;";
 
-    $stmt = $this->db->prepare($sql);
+    $stmt = $this->pdo->prepare($sql);
     $stmt->execute();
 
-    return $this->db->fetchAll($stmt);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 

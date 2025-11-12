@@ -12,7 +12,7 @@ class Router
             $specialRoute = $this->handleSpecialRoutes($segments);
 
             if ($specialRoute) {
-                [$controllerName, $actionName, $params ] = $specialRoute;
+                [$controllerName, $actionName, $params] = $specialRoute;
             } else {
                 $controllerName = $this->getControllerName($segments);
                 $actionName = $this->getActionName($segments);
@@ -113,9 +113,9 @@ class Router
         if (
             $_SERVER['REQUEST_METHOD'] === "GET"
             && count($segments) >= 2
-            && $segments[1] === 'list')
-            {
-                return ['ApiController', 'handleRequest', [$segments]];
+            && $segments[1] === 'list'
+        ) {
+            return ['ApiController', 'handleRequest', [$segments]];
         }
 
         // Gestion des routes avec paramètres (ex: /activites/show/1)
@@ -139,30 +139,23 @@ class Router
             return;
         }
 
-        try {
-
-            // Instanciation du contrôleur (peut échouer si le constructeur plante)
-            $controller = new $controllerName();
-        } catch (Exception $e) {
-
-            // Erreur lors de l'instanciation du contrôleur
-            $this->handleError($e, "Erreur lors de l'initialisation du contrôleur '{$controllerName}'");
-            return;
-        }
-
-        if (!method_exists($controller, $actionName)) {
+        if (!method_exists($controllerName, $actionName)) {
             $this->handleNotFound("Action '{$actionName}' introuvable dans {$controllerName}");
             return;
         }
 
         try {
-            // Appel de la méthode avec les paramètres extraits de l'URL
+            // Instanciation du contrôleur (peut échouer si le constructeur plante)
+            $controller = new $controllerName();
             call_user_func_array([$controller, $actionName], $params);
+            // Equivalent à ActivitesController->show('1') par exemple
         } catch (Exception $e) {
-            // Erreur lors de l'exécution de l'action
-            $this->handleError($e, "Erreur lors de l'exécution de l'action '{$actionName}' dans {$controllerName}");
+            // Erreur lors de l'instanciation du contrôleur
+            $this->handleError($e, "Erreur lors de l'initialisation du contrôleur '{$controllerName}'");
+            return;
         }
     }
+
     /**
      * Gestion des erreur 404
      * 

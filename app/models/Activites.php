@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 class Activites
 {
-    private $db;
+    private $pdo;
 
     public function __construct()
     {
-        $this->db = new Database();
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
 
@@ -25,21 +25,20 @@ class Activites
                 photo,
                 icone
                 FROM Activites";
-        $stmt = $this->db->query($sql);
-        return $this->db->fetchAll($stmt);
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    /** 
+    /**
      * Récupère une activité par son ID
      * @param int $id
      */
     public function getById($id)
     {
         $sql = "SELECT * FROM Activites WHERE numActivite = :id";
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':id', $id);
-        $stmt->execute();
-        return $this->db->fetchOne($stmt);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -60,28 +59,21 @@ class Activites
         WHERE a.numActivite = :id
         GROUP BY a.numActivite";
 
-        $stmt = $this->db->prepare($sql);
-        $stmt->bindParam(':id', $id);
-        $stmt->execute();
-        return $this->db->fetchOne($stmt);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function create($data)
     {
         $data = $this->formatData($data);
 
-        $sql = "INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire, photo, icone) 
+        $sql = "INSERT INTO Activites (nomActivite, coutUnitaire, prixUnitaire, photo, icone)
                 VALUES (:nomActivite, :coutUnitaire, :prixUnitaire, :photo, :icone)";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
-        $stmt->bindParam(':nomActivite', $data['nomActivite']);
-        $stmt->bindParam(':coutUnitaire', $data['coutUnitaire']);
-        $stmt->bindParam(':prixUnitaire', $data['prixUnitaire']);
-        $stmt->bindParam(':photo', $data['photo']);
-        $stmt->bindParam(':icone', $data['icone']);
-
-        $stmt->execute();
-        return $this->db->lastInsertId();
+        $stmt->execute($data);
+        return $this->pdo->lastInsertId();
     }
 
     public function update($id, $data)
@@ -95,7 +87,7 @@ class Activites
                     photo = :photo,
                     icone = :icone
                 WHERE numActivite = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':id', $id);
         $stmt->bindParam(':nomActivite', $data['nomActivite']);
@@ -112,7 +104,7 @@ class Activites
     {
 
         $sql = "DELETE FROM Activites WHERE numActivite = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':id', $id);
         $stmt->execute();
@@ -148,9 +140,9 @@ class Activites
                 GROUP BY a.nomActivite
                 ORDER BY a.nomActivite  LIMIT 5;";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

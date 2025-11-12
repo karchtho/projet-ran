@@ -151,3 +151,6 @@ INSERT INTO Participe (numAdherent, numSeance, noteAppreciation) VALUES
 
 -- Nathalie (15) : yoga et poterie
 (15, 27, 5), (15, 35, 4), (15, 36, 5), (15, 38, NULL);
+
+INSERT INTO Users (username, password, role) 
+VALUES('admin', '$2y$10$S9yYF6.nXEeNuW5BtTWo7uB79NayGMkI4cRFOa2DOWo/ubKWg4xpK', 'admin');

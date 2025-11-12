@@ -1,4 +1,10 @@
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
+# "Si le fichier demandé n'existe PAS" (!-f = "not a file")
+RewriteCond %{REQUEST_FILENAME} !-f 
+# "Si le répertoire demandé n'existe PAS" (!-d = "not a directory")
 RewriteCond %{REQUEST_FILENAME} !-d
+# Toutes les URLs (^(.*)$) sont redirigées vers index.php
+# [QSA,L] :
+# QSA = Query String Append (garde les paramètres GET, ex: ?page=1)
+# L = Last rule (arrête le traitement)
 RewriteRule ^(.*)$ index.php [QSA,L]

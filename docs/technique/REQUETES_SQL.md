@@ -1,6 +1,28 @@
+---
+title: Documentation des Requêtes SQL
+author: T. KARCHER
+creator: Typora inc.
+subject: Documentation
+header:
+footer: Documentation des Requêtes SQL - T. KARCHER - Page "${pageNo}" / "${totalPages}"
+
+---
+
 # Documentation des Requêtes SQL - Projet Loisirs-Co
 
-**Dernière mise à jour:** 2025-11-08
+---
+
+**Date de création :** 08/11/2025 - T. KARCHER
+**Date de modification :** 12/11/2025 - T. KARCHER
+**Matière :** Documentation
+
+---
+
+## Sommaire
+
+> [TOC]
+
+<div style="page-break-after:always"></div>
 
 ## Table des matières
 
@@ -1096,7 +1118,3 @@ GROUP BY s.numSeance  -- ✓ Correct: tous les champs de s sont identiques par g
 | 32 | Participants | getRecentRatings() | SELECT (STATS) | Dashboard: satisfaction |
 
 ---
-
-**Document généré:** 2025-11-08
-**Version:** 1.0
-**Auteur:** Claude Code

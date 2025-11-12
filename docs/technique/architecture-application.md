@@ -1,4 +1,28 @@
-# Documentation Technique - Architecture de l'Application "Loisirs&Co"
+---
+title: Architecture de l'Application "Loisirs&Co"
+author: T. KARCHER
+creator: Typora inc.
+subject: Documentation
+header:
+footer: Architecture de l'Application - T. KARCHER - Page "${pageNo}" / "${totalPages}"
+
+---
+
+# Architecture de l'Application "Loisirs&Co"
+
+---
+
+**Date de création :** 01/09/2025 - T. KARCHER
+**Date de modification :** 12/11/2025 - T. KARCHER
+**Matière :** Documentation
+
+---
+
+## Sommaire
+
+> [TOC]
+
+<div style="page-break-after:always"></div>
 
 ## Table des matières
 
@@ -974,68 +998,37 @@ $this->loadView('activites/index', $data);
 
 ### [config/config.php](../../config/config.php)
 
-Fichier de configuration principale (actuellement vide ou minimal).
+Fichier de configuration principale avec toutes les constantes nécessaires.
 
-**À implémenter:**
+**Contenu actuel :**
 ```php
 <?php
-// Configuration de l'environnement
-define('APP_ENV', 'development');  // ou 'production'
-define('APP_URL', 'http://localhost/projet-ran/public');
-
 // Configuration de la base de données
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'loisirs_co');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-
-// Configuration de la session
-define('SESSION_LIFETIME', 1800);  // 30 minutes
-
-// Timezone
-date_default_timezone_set('Europe/Paris');
+define('DB_USER', 'loisirs');
+define('DB_PASS', '1357');
+define('APP_BASE_PATH', '/projet-ran/public');
 ```
 
-### [config/database.php](../../config/database.php)
+**⚠️ Note de Sécurité** : Les identifiants sont actuellement en clair. À terme, utiliser un fichier `.env` avec `vlucas/phpdotenv`.
 
-Fichier de configuration de la base de données (actuellement vide).
+### [app/core/Database.php](../../app/core/Database.php)
 
-**À implémenter:**
+Classe Database implémentée avec PDO et pattern Singleton.
+
+**Fonctionnalités :**
+- Connexion MySQL via PDO
+- Gestion complète d'exceptions PDOException
+- Préparation de requêtes (protection contre injection SQL)
+- Fetch en mode associatif par défaut
+
+**Utilisation :**
 ```php
 <?php
-class Database {
-    private static $instance = null;
-    private $pdo;
-
-    private function __construct() {
-        try {
-            $this->pdo = new PDO(
-                "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
-                DB_USER,
-                DB_PASS,
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-                ]
-            );
-        } catch (PDOException $e) {
-            die("Erreur de connexion : " . $e->getMessage());
-        }
-    }
-
-    public static function getInstance() {
-        if (self::$instance === null) {
-            self::$instance = new self();
-        }
-        return self::$instance;
-    }
-
-    public function query($sql, $params = []) {
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute($params);
-        return $stmt;
-    }
-}
+$db = Database::getInstance();
+$result = $db->query("SELECT * FROM Activites WHERE numActivite = :id", ['id' => 1]);
+$activite = $result->fetch(PDO::FETCH_ASSOC);
 ```
 
 ---
@@ -1394,54 +1387,42 @@ $db->query(
    - Problème: `if ($data["h1"] !== "Connexion")` pour déterminer si on affiche le `pageHeader`
    - Solution: Implémenter un système de layout flexible ou un paramètre dédié
 
-2. **[AuthController.php:65](../../app/controllers/AuthController.php#L65) - Authentification simplifiée**
-   - Problème: Accepte n'importe quel identifiant/mot de passe
-   - Solution: Implémenter une vraie vérification avec base de données et `password_verify()`
-
-3. **Pas de middleware d'authentification**
-   - Problème: Seul `HomeController` vérifie l'authentification, les autres pages sont accessibles sans login
-   - Solution: Implémenter un middleware `requireAuth()` dans `BaseController` ou le `Router`
-
-4. **[index.php:24](../../public/index.php#L24) - Chemins relatifs**
-   - Problème: Utilisation de chemins relatifs (`../config/...`)
-   - Solution: Utiliser `__DIR__` pour des chemins absolus
+2. **Identifiants de base de données en clair**
+   - Problème: `config/config.php` contient les identifiants BD en clair
+   - Solution: Migrer vers un fichier `.env` avec `vlucas/phpdotenv`
+   - Risque: Fuite de credentials en cas de commit accidentel
 
 ### 🟡 À améliorer
 
-5. **Pas d'autoloader PSR-4**
+3. **Pas d'autoloader PSR-4**
    - Problème: Toutes les classes sont chargées manuellement dans `index.php`
    - Solution: Implémenter Composer avec autoloading PSR-4
 
-6. **Données hardcodées**
-   - Problème: Toutes les données (activités, adhérents, séances) sont en dur dans les contrôleurs
-   - Solution: Créer des modèles et utiliser une base de données
-
-7. **Pas de validation de formulaires**
+4. **Pas de validation de formulaires**
    - Problème: Les données POST ne sont pas validées ni nettoyées
    - Solution: Implémenter une classe `Validator` avec règles de validation
 
-8. **Pas de gestion d'erreurs**
-   - Problème: Aucun try/catch, aucune page d'erreur personnalisée
-   - Solution: Implémenter un système de gestion d'exceptions
-
-9. **Pas de protection CSRF**
+5. **Pas de protection CSRF**
    - Problème: Les formulaires ne sont pas protégés contre les attaques CSRF
-   - Solution: Implémenter des tokens CSRF
+   - Solution: Implémenter des tokens CSRF dans les formulaires
 
-10. **Pas de logging**
-    - Problème: Aucune trace des erreurs ou actions importantes
-    - Solution: Implémenter un système de logs (Monolog, etc.)
+6. **Système de rôles basique**
+   - Actuellement: 2 rôles (admin, membre)
+   - À améliorer: Ajouter des permissions granulaires (create, read, update, delete par entité)
 
 ### 🟢 Bonnes pratiques à ajouter
 
-11. **Variables d'environnement**
-    - Implémenter un fichier `.env` avec `vlucas/phpdotenv`
+7. **Variables d'environnement**
+   - Implémenter un fichier `.env` avec `vlucas/phpdotenv`
+   - Créer `.env.exemple` avec template d'exemple
 
-12. **Séparation des responsabilités**
-    - Créer une couche de services entre contrôleurs et modèles
+8. **Séparation des responsabilités**
+   - Créer une couche de services entre contrôleurs et modèles
+   - Réduire la logique métier dans les contrôleurs
 
-13. **Injection de dépendances**
-    - Utiliser un conteneur DI pour gérer les dépendances
+9. **Injection de dépendances**
+   - Utiliser un conteneur DI pour gérer les dépendances
+   - Faciliter les tests unitaires
 
 ---
 
@@ -1500,11 +1481,13 @@ Le flux général est le suivant:
 5. **Vue** affiche le HTML avec les données extraites
 6. **Réponse HTML** envoyée au navigateur
 
-L'authentification est gérée par la classe statique `Auth` qui utilise les sessions PHP avec une durée de vie de 30 minutes.
+L'authentification est gérée par la classe statique `Auth` qui utilise les sessions PHP avec une durée de vie de 30 minutes. Les mots de passe sont hachés avec `password_hash()` et vérifiés avec `password_verify()`.
+
+Les données sont stockées dans une base de données MySQL gérée par la classe `Database` (pattern Singleton avec PDO). Les modèles `Activites`, `Adherents`, `Seances`, `Participants`, et `Users` exposent les requêtes SQL sécurisées avec paramètres nommés.
 
 Les principales améliorations à apporter concernent:
-- L'implémentation d'une base de données
-- La vérification sécurisée des mots de passe
-- L'ajout d'un middleware d'authentification
-- L'autoloading PSR-4
-- La validation et la sécurisation des formulaires
+- Migrer les identifiants BD vers un fichier `.env`
+- Implémenter un autoloader PSR-4 avec Composer
+- Ajouter la validation et la sécurisation des formulaires
+- Implémenter la protection CSRF
+- Améliorer le système de rôles avec permissions granulaires

@@ -1,25 +1,25 @@
 <?php
-require_once __DIR__ . '/../../config/config.php';
-require_once __DIR__ . '/../core/Database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 class Adherents
 {
-    private $db;
+    private $pdo;
 
     public function __construct()
     {
-        $this->db = new Database();
+        global $pdo;
+        $this->pdo = $pdo;
     }
 
     public function getAll()
     {
-        $sql = "SELECT 
+        $sql = "SELECT
                 *,
                 TIMESTAMPDIFF(YEAR, dateNaissance, CURDATE()) AS age
-            FROM Adherents 
+            FROM Adherents
             ORDER BY nom ASC";
-        $stmt = $this->db->query($sql);
-        return $this->db->fetchAll($stmt);
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
@@ -29,7 +29,7 @@ class Adherents
      */
     public function getAllWithUpcomingSeanceCount()
     {
-        $sql = "SELECT 
+        $sql = "SELECT
                 a.*,
                 TIMESTAMPDIFF(YEAR, a.dateNaissance, CURDATE()) AS age,
                 COUNT(DISTINCT CASE WHEN s.dateDebut >= CURDATE() THEN p.numSeance ELSE NULL END) as seances
@@ -39,26 +39,26 @@ class Adherents
             GROUP BY a.numAdherent
             ORDER BY a.nom ASC";
 
-        $stmt = $this->db->query($sql);
-        return $this->db->fetchAll($stmt);
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getById($id)
     {
         $sql = "SELECT * FROM Adherents WHERE numAdherent = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id', $id);
         $stmt->execute();
-        return $this->db->fetchOne($stmt);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function create($data)
     {
         $data = $this->formatData($data);
 
-        $sql = "INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance) 
+        $sql = "INSERT INTO Adherents (nom, prenom, adresse, codePostal, ville, dateNaissance)
                 VALUES (:nom, :prenom, :adresse, :codePostal, :ville, :dateNaissance)";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':nom', $data['nom']);
         $stmt->bindParam(':prenom', $data['prenom']);
@@ -68,7 +68,7 @@ class Adherents
         $stmt->bindParam(':dateNaissance', $data['dateNaissance']);
 
         $stmt->execute();
-        return $this->db->lastInsertId();
+        return $this->pdo->lastInsertId();
     }
 
     public function update($id, $data)
@@ -78,12 +78,12 @@ class Adherents
         $sql = "UPDATE Adherents SET
                     nom = :nom,
                     prenom = :prenom,
-                    adresse = :adresse, 
-                    codePostal = :codePostal, 
-                    ville = :ville, 
-                    dateNaissance = :dateNaissance 
+                    adresse = :adresse,
+                    codePostal = :codePostal,
+                    ville = :ville,
+                    dateNaissance = :dateNaissance
                 WHERE numAdherent = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':id', $id);
         $stmt->bindParam(':nom', $data['nom']);
@@ -100,7 +100,7 @@ class Adherents
     public function delete($id)
     {
         $sql = "DELETE FROM Adherents WHERE numAdherent = :id";
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
 
         $stmt->bindParam(':id', $id);
         $stmt->execute();
@@ -113,7 +113,7 @@ class Adherents
      */
     public function getParticipationByAgeRange()
     {
-        $sql = "SELECT 
+        $sql = "SELECT
                     tranches.ageGroup,
                     COALESCE(COUNT(a.numAdherent), 0) AS nbAdherents
                 FROM (
@@ -123,8 +123,8 @@ class Adherents
                     UNION SELECT '41-60', 4
                     UNION SELECT '60+', 5
                 ) AS tranches
-                LEFT JOIN Adherents a ON 
-                    CASE 
+                LEFT JOIN Adherents a ON
+                    CASE
                         WHEN TIMESTAMPDIFF(YEAR, a.dateNaissance, CURDATE()) BETWEEN 13 AND 17 THEN '13-17'
                         WHEN TIMESTAMPDIFF(YEAR, a.dateNaissance, CURDATE()) BETWEEN 18 AND 25 THEN '18-25'
                         WHEN TIMESTAMPDIFF(YEAR, a.dateNaissance, CURDATE()) BETWEEN 26 AND 40 THEN '26-40'
@@ -134,10 +134,10 @@ class Adherents
                 GROUP BY tranches.ageGroup, tranches.ordre
                 ORDER BY tranches.ordre";
 
-        $stmt = $this->db->prepare($sql);
+        $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
-        return $this->db->fetchAll($stmt);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**

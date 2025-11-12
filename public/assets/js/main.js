@@ -35,9 +35,7 @@ body.addEventListener('click', (e) => {
     if (button.closest('summary')) {
         e.stopPropagation();
     }
-
-
-
+    
     const form = button.closest('form');
 
     const { action, type } = button.dataset;
@@ -218,10 +216,20 @@ body.addEventListener('click', (e) => {
 });
 
 // Fermer la modale en cliquant sur l'overlay
-overlay.addEventListener('click', (e) => {
-    // Fermer seulement si on clique directement sur l'overlay, pas sur la modale
+// Utiliser mousedown pour tracker le début du clic
+let isMouseDownOnOverlay = false;
+
+overlay.addEventListener('mousedown', (e) => {
     if (e.target === overlay) {
+        isMouseDownOnOverlay = true;
+    }
+});
+
+overlay.addEventListener('mouseup', (e) => {
+    // Fermer seulement si le mousedown ET mouseup se font sur l'overlay
+    if (isMouseDownOnOverlay && e.target === overlay) {
         closeModale();
     }
+    isMouseDownOnOverlay = false;
 });
 
