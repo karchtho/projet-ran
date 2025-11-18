@@ -5,7 +5,7 @@
       <form action="<?= $searchConfig['action'] ?>" method="GET" class="search-form">
         <div class="form-group">
           <label for="search">Recherche <?= $searchConfig['type'] ?></label>
-          <select name="<?= $searchConfig['id'] ?>_id" id=search <?= $searchConfig['data-type'] === 'activite' ? 'onchange="this.form.submit()"' : '' ?>>
+          <select name="<?= $searchConfig['id'] ?>_id" id='search' <?= $searchConfig['data-type'] === 'activite' ? 'onchange="this.form.submit()"' : '' ?>>
             <option value=""><?= $searchConfig['option'] ?></option>
             <?php foreach ($selectOptions ?? [] as $option): ?>
               <?php
@@ -36,7 +36,7 @@
     <?php endif; ?>
   </div>
   <div class="user">
-    <img src="<?= $user['photo'] ?>" alt="Photo de l'utilisateur actuel">
+    <img src="<?= $user['photo'] ?>" alt="Photo de profil de l'utilisateur actuel : <?= htmlspecialchars($user['prenom']) ?>">
     <div class="user-info">
       <p><?= !empty($user['nom']) ? htmlspecialchars($user['nom'] . ' ' . $user['prenom']) : htmlspecialchars($user['username']) ?> </p>
       <p class="caption"><?= htmlspecialchars($user['role']) ?></p>

@@ -13,17 +13,17 @@
 
                 <?php if ($user['role'] === 'admin'): ?>
                   <div class="activite-group">
-                    <img src="/assets/img/icons/euro.svg" alt="">
+                    <img src="/assets/img/icons/euro.svg" alt="Icône euro">
                     <p>Coût : <?= htmlspecialchars(number_format($activite['coutUnitaire'], 2, ','))  ?> €</p>
                   </div>
                 <?php endif; ?>
 
                 <div class="activite-group">
-                  <img src="/assets/img/icons/euro-outline.svg" alt="">
+                  <img src="/assets/img/icons/euro-outline.svg" alt="Icône euro">
                   <p>Prix : <?= htmlspecialchars( number_format($activite['prixUnitaire'], 2, ',')) ?> €</p>
                 </div>
                 <div class="activite-group">
-                  <img src="/assets/img/icons/agenda.svg" alt="">
+                  <img src="/assets/img/icons/agenda.svg" alt="Icône agenda">
                   <p>Prochaine séance : <br> <?php if (!empty($activite['prochaine_seance_date'])): ?>
                       <?= htmlspecialchars(date('d/m/y H\hi', strtotime($activite['prochaine_seance_date'] . ' ' .  $activite['prochaine_seance_heure'])))  ?>
                     <?php endif; ?></p>

@@ -31,10 +31,10 @@
     <div class="row g-5 mb-5">
       <div class="col-12 col-lg-4">
         <div class="card h-100">
-          <div class="card-header" >
+          <div class="card-header">
             <h3 class="card-title text-center mb-3">Activités par jour</h3>
           </div>
-          <div class="card-body" >
+          <div class="card-body">
             <canvas id="chartNumberActivitesbyDay"></canvas>
           </div>
         </div>
@@ -43,7 +43,7 @@
       <div class="col-12 col-lg-4">
         <div class="card h-100">
           <div class="card-header">
-            <h3 class="card-title text-center mb-3">Participation par tanche d'age</h3>
+            <h3 class="card-title text-center mb-3">Participation par tranche d'age</h3>
           </div>
           <div class="card-body">
             <canvas id="chartParticipationsByAge"></canvas>
@@ -56,23 +56,23 @@
           <div class="card-header">
             <h3 class="card-title">Prochaines séances</h3>
           </div>
-          <table class="card-body">
-            <tbody>
+          <div class="card-body">
+            <ul>
               <?php if (!empty($dashboardData['prochainesSeances'])): ?>
                 <?php foreach ($dashboardData['prochainesSeances'] as $seance): ?>
-                  <tr>
-                    <td><?= htmlspecialchars(string: ucfirst($seance['nomActivite'])) ?></td>
-                    <td><i class="<?= htmlspecialchars($seance['icone'] ?? 'fa-solid fa-circle-question') ?>"></i></td>
-                    <td class="right">
+                  <li>
+                    <span><?= htmlspecialchars(string: ucfirst($seance['nomActivite'])) ?></span>
+                    <span><i class="<?= htmlspecialchars($seance['icone'] ?? 'fa-solid fa-circle-question') ?>"></i></span>
+                    <span class="right">
                       <?= htmlspecialchars(date('d/m/y - H\hi', strtotime($seance['dateDebut'] . $seance['heureDebut']))) ?>
-                    </td>
-                  </tr>
+                    </span>
+                  </li>
                 <?php endforeach; ?>
-                <?php else: ?>
-                  <p>Pas de séances pour le moment</p>
+              <?php else: ?>
+                <p>Pas de séances pour le moment</p>
               <?php endif; ?>
-            </tbody>
-          </table>
+            </ul>
+          </div>
         </div>
       </div>
 

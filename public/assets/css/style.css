@@ -33,7 +33,7 @@
 /* font-face */
 @font-face {
   font-family: "Noto Sans";
-  src: url(../fonts/NotoSans-VariableFont_wdth\,wght.ttf);
+  src: url(../fonts/NotoSans-VariableFont.ttf);
 }
 
 /* Template breakpoint standard */
@@ -466,7 +466,7 @@ label {
   padding: 0.8rem 1.6rem;
   border: 1px solid var(--color-danger);
   border-radius: 10px;
-  background-color: rgba(255 ,0 , 0, 0.2);
+  background-color: rgba(255, 0 , 0, 0.2);
 }
 
 body.no-scroll {
@@ -558,7 +558,7 @@ footer {
 }
 
 #page-header-separator {
-  margin-bottom: 2.4rem
+  margin-bottom: 2.4rem;
 }
 
 #page-header .user {
@@ -629,33 +629,21 @@ footer {
   color: inherit;
 }
 
-#dashboard table {
-  border-collapse: separate;
-  border-spacing: 0 1.2rem;
-  width: 100%;
+
+
+#dashboard .card-body li {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    margin-bottom: 1.2rem;
+    background-color: var(--color-tertiary);
+    box-shadow: var(--shadow-card);
+    border-radius: 10px;
+    padding: 1.2rem 2rem;
+    align-items: center;
 }
 
-#dashboard tr {
-  box-shadow: var(--shadow-card);
-  border-radius: 10px;
-  font-size: var(--size-body);
-}
-
-#dashboard td {
-  padding: 1.2rem 0;
-}
-
-#dashboard td:first-child {
-  padding-left: 0.6rem;
-}
-
-#dashboard td:nth-child(2) {
-  padding-right: 2.4rem;
-}
-
-#dashboard td:last-child {
-  padding-right: 0.6rem;
-  text-align: right;
+span.right {
+    justify-self: end;
 }
 
 
@@ -916,7 +904,7 @@ footer {
   }
 
   #page-header-separator {
-    margin-bottom: 4.4rem
+    margin-bottom: 4.4rem;
   }
 
   #page-header .search-add {

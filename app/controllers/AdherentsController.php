@@ -13,6 +13,7 @@ class AdherentsController extends BaseController
 
         $viewData = [
             'pageTitle' => 'Gestion des Adhérents - Loisirs&Co',
+            'description' => "Gestion des adhérents - Loisirs&Co | Créez, modifiez et supprimez les profils. Recherchez facilement vos membres et consultez leur historique de participation aux activités.",
             'pageContext' => 'adherents',
             'bodyId' => 'adherents-page',
             'currentPage' => 'adherents',

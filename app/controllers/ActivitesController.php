@@ -29,6 +29,7 @@ class ActivitesController extends BaseController
         // Sinon, afficher toutes les activités
         $viewData = [
             'pageTitle' => 'Gestion des Activités - Loisirs&Co',
+            'description' => "Gestion des activités - Loisirs&Co | Créez, modifiez et consultez les détails de chaque activité et leurs séances.",
             'pageContext' => 'activites',
             'bodyId' => 'activites-page',
             'currentPage' => 'activites',
@@ -104,6 +105,7 @@ class ActivitesController extends BaseController
 
         $viewData = [
             'pageTitle' => $activite['nomDisplay'] . ' - Détails de l\'activité',
+            'description' => "Détails activité - Loisirs&Co | Gérez les séances, participants et évaluations d'une activité. Consultez les inscriptions, ajoutez des notes d'appréciation et organisez vos prochaines sessions.",
             'pageContext' => 'activites',
             'bodyId' => 'activite-details-page',
             'currentPage' => 'activites',

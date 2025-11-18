@@ -18,6 +18,7 @@ class HomeController extends BaseController
 
         $viewData = [
             'pageTitle' => 'Tableau de bord - Loisirs&Co',
+            'description' => "Tableau de bord administrateur Loisirs&Co - Consultez les statistiques de participation, gérez vos activités de loisirs et suivez l'évolution de votre centre en temps réel.",
             'currentPage' => 'home',
             'bodyId' => 'dashboard',
             'h1' => 'Tableau de bord',

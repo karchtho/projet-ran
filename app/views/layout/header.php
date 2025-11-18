@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<?= $description ?>">
   <title><?= $pageTitle ?? 'Loisirs&Co' ?></title>
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -15,7 +16,7 @@
   
   <header class="<?= $isAuthenticated ? '': 'center' ?>">
     <a href="/">
-          <img src="/assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="">
+          <img src="/assets/img/logo/logo-loisirs-co-horizontal-petit.svg" alt="Logo Loisirs&Co">
     </a>
     <?php if ($isAuthenticated): ?>
       <nav class="<?= $isAuthenticated ? 'center': '' ?>">
